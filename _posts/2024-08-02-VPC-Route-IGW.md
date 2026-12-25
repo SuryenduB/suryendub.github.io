@@ -7,6 +7,7 @@ share-img: /assets/img/AWSVPCInternet.png
 tags: [ AWS , IAM , Networking , Permissions, Gateway ]
 
 ---
+
 ## Table of Contents
 
 - [Introduction](#introduction)
@@ -170,7 +171,7 @@ ALLOCATION_ID=$(aws ec2 allocate-address --domain vpc \
 aws ec2 associate-address \
 --instance-id $INSTANCE_ID --allocation-id $ALLOCATION_ID
 
-```shell
+```
 
 ## Validation Checks
 

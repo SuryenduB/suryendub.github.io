@@ -1,15 +1,13 @@
 ---
 layout: post
 title: Securing Legacy Applications with Entra Private Access and Conditional Access
-subtitle : Zero Trust Network Access with Entra ID Private Access
+subtitle: Zero Trust Network Access with Entra ID Private Access
 cover-img: /assets/img/Private%20Access%20To%20LDAP.jpg
 thumbnail-img: /assets/img/Private%20Access%20To%20LDAP.jpg
 share-img: /assets/img/Private%20Access%20To%20LDAP.jpg
 tags: [ Azure Active Directory, EntraID, Networking, ZeroTrust, Security]
 
 ---
-
-# Securing Legacy Applications with Entra Private Access and Conditional Access
 
 **Legacy applications** are those that use older, less secure authentication protocols, such as Basic authentication, LDAP, etc. These protocols are vulnerable to cyberattacks, such as password guessing and man-in-the-middle attacks. Even SMB file share or **Remote Windows or Linux Servers** used within your organization can be considered as a **Legacy Application**.  
 

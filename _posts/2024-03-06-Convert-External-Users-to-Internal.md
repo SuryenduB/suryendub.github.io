@@ -4,12 +4,11 @@ title: Simplifying the Bulk Conversion of External Users to Internal Users in En
 subtitle:  Simplifying the Conversion of External Users to Internal Users in Entra ID 
 cover-img: /assets/img/ConvertToInternalThumb.png
 thumbnail-img: /assets/img/ConvertToInternalThumb.png
-share-img: /assets/img/ConvertToInternalTitle.jpeg
+share-img: /assets/img/ConvertToInternalTitle.jpg
 tags: [ IAM, IGA, EntraID, AzureAD, PowerShell, GraphAPI, B2B ]
 readtime: true
 
 ---
-# Simplifying the Conversion of External Users to Internal Users in Entra ID
 
 ## Table of Contents
 
@@ -104,10 +103,10 @@ write-output "User Converted"
 Now that we have the script, we can run it for each user we want to convert. Below is the result of the script.
 
 **User Before Conversion** :
-![User Before Conversion](/assets/img//ConvertToInternal.png)
+![User Before Conversion](/assets/img/ConvertToInternal.png)
 
 **User After Conversion**
-![User After Conversion](/assets/img//ConvertToInternal1.png)
+![User After Conversion](/assets/img/ConvertToInternal1.png)
 
 ## Conclusion
 

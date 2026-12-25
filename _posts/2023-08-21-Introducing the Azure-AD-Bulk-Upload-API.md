@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Embracing the Future of Identity Provisioning with Entra ID Part 1
-subtitle : Introducing the Azure AD Bulk Upload API, The Next Generation of Provisioning for Enterprise IAM
+subtitle: "Replacing MIM: Introducing the Azure AD Bulk Upload API, The Next Generation of Provisioning for Enterprise IAM"
 
 cover-img: /assets/img/Existing%20Identity%20Enterprise%20.jpg
 thumbnail-img: /assets/img/Future%20Identity%20Enterprise%20Bulk%20API%20.jpg
@@ -9,8 +9,6 @@ share-img: /assets/img/Future%20Identity%20Enterprise%20Bulk%20API%20.jpg
 tags: [ Azure Active Directory, EntraID , AzureAD , MicrosoftGraph , Provisioning , BulkAPI , MIM]
 
 ---
-# Replacing MIM: Introducing the Azure AD Bulk Upload API, The Next Generation of Provisioning for Enterprise IAM
-
 As the name of this blog ("MIM and Beyond") suggests, one of the key themes of this blog is to explore how the enterprise can move to a new IAM approach from on-prem based MIM reliant IAM Architecture.  Each successive release from Microsoft,  with the introduction of new Entra ID releases, demonstrates a gradual and purposeful shift towards more effectively replacing Microsoft Identity Manager (MIM).
 
 Within enterprise environments, Microsoft Identity Manager (MIM) offers a distinctive capability by virtue of its comprehensive integration prowess. This is exemplified through the utilization of the [Extensible Connectivity 2.0 Management Agent Reference](https://learn.microsoft.com/en-us/previous-versions/windows/desktop/forefront-2010/bb891983(v=vs.100) "ECMA"), the [Windows PowerShell Connector](https://learn.microsoft.com/en-us/microsoft-identity-manager/reference/microsoft-identity-manager-2016-connector-powershell "Optional title"), and the [Grendfelt Powershell Management Agent](https://github.com/sorengranfeldt/psma "psma"). These mechanisms enable seamless connections with various systems encompassing the enterprise landscape.

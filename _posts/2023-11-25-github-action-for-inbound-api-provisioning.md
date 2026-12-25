@@ -1,15 +1,15 @@
 ---
 layout: post
 title: Creating Custom Github Actions for the new Entra Inbound Provisioning API for automatic user provisioning
-subtitle :   Creating Custom Github Actions for the new Entra Inbound Provisioning API for automatic user provisioning
+subtitle:   Creating Custom Github Actions for the new Entra Inbound Provisioning API for automatic user provisioning
 cover-img: /assets/img/APIBlog7.png
 thumbnail-img: /assets/img/APIBlog7.png
 share-img: /assets/img/APIBlog7.png
 tags: [ Microsoft Entra,  Entra ID GOVERNANCE, GOVERNANCE, HR, IDENTITY, IDENTITY GOVERNANCE, IDENTITY LIFECYCLE, INBOUND PROVISIONING, INBOUND PROVISIONING API]
 
 ---
-# Creating Custom Actions for the new Entra Inbound Provisioning API for automatic user provisioning
 
+Creating Custom Actions for the new Entra Inbound Provisioning API for automatic user provisioning
 
 1. [Introduction](#introduction)
 2. [Use Case](#use-case)
@@ -51,7 +51,7 @@ We will use the App, **API-driven provisioning to Microsoft Entra ID** instead o
 
 Please add a user-friendly name for the App, I have used **Bamboo HR API-driven provisioning to Microsoft Entra ID**. We will use the **Client ID** and **Client Secret** in our Powershell Script.
 
-.![Entra ID Configuration](/assets/img/APIBlog3.png)
+![Entra ID Configuration](/assets/img/APIBlog3.png)
 
 After creating the application we need to go to the Provisioning blade and click on Get Started.
 
@@ -71,7 +71,7 @@ Follow the steps explained in Pim's blog to create the API Key for Bamboo HR and
 
 In Our Powershell API Client, we will consume the API Key as a parameter to be stored in GitHub Secrets. We will also consume the Entra ID Client ID and Client Secret as parameters to be stored in GitHub Secrets. We will also consume the Entra ID Tenant ID as a parameter to be stored in GitHub Variable.
 
-'![Entra ID Configuration](/assets/img/APIBlog8.png)
+![Entra ID Configuration](/assets/img/APIBlog8.png)
 
 I have followed the steps explained in Pim's blog to create the Powershell Script. He has used the Azure logic app to trigger the APIs, whereas I have used the Powershell script to trigger the APIs. As the end goal of this blog is to create a Custom Github Action, to trigger the Powershell Script.
 
@@ -121,11 +121,11 @@ In our use case from the Bamboo HR API from All the fields we are generating aft
 | hiredate | Joining Date of the User. |
 | terminationDate | This is added for terminated users and if it is in past, user will be deactivated. |
 
-.![Entra ID Configuration](/assets/img/APIBlog18.png)
+![Entra ID Configuration](/assets/img/APIBlog18.png)
 
 We need to run the following command in our pipeline to update the Provisioning Job Schema which reads all columns in the CSV file, adds them under an extension schema namespace, and updates the provisioning app schema.
 
-.![Entra ID Configuration](/assets/img/APIBlog19.png)
+![Entra ID Configuration](/assets/img/APIBlog19.png)
 
 If the attribute extensions are already present in the provisioning app schema, then this mode only emits a warning that the attribute extension already exists.
 
@@ -217,7 +217,7 @@ You need to know two salient facts about GitHub Actions.
 2. They have an `action.yml` file that defines the inputs, outputs, and configuration for the Action.
 
 What we are going to create is a Composite Action that has a run property within `action.yml` that executes several steps. It has the following properties name, description, author. 
-This is followed by the inputs section. This is an optional property. When the action is run, an environment variable is created for each input. The value of the input is available to use in the action by using the syntax `${{ inputs.INPUTNAME }}`.
+{% raw %}This is followed by the inputs section. This is an optional property. When the action is run, an environment variable is created for each input. The value of the input is available to use in the action by using the syntax `${{ inputs.INPUTNAME }}`.{% endraw %}
 
 | Item | required | Description |
 | -------- | -------- | -------- |
@@ -278,6 +278,7 @@ We will use a Github action of Composite Type. This can run a set of actions in 
 
 We will use the following steps in our Composite Action to trigger the Powershell Script we have built in our previous section.
 
+{% raw %}
 ```yaml
 steps:
     - name: 'Provisioning Entra ID'
@@ -296,13 +297,14 @@ steps:
       shell: pwsh
 
 ```
+{% endraw %}
 
 We start by naming the step. "Provisioning Entra ID" and has an identifier of "provisioning-entra-id".  The ID is used to reference this step in subsequent steps or actions. We will not require it as we do not expect our script to return any output but for debugging purposes, it will be a good idea to have it. We are going to run the PowerShell script, enclosed within a multi-line string using the `|` symbol.
 
 The first line within the script sets the current location to the path of the GitHub Actions workflow file. 
 
 Then we define the parameters hashtable for splatting.
-The values for the parameters are retrieved from the GitHub Actions workflow inputs using the ${{ inputs.<input_name> }} syntax. These inputs are provided when the workflow is triggered when we create the workflow for using the workflow.
+The values for the parameters are retrieved from the GitHub Actions workflow inputs using the {% raw %}`${{ inputs.<input_name> }}`{% endraw %} syntax. These inputs are provided when the workflow is triggered when we create the workflow for using the workflow.
 
 Finally, the .\APIDrivenProvisioningPowershell.ps1 @parameters line executes the APIDrivenProvisioningPowershell.ps1 script, passing the $parameters hashtable as arguments.
 

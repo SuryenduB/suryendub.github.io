@@ -1,15 +1,13 @@
 ---
 layout: post
 title: How to Implement and Manage LAPS for Microsoft Entra ID and Intune
-subtitle :  A step-by-step guide to securing your local administrator passwords with LAPS
+subtitle:  A step-by-step guide to securing your local administrator passwords with LAPS
 cover-img: /assets/img/LAPSTitle.jpg
 thumbnail-img: /assets/img/LAPSTitle.jpg
 share-img: /assets/img/LAPSTitle.jpg
 tags: [ Azure Active Directory, EntraID, MicrosoftEntra, Security, LAPS]
 
 ---
-
-# How to Implement and Manage LAPS for Microsoft Entra ID and Intune
 
 ## Implement and manage LAPS for Microsoft Entra ID
 

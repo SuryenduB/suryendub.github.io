@@ -1,15 +1,13 @@
 ---
 layout: post
 title: CI / CD Deployment of  Conditional Access Policies for a Zero Trust Architecture Framework using Terraform and GitHub Actions
-subtitle :   Deploy , Manage and Monitor Conditional Access using Terraform and GitHub Actions
+subtitle:   Deploy , Manage and Monitor Conditional Access using Terraform and GitHub Actions
 cover-img: /assets/img/CABlog16.png
 thumbnail-img: /assets/img/CABlog16.png
 share-img: /assets/img/CABlog16.png
 tags: [ Azure Active Directory, EntraID, MicrosoftEntra, Security, ZeroTrust, API, OAuth, ConditionalAccess]
 
 ---
-
-# Deploy Conditional Access Policies for a Zero Trust Architecture Framework using Terraform and GitHub Actions
 
 ## Table of Contents
 
@@ -197,8 +195,6 @@ A small recap of the persona groups for the Zero Trust Framework.
 One of the core goals here is to separate the configuration from business logic. In this case, all the different persona groups are configured in the local block, and the logic to create Persona Groups follows the **D-R-Y** principal.
 
 ```hcl
-
-```hcl
 locals {
   persona_types = [
     "Internals",
@@ -372,9 +368,6 @@ Notice how we have used the group resources generated to apply and exclude the p
 
 - CA800-CorpServiceAccounts-BaseProtection-AllApps-AnyPlatform-BlockUntrustedLocations
 - CA900-WorkloadIdentities-BaseProtection-AllApps-AnyPlatform-BlockUntrustedLocations
-
-```hcl
-
 
 ```hcl
 resource "azuread_named_location" "AzureVnet-ip" {
@@ -637,6 +630,7 @@ permissions:
 
 The ```terraform-plan```  job runs on an Ubuntu virtual machine in ***Github hosted runner*** following steps
 
+{% raw %}
 ```yaml
 
 terraform-plan:
@@ -649,6 +643,7 @@ terraform-plan:
       tfplanExitCode: ${{ steps.tf-plan.outputs.exitcode }}
 
 ```
+{% endraw %}
 
 - Check out the repository to the GitHub Actions runner.
 
@@ -747,6 +742,7 @@ steps:
 
 - Post the Terraform plan as a comment on the pull request (if applicable).
 
+{% raw %}
 ```yaml
 # If this is a PR post the changes
     - name: Push Terraform Output to PR
@@ -765,6 +761,7 @@ steps:
                 body: body
             })
 ```
+{% endraw %}
 
 Next, it is the turn of The ```terraform-apply``` job to run (similarly in  an Ubuntu virtual machine for Github Runner)  and perform the following steps:
 
@@ -897,4 +894,4 @@ users {
 - [Conditional Access for Zero Trust Architecture](https://github.com/microsoft/ConditionalAccessforZeroTrustResources/blob/main/ConditionalAccessGovernanceAndPrinciplesforZeroTrust%20October%202023.pdf)
 - [Hashicorp Azure AD Module](https://registry.terraform.io/providers/hashicorp/azuread/latest/docs)
 - [Workload Identity Federation](https://learn.microsoft.com/en-us/entra/workload-id/workload-identity-federation)
-- [AADOps: Operationalization of Azure AD Conditional Access](https:///www.cloud-architekt.net/aadops-conditional-access/#definition-of-requirement-and-plan-deployment)
+- [AADOps: Operationalization of Azure AD Conditional Access](https://www.cloud-architekt.net/aadops-conditional-access/#definition-of-requirement-and-plan-deployment)

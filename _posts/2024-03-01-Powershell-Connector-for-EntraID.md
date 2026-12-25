@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Powershell Connector for EntraID
-subtittle: Integrate with All Types of Applications with Powershell Connector
+subtitle: Integrate with All Types of Applications with Powershell Connector
 cover-img: /assets/img/PowershellConnector.jpeg
 thumbnail-img: /assets/img/PowershellConnector.jpeg
 share-img: /assets/img/PowershellConnectorDiagram.png
@@ -9,7 +9,6 @@ tags: [ IAM, IGA , ENTRA, ENTRAID , SCIM , Provisioning , Automation , Powershel
 readtime: true
 
 ---
-#  Powershell Connector for EntraID
 
 ## Table of Contents
 
@@ -62,10 +61,10 @@ The first thing we need is to establish a connection between our on-premises env
  7. On the splash screen, select **I agree to the license and conditions**, and then select **Install**.
  8. Once the installation operation is completed, the configuration wizard will launch. Select **Next** to start the configuration.
  9. On the **Select Extension** screen, select **On-premises application provisioning (Microsoft Entra ID to application).** and click **Next**.
- 10. Sign in with your Microsoft Entra Global Administrator or Hybrid Identity Administrator account.  If you have Internet Explorer enhanced security enabled, it will block the sign-in.  If so, close the installation, [disable Internet Explorer enhanced security](/troubleshoot/developer/browsers/security-privacy/enhanced-security-configuration-faq), and restart the **Microsoft Entra Connect Provisioning Agent Package** installation.
+ 10. Sign in with your Microsoft Entra Global Administrator or Hybrid Identity Administrator account.  If you have Internet Explorer enhanced security enabled, it will block the sign-in.  If so, close the installation, [disable Internet Explorer enhanced security](https://learn.microsoft.com/en-us/troubleshoot/developer/browsers/security-privacy/enhanced-security-configuration-faq), and restart the **Microsoft Entra Connect Provisioning Agent Package** installation.
 
 <div style="display: flex; justify-content: center;">
-  <video controls>
+  <video preload="metadata" poster="/assets/img/posters/powershell-connector-agent-setup.jpg" controls>
     <source src="/assets/img/PowershellConnectorOnPremisesAgentSetup.mp4" type="video/mp4">
     Your browser does not support the video tag.
   </video>
@@ -194,7 +193,7 @@ Select Save.
 
 
 <div style="display: flex; justify-content: center;">
-  <video controls>
+  <video preload="metadata" poster="/assets/img/posters/powershell-connector-properties.jpg" controls>
     <source src="/assets/img/PowershellConnectorPropertiesPage.mp4" type="video/mp4">
     Your browser does not support the video tag.
   </video>
@@ -212,7 +211,7 @@ On the connectivity Page, I have used the following attributes:
 | Password | Value of the API Key |  Password of the credential to store for use when the connector is run. I have used this to store the **APIKey** for connecting with the REST API. In that way we can ensure that credentials and API keys are not stored in plain text. I have used a function `GetTokenFromCredentials` to read the APIKey, in scripts.  |
 | Impersonate Connector Account  |Unchecked| When true, the synchronization service runs the Windows PowerShell scripts in the context of the credentials supplied. When possible, it is recommended that the **$Credentials** parameter is passed to each script is used instead of impersonation.|
 | Load User Profile When Impersonating |Unchecked|Instructs Windows to load the user profile of the connector’s credentials during impersonation. If the impersonated user has a roaming profile, the connector does not load the roaming profile.|
-| Logon Type When Impersonating  |None|Logon type during impersonation. For more information, see the [dwLogonType](/windows/win32/api/winbase/nf-winbase-logonusera#parameters) documentation. |
+| Logon Type When Impersonating  |None|Logon type during impersonation. For more information, see the [dwLogonType](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-logonusera#parameters) documentation. |
 |Signed Scripts Only |Unchecked|  If true, the Windows PowerShell connector validates that each script has a valid digital signature. If false, ensure that the Synchronization Service server’s Windows PowerShell execution policy is RemoteSigned or Unrestricted.|
 |Common Module Script Name (with extension)|Common Module.psm1|The connector allows you to store a shared Windows PowerShell module in the configuration. When the connector runs a script, the Windows PowerShell module is extracted to the file system so that it can be imported by each script.|
 |Common Module Script|[AD Sync PowerShell Connector Module code](https://github.com/microsoft/MIMPowerShellConnectors/blob/master/src/ECMA2HostCSV/Scripts/CommonModule.psm1) as value.  This module will be automatically created by the ECMA2Host when the connector is running. | I have extended this module by adding one function `Get-CSEntryChangeValue` for retrieving connector space object value.  |
@@ -222,7 +221,7 @@ On the connectivity Page, I have used the following attributes:
 |Additional Encrypted Config Parameter Names|\<Blank\> ||
 
 <div style="display: flex; justify-content: center;">
-  <video controls>
+  <video preload="metadata" poster="/assets/img/posters/powershell-connector-connectivity.jpg" controls>
     <source src="/assets/img/PowershellConnectorConnectivityPage.mp4" type="video/mp4">
     Your browser does not support the video tag.
   </video>
@@ -254,7 +253,7 @@ On the Capabilities Page, I have used the following attributes:
 |Enable Export Password in First Pass|Unchecked|Not supported. This will be ignored.|
 
 <div style="display: flex; justify-content: center;">
-  <video controls>
+  <video preload="metadata" poster="/assets/img/posters/powershell-connector-capabilities.jpg" controls>
     <source src="/assets/img/PowershellConnectorCapabilitiesPage.mp4" type="video/mp4">
     Your browser does not support the video tag.
   </video>
@@ -290,7 +289,7 @@ Similarly, the goal of the export script is to export data from the ECMA2Host Ca
 
 
 <div style="display: flex; justify-content: center;">
-  <video controls>
+  <video preload="metadata" poster="/assets/img/posters/powershell-connector-global.jpg" controls>
     <source src="/assets/img/PowershellConnectorGlobalPage.mp4" type="video/mp4">
     Your browser does not support the video tag.
   </video>
@@ -348,7 +347,7 @@ On the Deprovisioning page, you can specify if you want Microsoft Entra ID to re
 If the status of a user is changed to Inactive, they will be set as `DEPROVISIONED` in the Target Application.
 
 <div style="display: flex; justify-content: center;">
-  <video controls>
+  <video preload="metadata" poster="/assets/img/posters/powershell-connector-attribute.jpg" controls>
     <source src="/assets/img/PowershellConnectorAttributePage.mp4" type="video/mp4">
     Your browser does not support the video tag.
   </video>

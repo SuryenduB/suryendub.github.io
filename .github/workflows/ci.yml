@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   build:
-    name: Build site (Pages parity)
+    name: Build and validate site
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -37,10 +37,45 @@ jobs:
           JEKYLL_ENV: production
         run: bundle exec jekyll build --trace --config _config.yml,_config_ci.yml
 
-      - name: Smoke check build output
-        run: test -f _site/index.html
+      - name: Validate site
+        run: python3 scripts/validate_site.py --site _site
+
+      - name: Test validator front matter parsing
+        run: python3 -m unittest discover -s scripts -p 'test_*.py'
 
       - name: Upload Page artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+
+      - name: Install Playwright for screenshots
+        continue-on-error: true
+        run: |
+          npm install --no-save --no-package-lock playwright@1.66.1
+          npx playwright install chromium --with-deps
+
+      - name: Capture responsive screenshots (non-blocking)
+        continue-on-error: true
+        run: node scripts/screenshots.cjs
+
+      - name: Upload responsive screenshots
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: responsive-screenshots
+          path: screenshots/
+          if-no-files-found: warn
+
+      - name: Report responsive screenshot status
+        if: always()
+        run: |
+          if compgen -G "screenshots/*.png" > /dev/null; then
+            count=$(find screenshots -maxdepth 1 -name '*.png' | wc -l)
+            echo "### Responsive screenshots" >> "$GITHUB_STEP_SUMMARY"
+            echo "Captured $count screenshots." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::warning::Responsive screenshots were not captured. Review the capture step log."
+            echo "### Responsive screenshots" >> "$GITHUB_STEP_SUMMARY"
+            echo "Not captured. Review the Capture responsive screenshots step log." >> "$GITHUB_STEP_SUMMARY"
+          fi

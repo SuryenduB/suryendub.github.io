@@ -3,14 +3,10 @@ layout: post
 title: SCIMming into the Future - Provisioning On-Premises Apps with Azure AD Identity Governance - Part 1
 subtitle: Automate provisioning and governance of your on-premises applications
 cover-img: /assets/img/SCIM-Identity-Governance.jpg
-thumbnail-img:  /assets/img/SCIM-Identity-Governance.jpg
+thumbnail-img: /assets/img/SCIM-Identity-Governance.jpg
 share-img: /assets/img/SCIM-Identity-Governance.jpg
 tags: [AzureAD,IdentityGovernance,SCIMProvisioning,OnPremisesApplications,MicrosoftEntra,UserManagement,HybridEnvironment]
 ---
-
-
-
-# SCIMming into the Future: Provisioning On-Premises Apps with Azure AD Identity Governance - Part 1
 
 ## Introduction: A brief overview of the specific Azure AD functionality being discussed.
 
@@ -39,7 +35,7 @@ In this multi-part blog series, we shall delve into the following aspects:
 
 2. We will host the application in Azure App Services.
 
-4. [We will set up Azure AD On-Premises SCIM Application and set up provisioning.](/2023-02-17-SCIMming-into-the-Future:-Provisioning-On-Premises-Apps-with-Azure-AD-Identity-Governance---Part-2.md)
+4. [We will set up Azure AD On-Premises SCIM Application and set up provisioning.]({% post_url 2023-02-17-SCIMming-into-the-FutureProvisioning-On-Premises-Apps-with-Azure-AD-Identity-Governance---Part-2 %})
 
 5. We will Create Access Package and automatic assignment policy to assign the application to new hires (provisioning).
 

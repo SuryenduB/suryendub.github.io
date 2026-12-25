@@ -1,14 +1,13 @@
 ---
 layout: post
 title: Just In Time Application Administration Using PIM in Microsoft Entra ID - A  Step By Step Guide to Improving Security Posture
-subtitle :  Reduce the Risk of Unauthorized Access with JITAA
+subtitle:  Reduce the Risk of Unauthorized Access with JITAA
 cover-img: /assets/img/PIMForApp22.jpg
 thumbnail-img: /assets/img/PIMForApp22.jpg
 share-img: /assets/img/PIMForApp.jpg
 tags: [ Azure Active Directory, EntraID, MicrosoftEntra, Security, ZeroTrust, PrivilegedIdentityManagement, JIT]
 
 ---
-# Just In Time Application Administration Using PIM in Microsoft Entra ID - A  Step By Step Guide to Improving Security Posture
 
 One of the critical pillars in the implementation of Zero Trust Security using Azure Security Technologies is the **Privileged Identity Management** capability. Within this framework, two key components stand out: **Just In Time Administration (JIT)** and enforcing **Multi-Factor Authentication (MFA)** at the time of actual role activation.
 

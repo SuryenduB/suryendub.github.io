@@ -1,17 +1,16 @@
 ---
 layout: post
 title: AWS CookBook 1.3 Enforcing IAM User Password Policies in Your AWS Account
-cover-img: assets/img/AWSIAMPolicy.png
-thumbnail-img: assets/img/AWSIAMPolicy.png
+cover-img: /assets/img/AWSIAMPolicy.png
+thumbnail-img: /assets/img/AWSIAMPolicy.png
 share-img: /assets/img/AWSIAMPolicy.png
 tags: [ AWS , IAM , Security , Password  ]
 
 ---
 
-# AWS CookBook 1.3: Enforcing IAM User Password Policies in Your AWS Account
 #aws/cookbook/security
 
-### Problem
+## Problem
 
 Your Security Policy requires that you must enforce password policy for all the users in your AWS Account.
 

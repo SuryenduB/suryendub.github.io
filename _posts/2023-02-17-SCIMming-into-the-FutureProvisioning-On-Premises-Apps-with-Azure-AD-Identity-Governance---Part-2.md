@@ -3,11 +3,10 @@ layout: post
 title: SCIMming into the Future - Provisioning On-Premises Apps with Azure AD Identity Governance - Part 2
 subtitle: Automate provisioning and governance of your on-premises applications
 cover-img: /assets/img/SCIM-Part2-4.png
-thumbnail-img:  /assets/img/SCIM-Part2-4.png
+thumbnail-img: /assets/img/SCIM-Part2-4.png
 share-img: /assets/img/SCIM-Part2-4.png
 tags: [AzureAD,IdentityGovernance,SCIMProvisioning,OnPremisesApplications,MicrosoftEntra,UserManagement,HybridEnvironment,SCIM]
 ---
-# SCIMming into the Future: Provisioning On-Premises Apps with Azure AD Identity Governance - Part 2
 
 Continuing from the first [part](https://www.sitavog.tk/2023-02-12-SCIMming-into-the-Future-Provisioning-On-Premises-Apps-with-Azure-AD-Identity-Governance-Part-1/), in this is the part of the blog where we will install the [test SCIM application](https://aka.ms/scimreferencecode).
 
@@ -72,7 +71,7 @@ Once the agent is installed, no further configuration is necesary on-prem, and a
 
  5.  Now either wait 10 minutes or restart the **Microsoft Azure AD Connect Provisioning Agent** before proceeding to the next step & testing the connection.
 
- 6.  In the **Tenant URL** field, provide the SCIM endpoint URL for your application. The URL is typically unique to each target application and must be resolveable by DNS.  In our test application the Tenant URL field, enter the URL of the application's SCIM endpoint. In the following format. ***https://{{Server}}/{{Api}}***
+{% raw %} 6.  In the **Tenant URL** field, provide the SCIM endpoint URL for your application. The URL is typically unique to each target application and must be resolveable by DNS.  In our test application the Tenant URL field, enter the URL of the application's SCIM endpoint. In the following format. ***https://{{Server}}/{{Api}}***{% endraw %}
   Value for **Server** is the URL of the Web App hosted in Azure App Service.
  Value for **Api** is **scim**. 
  ![Screenshot that shows SCIM URL.](/assets/img/SCIM-Part2-2.jpg)

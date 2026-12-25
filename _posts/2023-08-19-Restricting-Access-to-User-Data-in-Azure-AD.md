@@ -9,10 +9,6 @@ tags: [ Azure Active Directory, EntraID , AzureAD , MicrosoftGraph]
 
 ---
 
-# 🔒 Restricting Access to User Data in Entra ID (Azure AD) 🔒
-
-
-
 Let's address one of the key concerns: default permissions for member users. By default, Entra ID (Azure AD) allows any user to access and read data about other users, which can potentially expose sensitive information to unintended parties. 🕵️‍♂️
 
 Imagine this scenario: if you want to take action on user objects based on their termination reason,or Perhaps you want to seamlessly transition an employee from a higher pay scale to a tax consultant application. 💼

@@ -8,9 +8,7 @@ share-img: /assets/img/TerraformAssociate.png
 tags: [IAC,Terraform,Exam,Certification]
 ---
 
-
-# Terraform Associate Level Questions Part 1
-
+Terraform Associate Level Questions Part 1
 
 > What is idempotent in IAC?
 
