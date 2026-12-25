@@ -46,7 +46,7 @@ site defaults posts to `layout: post`, but set it explicitly in new posts.
 | `thumbnail-img` | No | Image for the home-page post card. If it is missing, the home page uses `cover-img`. Set `thumbnail-img: ""` to disable the card image. |
 | `share-img` | No | Image for social sharing. |
 | `tags` | No | Inline list, for example `[EntraID, Identity]`. Tags feed the home page, post pages, and `/tags/`. |
-| `readtime` | No | Set `true` to show the reading time in the post header. |
+| `readtime` | No | Show the reading time in the post header. Defaults to `true` for all posts (matching home-page cards); set `false` to hide it. |
 | `last-updated` | No | Date to show after the original date, for example `2026-01-15`. |
 | `comments` | No | Set `true` to enable comments for a post. Default is `false`. |
 | `social-share` | No | Set `true` to show share buttons. Default is `false`. |

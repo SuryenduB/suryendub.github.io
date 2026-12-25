@@ -437,8 +437,8 @@ class Validator:
         for path in post_files:
             if not path.is_file():
                 continue
-            if path.suffix != ".md" and path.name != "ads.txt":
-                self.error(f"_posts/{path.name}: only Markdown posts and ads.txt belong in _posts (move assets to assets/).")
+            if path.suffix != ".md":
+                self.error(f"_posts/{path.name}: only Markdown posts belong in _posts (move assets to assets/).")
         md_files = [path for path in post_files if path.suffix == ".md"]
         if not md_files:
             self.error("No posts found in _posts/.")
