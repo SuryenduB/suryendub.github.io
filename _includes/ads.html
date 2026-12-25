@@ -1,0 +1,22 @@
+{%- comment -%}
+  Single AdSense seam.
+  - {% include ads.html script=true %} loads the AdSense script once (called from head.html).
+  - {% include ads.html slot=site.ads.page_in_article_slot layout="in-article" format="fluid" %}
+    renders one configured ad unit and pushes it to the adsbygoogle queue.
+  Client and slot IDs come from the `ads` mapping in _config.yml.
+{%- endcomment -%}
+{%- if site.ads and site.ads.client -%}
+  {%- if include.script -%}
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ site.ads.client }}" crossorigin="anonymous"></script>
+  {%- elsif include.slot -%}
+<aside class="ad-slot" aria-label="Advertisement">
+  <ins class="adsbygoogle"
+       style="display:block{% if include.align == 'center' %}; text-align:center{% endif %}"
+       {% if include.layout %}data-ad-layout="{{ include.layout }}"{% endif %}
+       data-ad-format="{{ include.format | default: 'fluid' }}"
+       data-ad-client="{{ site.ads.client }}"
+       data-ad-slot="{{ include.slot }}"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+  {%- endif -%}
+{%- endif -%}

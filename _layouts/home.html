@@ -1,0 +1,120 @@
+---
+layout: base
+---
+
+<main id="main-content" class="site-main home-main" tabindex="-1">
+  <header class="home-header">
+    <div class="intro-header" aria-hidden="true"></div>
+
+    <div class="container-md">
+      {{ content }}
+    </div>
+  </header>
+
+  {% include ads.html slot=site.ads.page_in_article_slot layout="in-article" format="fluid" align="center" %}
+
+  {% assign posts = paginator.posts | default: site.posts %}
+  {% assign date_format = site.date_format | default: "%B %-d, %Y" %}
+  {% assign excerpt_length = site.excerpt_length | default: 50 %}
+
+  <div class="container-md">
+    {% if posts.size > 0 %}
+    <section id="latest-posts" class="home-feed" aria-labelledby="latest-posts-title">
+      <div class="section-heading">
+        <h2 id="latest-posts-title">Latest posts</h2>
+        <p class="section-note">Chronological notes on identity, access, and cloud security.</p>
+      </div>
+
+      <!-- role="list" needed so that `list-style: none` in Safari doesn't remove the list semantics -->
+      <ul class="posts-list list-unstyled" role="list">
+        {% for post in posts %}
+        {%- capture thumbnail -%}
+          {%- if post.thumbnail-img != nil -%}
+            {{- post.thumbnail-img | strip -}}
+          {%- elsif post.cover-img -%}
+            {% include first-image.html images=post.cover-img %}
+          {%- endif -%}
+        {%- endcapture -%}
+        {% assign thumbnail = thumbnail | strip %}
+        {% assign word_count = post.content | strip_html | number_of_words %}
+        {% assign read_minutes = word_count | divided_by: 200 | plus: 1 %}
+
+        <li class="post-preview post-card{% if thumbnail == '' %} post-card--no-image{% endif %}">
+          <article class="post-card-inner">
+            {% if thumbnail != "" %}
+            {% assign image_meta = site.data.image_metadata[thumbnail] %}
+            <a class="post-card-media" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true">
+              <picture>
+                {% if image_meta.webp %}<source srcset="{{ image_meta.webp | relative_url }}" type="image/webp">{% endif %}
+                <img src="{{ thumbnail | relative_url }}" alt="" loading="lazy" decoding="async"{% if image_meta.width %} width="{{ image_meta.width }}" height="{{ image_meta.height }}"{% endif %}>
+              </picture>
+            </a>
+            {% endif %}
+
+            <div class="post-card-body">
+              <p class="post-card-meta">
+                <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: date_format }}</time>
+                <span aria-hidden="true">&middot;</span>
+                <span>{{ read_minutes }} min read</span>
+                {% if post.author %}
+                <span aria-hidden="true">&middot;</span>
+                <span>By {{ post.author | strip_html }}</span>
+                {% endif %}
+              </p>
+
+              <h3 class="post-title">
+                <a href="{{ post.url | relative_url }}">{{ post.title | strip_html }}</a>
+              </h3>
+
+              {% if post.subtitle %}
+              <p class="post-subtitle">{{ post.subtitle | strip_html }}</p>
+              {% endif %}
+
+              {% unless site.feed_show_excerpt == false %}
+              <div class="post-entry">
+                <p>{{ post.excerpt | strip_html | normalize_whitespace | truncatewords: excerpt_length }}</p>
+                <a href="{{ post.url | relative_url }}" class="post-read-more" aria-label="Read more: {{ post.title | strip_html | escape }}">Read more <span aria-hidden="true">&rarr;</span></a>
+              </div>
+              {% endunless %}
+
+              {% if site.feed_show_tags != false and post.tags.size > 0 %}
+              <div class="blog-tags post-card-tags">
+                <span class="tag-label">Tags:</span>
+                <ul class="list-inline" role="list">
+                  {% for tag in post.tags %}
+                  <li class="list-inline-item"><a class="tag-chip" href="{{ '/tags' | relative_url }}#{{ tag | replace: ' ', '-' | uri_escape }}">{{ tag | escape }}</a></li>
+                  {% endfor %}
+                </ul>
+              </div>
+              {% endif %}
+            </div>
+          </article>
+        </li>
+        {% endfor %}
+      </ul>
+
+      {% if paginator.total_pages > 1 %}
+      <nav class="pagination-nav" aria-label="Blog pagination">
+        {% if paginator.previous_page %}
+        <a class="pagination-link prev" href="{{ paginator.previous_page_path | relative_url }}" rel="prev">
+          <i class="fas fa-arrow-left" aria-hidden="true"></i> <span>Newer posts</span>
+        </a>
+        {% else %}
+        <span class="pagination-spacer" aria-hidden="true"></span>
+        {% endif %}
+        <span class="pagination-status">Page {{ paginator.page }} of {{ paginator.total_pages }}</span>
+        {% if paginator.next_page %}
+        <a class="pagination-link next" href="{{ paginator.next_page_path | relative_url }}" rel="next">
+          <span>Older posts</span> <i class="fas fa-arrow-right" aria-hidden="true"></i>
+        </a>
+        {% else %}
+        <span class="pagination-spacer" aria-hidden="true"></span>
+        {% endif %}
+      </nav>
+      {% endif %}
+    </section>
+    {% else %}
+    <p>No posts yet.</p>
+    {% endif %}
+  </div>
+</main>

@@ -1,0 +1,16 @@
+{%- comment -%}
+  Output the first image path from a front matter image field.
+  Accepts a scalar string, a list of strings, or caption hashes such as
+  ["/assets/img/a.jpg" : "Caption"] / [{"/assets/img/a.jpg": "Caption"}].
+{%- endcomment -%}
+{%- assign images = include.images -%}
+{%- assign first_image = images | strip -%}
+{%- if images.first -%}
+  {%- assign first_entry = images.first -%}
+  {%- if first_entry.first.first -%}
+    {%- assign first_image = first_entry.first.first -%}
+  {%- else -%}
+    {%- assign first_image = first_entry -%}
+  {%- endif -%}
+{%- endif -%}
+{{- first_image | strip -}}
