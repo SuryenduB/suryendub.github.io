@@ -16,6 +16,12 @@ title: MIM And Beyond
 # Your name to show in the footer
 author: Suryendu Bhattacharyya
 
+# Site-level description. Used as the default meta description and RSS description.
+description: "MIM And Beyond is a blog by Suryendu Bhattacharyya about Microsoft Identity Manager, Microsoft Entra ID, identity governance, and cloud security."
+
+# Default sharing image for pages that do not set share-img, cover-img, or thumbnail-img.
+default_share_image: "/assets/img/share-default.png"
+
 ###############################################
 # --- List of links in the navigation bar --- #
 ###############################################
@@ -84,7 +90,7 @@ social-network-links:
 
 # If you want your website to generate an RSS feed, provide a description
 # The URL for the feed will be https://<your_website>/feed.xml
-rss-description: Microsoft Entra Identity Blog from a SysAdmin
+rss-description: "MIM And Beyond is a blog by Suryendu Bhattacharyya about Microsoft Identity Manager, Microsoft Entra ID, identity governance, and cloud security."
 
 ###########################
 # --- General options --- #
@@ -143,16 +149,16 @@ keywords: "mim,fim,azuread,entraId, MicrosoftEntra, AzureSecurity, Azure, Cybers
 # Personalize the colours in your website. Colour values can be any valid CSS colour
 
 page-col: "#FFFFFF"
-text-col: "#404040"
-link-col: "#008AFF"
-hover-col: "#0085A1"
-navbar-col: "#EAEAEA"
-navbar-text-col: "#404040"
-navbar-border-col: "#DDDDDD"
-footer-col: "#EAEAEA"
-footer-text-col: "#777777"
-footer-link-col: "#404040"
-footer-hover-col: "#0085A1"
+text-col: "#1F2933"
+link-col: "#0A58CA"
+hover-col: "#084298"
+navbar-col: "#FFFFFF"
+navbar-text-col: "#0B2545"
+navbar-border-col: "#D7E2EE"
+footer-col: "#F4F8FC"
+footer-text-col: "#4A5568"
+footer-link-col: "#0B2545"
+footer-hover-col: "#0A58CA"
 
 # Alternatively, the navbar, footer, and page background can be set to an image
 # instead of colour
@@ -164,13 +170,25 @@ footer-hover-col: "#0085A1"
 # Suggest a colour for mobile browsers to use as the browser's theme. This is only supported by a few mobile browsers.
 #mobile-theme-col: "#0085A1"
 
-# For any extra visual customization, you can include additional CSS files in every page on your site. List any custom CSS files here
-#site-css:
-#  - "/assets/css/custom-styles.css"
+# Local design layer. Loaded after the theme CSS on every page.
+site-css:
+  - "/assets/css/site.css"
 
-# If you have common JavaScript files that should be included in every page, list them here
-#site-js:
-#  - "/assets/js/custom-script.js"
+# Local progressive enhancements (search dialog behavior, scrollable tables/code, lazy content images).
+site-js:
+  - "/assets/js/site.js"
+
+###################################
+# --- AdSense ad placements --- #
+###################################
+
+# Single ad-placement interface. Layouts render these slots through _includes/ads.html.
+# The AdSense loader script is included once per page by _includes/head.html.
+# To change an ad slot, edit it here; do not hard-code slot IDs in layouts.
+ads:
+  client: "ca-pub-6776130696938350"
+  page_in_article_slot: "6049282187"
+  post_related_slot: "5718588620"
 
 #################################
 # --- Web Analytics Section --- #

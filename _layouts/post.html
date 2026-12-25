@@ -4,7 +4,7 @@ layout: base
 
 {% include header.html type="post" %}
 
-<main class="{% if page.full-width %} container-fluid {% else %} container-md {% endif %}">
+<main id="main-content" class="{% if page.full-width %} container-fluid {% else %} container-md {% endif %} site-main" tabindex="-1">
   <div class="row">
     <div class="{% if page.full-width %} col {% else %} col-xl-8 offset-xl-2 col-lg-10 offset-lg-1 {% endif %}">
 
@@ -13,18 +13,18 @@ layout: base
         {% assign gh_user =  gh_split[0]  %}
         {% assign gh_repo =  gh_split[1]  %}
 
-        <div id="header-gh-btns">
+        <div id="header-gh-btns" aria-label="GitHub repository">
           {% if page.gh-badge.size > 0 %}
             {% for badge in page.gh-badge %}
               {% case badge %}
                 {% when 'star'%}
-                  <iframe src="https://ghbtns.com/github-btn.html?user={{ gh_user }}&repo={{ gh_repo }}&type=star&count=true" frameborder="0" scrolling="0" width="120px" height="20px"></iframe>
+                  <iframe src="https://ghbtns.com/github-btn.html?user={{ gh_user }}&repo={{ gh_repo }}&type=star&count=true" title="GitHub stars" frameborder="0" scrolling="0" width="120px" height="20px"></iframe>
                 {% when 'watch'%}
-                  <iframe src="https://ghbtns.com/github-btn.html?user={{ gh_user }}&repo={{ gh_repo }}&type=watch&v=2&count=true" frameborder="0" scrolling="0" width="120px" height="20px"></iframe>
+                  <iframe src="https://ghbtns.com/github-btn.html?user={{ gh_user }}&repo={{ gh_repo }}&type=watch&v=2&count=true" title="GitHub watchers" frameborder="0" scrolling="0" width="120px" height="20px"></iframe>
                 {% when 'fork'%}
-                  <iframe src="https://ghbtns.com/github-btn.html?user={{ gh_user }}&repo={{ gh_repo }}&type=fork&count=true" frameborder="0" scrolling="0" width="120px" height="20px"></iframe>
+                  <iframe src="https://ghbtns.com/github-btn.html?user={{ gh_user }}&repo={{ gh_repo }}&type=fork&count=true" title="GitHub forks" frameborder="0" scrolling="0" width="120px" height="20px"></iframe>
                 {% when 'follow'%}
-                  <iframe src="https://ghbtns.com/github-btn.html?user={{ gh_user }}&type=follow&count=true" frameborder="0" scrolling="0" width="220px" height="20px"></iframe>
+                  <iframe src="https://ghbtns.com/github-btn.html?user={{ gh_user }}&type=follow&count=true" title="Follow on GitHub" frameborder="0" scrolling="0" width="220px" height="20px"></iframe>
               {% endcase %}
             {% endfor %}
           {% endif %}
@@ -39,16 +39,19 @@ layout: base
         </div>
       {% endif %}
 
-      <div class="blog-post">
-        {{ content }}
-      </div>
+      {% assign lazy_content = content | replace: '<img ', '<img loading="lazy" decoding="async" ' %}
+      <article class="blog-post{% unless page.full-width %} blog-post--readable{% endunless %}">
+        {{ lazy_content }}
+      </article>
 
       {% if page.tags.size > 0 %}
-        <div class="blog-tags">
-          <span>Tags:</span>
-          {% for tag in page.tags %}
-            <a href="{{ '/tags' | relative_url }}#{{- tag -}}">{{- tag -}}</a>
-          {% endfor %}
+        <div class="blog-tags article-tags">
+          <span class="tag-label">Tags:</span>
+          <ul class="list-inline" role="list">
+            {% for tag in page.tags %}
+              <li class="list-inline-item"><a class="tag-chip" href="{{ '/tags' | relative_url }}#{{ tag | replace: ' ', '-' | uri_escape }}">{{ tag | escape }}</a></li>
+            {% endfor %}
+          </ul>
         </div>
       {% endif %}
 
@@ -63,34 +66,26 @@ layout: base
       {% if page.social-share %}
         {% include social-share.html %}
       {% endif %}
-      <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6776130696938350"
-     crossorigin="anonymous"></script>
-<ins class="adsbygoogle"
-     style="display:block"
-     data-ad-format="autorelaxed"
-     data-ad-client="ca-pub-6776130696938350"
-     data-ad-slot="5718588620"></ins>
-<script>
-     (adsbygoogle = window.adsbygoogle || []).push({});
-</script>
-      <ul class="pagination blog-pager">
+
+      {% include ads.html slot=site.ads.post_related_slot format="autorelaxed" %}
+
+      {% if page.previous.url or page.next.url %}
+      <nav class="post-pager" aria-label="Post navigation">
         {% if page.previous.url %}
-        <li class="page-item previous">
-          <a class="page-link" href="{{ page.previous.url | relative_url }}" data-toggle="tooltip" data-placement="top" title="{{page.previous.title | strip_html | xml_escape}}">
-            <i class="fas fa-arrow-left" alt="Previous Post"></i>
-            <span class="d-none d-sm-inline-block">Previous Post</span>
-          </a>
-        </li>
+        <a class="post-pager-link prev" href="{{ page.previous.url | relative_url }}" rel="prev">
+          <span class="post-pager-label"><i class="fas fa-arrow-left" aria-hidden="true"></i> Previous post</span>
+          <span class="post-pager-title">{{ page.previous.title | strip_html }}</span>
+        </a>
         {% endif %}
         {% if page.next.url %}
-        <li class="page-item next">
-          <a class="page-link" href="{{ page.next.url | relative_url }}" data-toggle="tooltip" data-placement="top" title="{{page.next.title | strip_html | xml_escape}}">
-            <span class="d-none d-sm-inline-block">Next Post</span>
-            <i class="fas fa-arrow-right" alt="Next Post"></i>
-          </a>
-        </li>
+        <a class="post-pager-link next" href="{{ page.next.url | relative_url }}" rel="next">
+          <span class="post-pager-label">Next post <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+          <span class="post-pager-title">{{ page.next.title | strip_html }}</span>
+        </a>
         {% endif %}
-      </ul>
+      </nav>
+      {% endif %}
+
       {% include comments.html %}
     </div>
   </div>
