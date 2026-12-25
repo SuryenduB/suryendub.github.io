@@ -11,3 +11,13 @@ ehthumbs.db
 Gemfile.lock
 
 beautiful-jekyll-theme-*.gem
+
+# local tooling and CI review artifacts
+node_modules/
+vendor/
+vendor/bundle/
+screenshots/
+_config_ci.yml
+.jekyll-cache/
+__pycache__/
+*.pyc

@@ -2,15 +2,9 @@
 
 source "https://rubygems.org"
 
-# Windows and JRuby does not include zoneinfo files, so bundle the tzinfo-data gem
-# and associated library.
-platforms :mingw, :x64_mingw, :mswin, :jruby do
-  gem "tzinfo", ">= 1", "< 3"
-  gem "tzinfo-data"
-end
+# Match the GitHub Pages dependency bundle so the CI build is a close
+# approximation of the branch-published production build.
+gem "github-pages", "~> 233"
 
-# Performance-booster for watching directories on Windows
-gem "wdm", "~> 0.1", :platforms => [:mingw, :x64_mingw, :mswin]
-  
-gemspec
-
+# Ruby 3 no longer bundles WEBrick, which Jekyll's local serve command uses.
+gem "webrick", "~> 1.8"

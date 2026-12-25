@@ -101,6 +101,10 @@ share-links-active:
 # How to display the link to your website in the footer
 # Remove this if you don't want a link in the footer
 url: "https://suryendub.github.io"
+# This is a user site published at the domain root; keep baseurl explicit for production builds.
+baseurl: ""
+# Repository identity used by jekyll-github-metadata in production builds and CI.
+repository: "SuryenduB/suryendub.github.io"
 url-pretty: "MIMAndBeyond"
 
 
@@ -288,7 +292,9 @@ paginate: 10
 kramdown:
   input: GFM
 
-remote_theme: daattali/beautiful-jekyll@6.0.1
+# Pinned to an immutable upstream commit (includes the mobile menu collapse fix).
+# Do not track master; update this SHA deliberately.
+remote_theme: daattali/beautiful-jekyll@7286eb8478fbd4265a6d2497c2e0f84d9a9326ba
 
 
 
@@ -318,6 +324,13 @@ exclude:
   - README.md
   - screenshot.png
   - docs/
+  - scripts/
+  - screenshots/
+  - node_modules/
+  - vendor/
+  - vendor/bundle/
+  - "assets/Screenshot 2026-*.png"
+  - _config_ci.yml
 
 plugins:
   - jekyll-remote-theme
