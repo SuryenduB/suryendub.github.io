@@ -1,26 +1,46 @@
-name: Beautiful Jekyll CI
-on: [push, pull_request]
+name: Site CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+  pages: read
+
 jobs:
   build:
-    name: Build Jekyll
+    name: Build site (Pages parity)
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: ruby/setup-ruby@v1
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Ruby 3.3
+        uses: ruby/setup-ruby@v1
         with:
           ruby-version: '3.3'
-      - name: Install dependencies
-        run: bundle install && bundle exec appraisal install
+          bundler-cache: true
+
       - name: Setup Pages
         id: configure-pages
         uses: actions/configure-pages@v5
+
       - name: Setup CI config
         run: |
           echo "---" > _config_ci.yml
-          echo "baseurl: ${{ steps.configure-pages.outputs.base_path }}" >> _config_ci.yml
+          echo "baseurl: \"${{ steps.configure-pages.outputs.base_path }}\"" >> _config_ci.yml
+
       - name: Build site
         env:
           JEKYLL_ENV: production
-        run: bundle exec appraisal jekyll build --future --config _config_ci.yml,_config.yml
-      - name: Upload artifact
+        run: bundle exec jekyll build --trace --config _config.yml,_config_ci.yml
+
+      - name: Smoke check build output
+        run: test -f _site/index.html
+
+      - name: Upload Page artifact
         uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
