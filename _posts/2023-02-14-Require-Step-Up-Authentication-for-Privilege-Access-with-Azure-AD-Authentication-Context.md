@@ -3,13 +3,12 @@ layout: post
 title: Step Up Authentication for Privilege Access with Azure AD Authentication Context
 subtitle: Don't leave your Azure AD environment vulnerable - Take action to secure it now!
 cover-img: /assets/img/PIM-Role-Assignment-Nestor.jpg
-thumbnail-img:  /assets/img/PIM.jpg
+thumbnail-img: /assets/img/PIM.jpg
 share-img: /assets/img/PIM-Role-Setting-Owner.jpg
 tags: [Azure, Azure AD, security, MFA,PIM, Privileged Identity Management]
 ---
 
-
-# Tutorial : Require Step Up Authentication for Privilege Access with Azure AD Authentication Context
+Tutorial : Require Step Up Authentication for Privilege Access with Azure AD Authentication Context
 
 To enhance the security of your administrators, it is recommended to enforce the use of multifactor authentication (MFA or 2FA). Multifactor authentication adds an additional layer of security by requiring users to provide multiple authentication factors, This approach enhances security by requiring users to provide multiple authentication factors, thereby lowering the risk of an attack through compromised passwords. 
 

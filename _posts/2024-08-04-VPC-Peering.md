@@ -1,13 +1,12 @@
 ---
 layout: post
 title: AWS Cookbook 2.11 Peering Two VPCs Together
-cover-img: assets/img/VPCPeering2.png
-thumbnail-img: assets/img/VPCPeering2.png
+cover-img: /assets/img/VPCPeering2.png
+thumbnail-img: /assets/img/VPCPeering2.png
 share-img: /assets/img/VPCPeering2.png
 tags: [ AWS , IAM , Networking , Permissions, Peering ]
 
 ---
-
 
 ## Table of Contents
 
@@ -25,13 +24,13 @@ Here is the existing architecture
 
 - In each VPC exists one EC2 instance.
 
-![](/assets/img/VPCPeering1.png)
+![Two VPCs with one EC2 instance in each](/assets/img/VPCPeering1.png)
 
 ## Design
 
 We need to request a peering connection between two VPCs, accept the peering connection, update the route table for each vac subnet.
 
-![](/assets/img/VPCPeering2.png)
+![VPC peering connection design between two VPCs](/assets/img/VPCPeering2.png)
 
 ## Steps
 
@@ -50,7 +49,7 @@ aws ec2 accept-vpc-peering-connection \
 --vpc-peering-connection-id $VPC_PEERING_CONNECTION_ID
 ```
 
-![](/assets/img/VPCPeeringAcceptOutput.png)
+![Output from accepting the VPC peering connection](/assets/img/VPCPeeringAcceptOutput.png)
 
 3. Add a route in each subnet to direct traffic destined for the peered Net to the VPC_PEERING_CONNECTION_ID
 
@@ -83,4 +82,4 @@ We connect to the EC2 instance by using SSM Session Manager:
 aws ssm start-session --target $INSTANCE_ID_1
 ```
 
-![](/assets/img/VPCPeeringValidation.png)
+![Connectivity validation between the peered VPCs](/assets/img/VPCPeeringValidation.png)

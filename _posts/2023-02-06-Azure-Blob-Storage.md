@@ -8,7 +8,8 @@ share-img: /assets/img/sta-cond-diag.jpg
 tags: [Azure , Storage , RBAC , Azure Security]
 ---
 
-# Azure Attribute-based Access Control (ABAC)
+Azure Attribute-based Access Control (ABAC)
+
 As an organization expands, the number of role assignments increases to implement more precise access control. With the addition of Attribute-based access control, we can reduce the role assignments and use conditions to restrict access to resources and grant access based on business requirements.  
 
 **Attribute-based Access Control (ABAC)** is a authorization method that defines access levels based on attributes of **security principals, resources, and requests**. ABAC allows granting access to a resource based on conditions expressed as predicates using these attributes. Azure ABAC extends Azure Role-Based Access Control (RBAC) by adding conditions to role assignments, enabling authorization based on principal, resource, and request attributes.  
@@ -18,7 +19,7 @@ This condition is expressed as a predicate using attributes associated with any 
 - Resource to which access is being requested
 - Parameters of the request  
 
-#### Currently available for:
+## Currently available for:
 - Standard storage accounts
 - Azure Blob Storage
 - Azure Data Lake Storage Gen2
@@ -89,7 +90,7 @@ $userObjectId = Get-AzADUser -UserPrincipalName $userUPN | Select-Object -Expand
 New-AzRoleAssignment -ObjectId $userObjectId -Scope $scope -RoleDefinitionId $roleDefinitionId -Description $description -Condition $condition -ConditionVersion $conditionVersion
 
 ```
-#### View the condition in the Azure portal
+### View the condition in the Azure portal
 ![Condition](/assets/img/sta-cond-portal.jpg) 
 
 ## Test the condition

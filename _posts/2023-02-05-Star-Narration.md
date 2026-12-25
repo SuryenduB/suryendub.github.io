@@ -8,8 +8,6 @@ share-img: /assets/img/path.jpg
 tags: [interview , security]
 ---
 
-# STAR Method of Narration
-
 The STAR method is a structured approach for answering behavioral interview questions, particularly those that ask about past experiences. STAR stands for:
 ```diff
 - S - Situation: Describe the context or background of the experience.

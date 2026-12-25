@@ -1,30 +1,27 @@
 ---
 layout: post
 title: Simplifying GitHub Authentication with Entra ID Federated Credentials- Terraforming Conditional Access Policies via GitHub Workflows
-subtitle :   Unlocking Secure and Automated Deployment of Conditional Access Policy
+subtitle:   Unlocking Secure and Automated Deployment of Conditional Access Policy
 cover-img: /assets/img/FID1.jpg
 thumbnail-img: /assets/img/FID1.jpg
 share-img: /assets/img/FID1.jpg
 tags: [ Azure Active Directory, EntraID, MicrosoftEntra, Security, ZeroTrust, Terraform, Devops]
 
 ---
-# Simplifying GitHub Authentication with Entra ID Federated Credentials: Terraforming Conditional Access Policies via GitHub Workflows - Part 1
-
-- [Simplifying GitHub Authentication with Entra ID Federated Credentials: Terraforming Conditional Access Policies via GitHub Workflows - Part 1](#simplifying-github-authentication-with-entra-id-federated-credentials-terraforming-conditional-access-policies-via-github-workflows---part-1)
-  - [Introduction](#introduction)
-    - [Authentication Challenge](#authentication-challenge)
-    - [Advantages of Workload Identity Federation (WIF)](#advantages-of-workload-identity-federation-wif)
-  - [Steps](#steps)
-    - [Create an Application Object in Entra ID Tenant](#create-an-application-object-in-entra-id-tenant)
-    - [Add Federated Credential for GitHub Repo](#add-federated-credential-for-github-repo)
-    - [Authentication Challenge](#authentication-challenge)
-    - [Advantages of Workload Identity Federation (WIF)](#advantages-of-workload-identity-federation-wif)
-    - [Create an Application Object in Entra ID Tenant](#create-an-application-object-in-entra-id-tenant)
-    - [Add Federated Credential for GitHub Repo](#add-federated-credential-for-github-repo)
-    - [Introduction to Entra ID Module For Terraform](#introduction-to-entra-id-module-for-terraform)
-    - [Authenticating with Federated Credentials](#authenticating-with-federated-credentials)
-    - [Azure AD Conditional Access Policy Configuration](#azure-ad-conditional-access-policy-configuration)
-    - [Setting up GitHub Action Workflow for Conditional Access Policy Deployment](#setting-up-github-action-workflow-for-conditional-access-policy-deployment)
+- [Introduction](#introduction)
+  - [Authentication Challenge](#authentication-challenge)
+  - [Advantages of Workload Identity Federation (WIF)](#advantages-of-workload-identity-federation-wif)
+- [Steps](#steps)
+  - [Create an Application Object in Entra ID Tenant](#create-an-application-object-in-entra-id-tenant)
+  - [Add Federated Credential for GitHub Repo](#add-federated-credential-for-github-repo)
+  - [Authentication Challenge](#authentication-challenge)
+  - [Advantages of Workload Identity Federation (WIF)](#advantages-of-workload-identity-federation-wif)
+  - [Create an Application Object in Entra ID Tenant](#create-an-application-object-in-entra-id-tenant)
+  - [Add Federated Credential for GitHub Repo](#add-federated-credential-for-github-repo)
+  - [Introduction to Entra ID Module For Terraform](#introduction-to-entra-id-module-for-terraform)
+  - [Authenticating with Federated Credentials](#authenticating-with-federated-credentials)
+  - [Azure AD Conditional Access Policy Configuration](#azure-ad-conditional-access-policy-configuration)
+  - [Setting up GitHub Action Workflow for Conditional Access Policy Deployment](#setting-up-github-action-workflow-for-conditional-access-policy-deployment)
 
   - [Conclusion](#conclusion)
 
@@ -51,7 +48,7 @@ We've chosen to implement Workload Identity Federation (WIF) due to its numerous
 
 So, how do federated identity credentials interact with GitHub and Entra ID?
 
-The process begins by establishing a trust relationship between an external identity provider (IdP), in this case, **GitHub**, and an app in [Entra ID ](#create-an-application-object-in-entraid-tenant) with a federated identity credential. This federated identity credential specifies which tokens from GitHub should be trusted by your application. Once this trust relationship is established, GitHub can exchange trusted tokens from the external identity provider for access tokens from the Microsoft identity platform. GitHub then utilizes this access token to access Azure AD-protected resources granted access by the workload. This eliminates the manual credential management burden and minimizes the risk of secret leakage or certificate expiration. For additional information and supported scenarios, please refer to workload identity federation.
+The process begins by establishing a trust relationship between an external identity provider (IdP), in this case, **GitHub**, and an app in [Entra ID ](#create-an-application-object-in-entra-id-tenant) with a federated identity credential. This federated identity credential specifies which tokens from GitHub should be trusted by your application. Once this trust relationship is established, GitHub can exchange trusted tokens from the external identity provider for access tokens from the Microsoft identity platform. GitHub then utilizes this access token to access Azure AD-protected resources granted access by the workload. This eliminates the manual credential management burden and minimizes the risk of secret leakage or certificate expiration. For additional information and supported scenarios, please refer to workload identity federation.
 
 ## Steps
 
@@ -373,6 +370,7 @@ permissions:
 ```
 
 The ```terraform-plan```  job runs on an Ubuntu virtual machine in ***Github hosted runner*** following steps:
+{% raw %}
 ```yaml
 terraform-plan:
     name: 'Terraform Plan'
@@ -384,6 +382,7 @@ terraform-plan:
       tfplanExitCode: ${{ steps.tf-plan.outputs.exitcode }}
 
 ```
+{% endraw %}
 
 1. Checks out the repository to the GitHub Actions runner.
 
@@ -435,6 +434,7 @@ steps:
 
 6.Logs in to Azure CLI with federated credentials.
 
+{% raw %}
 ```yaml
 # Az CLI Login with Federated Credentials
     - name: 'Az CLI login with Federated Credentials'
@@ -444,6 +444,7 @@ steps:
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
           allow-no-subscriptions: true
 ```
+{% endraw %}
 
 7.Generates an execution plan for Terraform and saves it to the EntraID/tfplan file.
 
@@ -503,6 +504,7 @@ steps:
 
 10.Posts the Terraform plan as a comment on the pull request (if applicable).
 
+{% raw %}
 ```yaml
 # If this is a PR post the changes
     - name: Push Terraform Output to PR
@@ -521,6 +523,7 @@ steps:
                 body: body
             })
 ```
+{% endraw %}
 
 Next it is the turn of The ```terraform-apply``` job to run (similarly in  an Ubuntu virtual machine for Github Runner)  and performs the following steps:
 
@@ -583,6 +586,7 @@ terraform-apply:
 
 Here is the complete workflow stored in .github/workflow folder.
 
+{% raw %}
 ```yaml
 name: 'Terraform Plan/Apply'
 
@@ -773,6 +777,7 @@ jobs:
 
 
 ```
+{% endraw %}
 
 Now it is time to test the entire thing.
 I have pushed the code to the master branch and this triggers the action workflow.

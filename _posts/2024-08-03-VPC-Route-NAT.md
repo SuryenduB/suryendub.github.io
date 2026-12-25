@@ -1,21 +1,19 @@
 ---
 layout: post
 title: AWS Cookbook 2.4 Connecting VPC to the Internet Using NAT Gateway
-cover-img: assets/img/VPCNATDesign.png
-thumbnail-img: assets/img/VPCNATDesign.png
+cover-img: /assets/img/VPCNATDesign.png
+thumbnail-img: /assets/img/VPCNATDesign.png
 share-img: /assets/img/VPCNATDesign.png
 tags: [ AWS , IAM , Networking , Permissions, NAT ]
 
 ---
-
-
 
 ## Table of Contents
 
 - [Introduction](#introduction)
 - [Design](#design)
 - [Steps](#steps)
-- [Validation Checks](#validation-checks)
+- [Validation Checks](#validation-check)
 
 ## Introduction
 

@@ -8,7 +8,8 @@ share-img: /assets/img/GCN3.png
 tags: [ Microsoft Graph, Azure Event Grid, Offboarding, Dynamic groups, Group governance, Access management ]
 
 ---
-# Keep Your Groups Compliant: Automate Offboarding with Microsoft Graph and Azure Event Grid
+
+Keep Your Groups Compliant: Automate Offboarding with Microsoft Graph and Azure Event Grid
 
 ## Table of Contents
 

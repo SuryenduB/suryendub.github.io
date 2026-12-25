@@ -7,7 +7,6 @@ share-img: /assets/img/AWSVPCDesign.png
 tags: [ AWS , IAM , Networking , Permissions ]
 
 ---
-# AWS Cookbook 2.2 Creating a Network Tier with Subnets and a Route Table in a VPC
 
 Here's the Table of Contents (TOC) for the provided document:
 
@@ -16,10 +15,6 @@ Here's the Table of Contents (TOC) for the provided document:
 1. [Introduction](#introduction)
 2. [Design](#design)
 3. [Steps](#steps)
-   1. [Deploy a VPC](#deploy-a-vpc)
-   2. [Create a Route Table](#create-a-route-table)
-   3. [Create Subnets](#create-subnets)
-   4. [Associate Route Table with Subnets](#associate-route-table-with-subnets)
 4. [Validation Checks](#validation-checks)
 5. [Cleanup](#cleanup)
    1. [Delete your subnets](#delete-your-subnets)

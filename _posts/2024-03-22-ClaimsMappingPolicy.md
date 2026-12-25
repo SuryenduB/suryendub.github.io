@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Securely Manage Application SSO Claims with Claims Mapping Policies in Microsoft Entra 
-subtittle: Modernize Application SSO Claims using Microsoft Graph, Terraform and Powershell
+subtitle: Modernize Application SSO Claims using Microsoft Graph, Terraform and Powershell
 cover-img: /assets/img/Architecture.png
 thumbnail-img: /assets/img/Architecture.png
 share-img: /assets/img/Architecture.png
@@ -11,8 +11,6 @@ tags: [ IAM, IGA , ENTRA, ENTRAID , SSO , SAML, OIDC, Graph, Terraform, Provisio
 readtime: true
 
 ---
-
-# Securely Manage Application SSO Claims with Claims Mapping Policies in Microsoft Entra 
 
 ## Table of Contents
 

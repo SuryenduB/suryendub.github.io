@@ -8,7 +8,6 @@ share-img: /assets/img/CCPBlogTitle1.png
 tags: [ Custom Claims Provider,  Entra ID Governance,  IDENTITY LIFECYCLE, Microsoft Entra, API  ]
 
 ---
-# How to add claims from external systems in Entra ID token using the custom claims provider
 
 ![Azure Spring Clean 2024](/assets/img/AzureSpringClean.png)
 
@@ -21,22 +20,21 @@ In such cases, we can use a custom claims provider to add claims from external s
 
 ## Table of Contents
 
-- [How to add claims from external systems in Entra ID token using the custom claims provider](#how-to-add-claims-from-external-systems-in-entra-id-token-using-the-custom-claims-provider)
-  - [Table of Contents](#table-of-contents)
-  - [Custom Claim Pipeline for ADFS](#custom-claim-pipeline-for-adfs)
-  - [What is a custom claims provider in EntraID?](#what-is-a-custom-claims-provider-in-entraid)
-  - [When do you need a custom claims provider?](#when-do-you-need-a-custom-claims-provider)
-  - [How does a custom claims provider work?](#how-does-a-custom-claims-provider-work)
-  - [How to get started with a custom claims provider?](#how-to-get-started-with-a-custom-claims-provider)
-  - [Step 1. Creating External API to fetch claims from external LDAP Directory](#step-1-creating-external-api-to-fetch-claims-from-external-ldap-directory)
-  - [Step 2: Create and register a custom authentication extension](#step-2-create-and-register-a-custom-authentication-extension)
-    - [2.1 Create a custom authentication extension](#21-create-a-custom-authentication-extension)
-    - [2.2 Grant admin consent](#22-grant-admin-consent)
-  - [Step 3: Configure our applications to receive tokens with claims from an external store](#step-3-configure-our-applications-to-receive-tokens-with-claims-from-an-external-store)
-    - [3.1 Configure the application to receive tokens with claims from an external store](#31-configure-the-application-to-receive-tokens-with-claims-from-an-external-store)
-    - [3.2 Update the application manifest to accept additional claims](#32-update-the-application-manifest-to-accept-additional-claims)
-    - [Test the application](#test-the-application)
-  - [Conclusion](#conclusion)
+- [Table of Contents](#table-of-contents)
+- [Custom Claim Pipeline for ADFS](#custom-claim-pipeline-for-adfs)
+- [What is a custom claims provider in EntraID?](#what-is-a-custom-claims-provider-in-entraid)
+- [When do you need a custom claims provider?](#when-do-you-need-a-custom-claims-provider)
+- [How does a custom claims provider work?](#how-does-a-custom-claims-provider-work)
+- [How to get started with a custom claims provider?](#how-to-get-started-with-a-custom-claims-provider)
+- [Step 1. Creating External API to fetch claims from external LDAP Directory](#step-1-creating-external-api-to-fetch-claims-from-external-ldap-directory)
+- [Step 2: Create and register a custom authentication extension](#step-2-create-and-register-a-custom-authentication-extension)
+  - [2.1 Create a custom authentication extension](#21-create-a-custom-authentication-extension)
+  - [2.2 Grant admin consent](#22-grant-admin-consent)
+- [Step 3: Configure our applications to receive tokens with claims from an external store](#step-3-configure-our-applications-to-receive-tokens-with-claims-from-an-external-store)
+  - [3.1 Configure the application to receive tokens with claims from an external store](#31-configure-the-application-to-receive-tokens-with-claims-from-an-external-store)
+  - [3.2 Update the application manifest to accept additional claims](#32-update-the-application-manifest-to-accept-additional-claims)
+  - [Test the application](#test-the-application)
+- [Conclusion](#conclusion)
 
 ## Custom Claim Pipeline for ADFS
 
@@ -138,7 +136,7 @@ Let's deploy the API by clicking on the deploy button at the top right corner of
 
 In this step, you register a custom authentication extension that is used by Microsoft Entra ID to call your Azure function. The custom authentication extension contains information about your REST API endpoint, the attribute collection start and submit actions that it parses from your REST API, and how to authenticate to your REST API.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an  [Application Administrator](~/identity/role-based-access-control/permissions-reference.md#application-developer) and [Authentication Administrator](~/identity/role-based-access-control/permissions-reference.md#authentication-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an  [Application Administrator](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator) and [Authentication Administrator](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference#authentication-administrator).
 
 1. Browse to **Identity** > **External Identities** > **Custom authentication extensions**.
 
@@ -231,7 +229,7 @@ This setup allows you to test OAuth2.0 and troubleshoot token claims for your En
 
 ### 3.2 Update the application manifest to accept additional claims
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Developer](~/identity/role-based-access-control/permissions-reference.md#application-developer).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Developer](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference#application-developer).
 
 1. Browse to **Identity** > **Applications** > **App registrations**.
 1. Select the app you  need to get the claim from the external system.

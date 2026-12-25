@@ -9,7 +9,8 @@ tags: [ Entra ID, Directory Extension Attributes, Custom Claims, SCIM Provisioni
 readtime: true
 
 ---
-# Customize your Entra ID Tenant with Directory Extension Attributes and use in Custom SSO Claims, SCIM Provisioning and Dynamic Groups
+
+Customize your Entra ID Tenant with Directory Extension Attributes and use in Custom SSO Claims, SCIM Provisioning and Dynamic Groups
 
 ## Table of Contents
 
@@ -305,7 +306,6 @@ It is time to put our configuration to the test. Sign in to the application with
 
 We can also use the same method to send the extension attribute in SAML Claims. We just need to update the Claims Mapping Policy to include the SAMLClaim Type attribute in our policy.
 
-```powershell
 ```powershell
 $claimsMappingPolicy = [ordered]@{
     "ClaimsMappingPolicy" = [ordered]@{

@@ -2,8 +2,8 @@
 layout: post
 title: AWS Cloud Resume Challenge
 subtitle:  Deploying Serverless Architecture  AWS Cloud Resume Challenge
-cover-img: assets/img/diagram-export-30-06-2024-12_37_32.png
-thumbnail-img: assets/img/diagram-export-30-06-2024-12_37_32.png
+cover-img: /assets/img/diagram-export-30-06-2024-12_37_32.png
+thumbnail-img: /assets/img/diagram-export-30-06-2024-12_37_32.png
 share-img: /assets/img/diagram-export-30-06-2024-12_37_32.png
 tags: [ AWS, Serverless , Cloud , Lambda , Python  ]
 
@@ -35,7 +35,7 @@ tags: [ AWS, Serverless , Cloud , Lambda , Python  ]
  8. [Step 9: Create the API Gateway to integrate with AWS Lambda.](#Step9:CreatetheAPIGatewaytointegratewithAWSLambda.)
  9. [Step 10: Create the GitHub Actions workflow.](#Step10:CreatetheGitHubActionsworkflow.)
 
-##  1. <a name='DeployingServerlessArchitectureinAWSCloud:AWSCloudResumeChallenge'></a>Deploying Serverless Architecture in AWS Cloud: AWS Cloud Resume Challenge
+##  1. <span id="DeployingServerlessArchitectureinAWSCloud:AWSCloudResumeChallenge"></span>Deploying Serverless Architecture in AWS Cloud: AWS Cloud Resume Challenge
  
 
 
@@ -51,12 +51,12 @@ Throughout this blog, I'll be documenting my experiences, from setting up the in
 
 
 
-##  2. <a name='Step1-3:CreatingtheFrontendwithHTMLandCSS'></a>Step 1 -3: Creating the Frontend with HTML and CSS
+##  2. <span id="Step1-3:CreatingtheFrontendwithHTMLandCSS"></span>Step 1 -3: Creating the Frontend with HTML and CSS
 
 
 I will keep these steps to the bare minimum. I have a rudimentary knowledge of HTML and CSS and mostly used online resources to build the front-end static page to create my resume.
 
-##  3. <a name='Step4:StaticWebsite:CreateS3BuckettohosttheStaticWebsite'></a>Step 4: Static Website:  Create S3 Bucket to host the Static Website
+##  3. <span id="Step4:StaticWebsite:CreateS3BuckettohosttheStaticWebsite"></span>Step 4: Static Website:  Create S3 Bucket to host the Static Website
 
 
 In this stage, we will establish a publicly accessible S3 bucket to host our website's static content. We will then configure the bucket for static website hosting and designate the appropriate index file. Finally, we will upload all necessary website files and folders. This streamlined deployment process ensures the CI/CD pipeline can seamlessly deploy updates by replacing the website content within the S3 bucket.
@@ -65,7 +65,7 @@ In this stage, we will establish a publicly accessible S3 bucket to host our web
 
 The following Terraform configuration sets up an Amazon S3 bucket with various configurations and permissions. Here is a brief documentation of each section:
 
-###  3.1. <a name='CreateS3Bucket:'></a>Create S3 Bucket:  
+###  3.1. <span id="CreateS3Bucket:"></span>Create S3 Bucket:
 Create an S3 bucket using the name specified in the `var.s3_name`  variable.
 ```
 resource "aws_s3_bucket" "sury-resume-bucket" {
@@ -76,7 +76,7 @@ resource "aws_s3_bucket" "sury-resume-bucket" {
 
 
 
-###  3.2. <a name='PublicAccessBlock:Configuresthepublicaccessblocksettingsforthebucket.'></a>Public Access Block: Configures the public access block settings for the bucket. 
+###  3.2. <span id="PublicAccessBlock:Configuresthepublicaccessblocksettingsforthebucket."></span>Public Access Block: Configures the public access block settings for the bucket.
 Here, it allows public ACLs and public policies, meaning the bucket can be accessed publicly.
 
 ```
@@ -93,7 +93,7 @@ resource "aws_s3_bucket_public_access_block" "example" {
 
 
 
-###  3.3. <a name='IAMPolicyDocument:'></a>IAM Policy Document: 
+###  3.3. <span id="IAMPolicyDocument:"></span>IAM Policy Document:
 Creates an IAM policy document allowing read access to all objects in the bucket for any principal.
 
 ```
@@ -117,7 +117,7 @@ data "aws_iam_policy_document" "allow_read_access_from_all_account" {
   }
 }
 ```
-###  3.4. <a name='BucketPolicy:'></a>Bucket Policy: 
+###  3.4. <span id="BucketPolicy:"></span>Bucket Policy:
 Attaches the previously defined IAM policy document to the bucket, allowing public read access to all objects.
 ```
 resource "aws_s3_bucket_policy" "allow_read_access_from_all_account" {
@@ -130,7 +130,7 @@ resource "aws_s3_bucket_policy" "allow_read_access_from_all_account" {
 
 
 
-###  3.5. <a name='WebsiteConfiguration:'></a>Website Configuration: 
+###  3.5. <span id="WebsiteConfiguration:"></span>Website Configuration:
 Configures the S3 bucket as a website with `index.html`  as the index document.
 
 ```
@@ -147,7 +147,7 @@ resource "aws_s3_bucket_website_configuration" "example" {
 
 
 
-###  3.6. <a name='UploadIndex.htmlObject:'></a>Upload Index.html Object: 
+###  3.6. <span id="UploadIndex.htmlObject:"></span>Upload Index.html Object:
 Uploads the `index.html`  file to the bucket.
 
 ```
@@ -164,7 +164,7 @@ resource "aws_s3_object" "object" {
   etag = filemd5("../index.html")
 }
 ```
-###  3.7. <a name='UploadImageFiles:'></a>Upload Image Files: 
+###  3.7. <span id="UploadImageFiles:"></span>Upload Image Files:
 Uploads all files from the `../images`  directory to the `images/`  folder in the bucket.
 ```
 resource "aws_s3_object" "test" {
@@ -175,7 +175,7 @@ resource "aws_s3_object" "test" {
   source = "../images/${each.value}"
 }
 ```
-###  3.8. <a name='CORSConfiguration:'></a>CORS Configuration: 
+###  3.8. <span id="CORSConfiguration:"></span>CORS Configuration:
 Configures CORS settings for the bucket, allowing all headers, POST and GET methods, and access from any origin.
 ```
 resource "aws_s3_bucket_cors_configuration" "allow_core" {
@@ -197,12 +197,12 @@ This setup effectively creates an S3 bucket configured as a public website, uplo
 
 
 
-##  4. <a name='Step5:SettingUpaCloudFrontDistributionforYourS3Bucket'></a>Step 5: Setting Up a CloudFront Distribution for Your S3 Bucket 
+##  4. <span id="Step5:SettingUpaCloudFrontDistributionforYourS3Bucket"></span>Step 5: Setting Up a CloudFront Distribution for Your S3 Bucket
 I will describe how to set up an AWS CloudFront distribution using Terraform with an S3 bucket as the origin. This setup ensures that your static website hosted on S3 can benefit from CloudFront's performance and security features.
 
 In this blog post, we'll walk through the process of setting up a CloudFront distribution for an S3 bucket. This setup allows you to serve your website content stored in the S3 bucket through the CloudFront content delivery network (CDN), providing faster delivery and better availability to your users.
 
-###  4.1. <a name='DefineLocalVariables'></a>Define Local Variables
+###  4.1. <span id="DefineLocalVariables"></span>Define Local Variables
 First, we define local variables to simplify our configuration:
 
 ```hcl
@@ -213,7 +213,7 @@ locals {
 ```
 - `s3_origin_id` : A unique identifier for the S3 origin.
 - `s3_domain_name` : The domain name of the S3 website endpoint. We will use the same s3 bucket we have created in the previous step.
-###  4.2. <a name='ConfiguretheCloudFrontDistribution'></a>Configure the CloudFront Distribution
+###  4.2. <span id="ConfiguretheCloudFrontDistribution"></span>Configure the CloudFront Distribution
 Next, we define the CloudFront distribution resource:
 
 ```hcl
@@ -224,7 +224,7 @@ default_root_object = "index.html"
 ```
 - `enabled` : Enables the CloudFront distribution.
 - `default_root_object` : Sets the default root object to `index.html` .
-###  4.3. <a name='DefinetheOrigin'></a>Define the Origin
+###  4.3. <span id="DefinetheOrigin"></span>Define the Origin
 We specify the S3 bucket as the origin for the CloudFront distribution:
 
 ```hcl
@@ -246,7 +246,7 @@ origin {
 
 
 
-###  4.4. <a name='ConfiguretheDefaultCacheBehaviortoredirectHTTPtoHTTPS.'></a>Configure the Default Cache Behavior to redirect HTTP to HTTPS.
+###  4.4. <span id="ConfiguretheDefaultCacheBehaviortoredirectHTTPtoHTTPS."></span>Configure the Default Cache Behavior to redirect HTTP to HTTPS.
 We configure the default cache behavior:
 
 ```hcl
@@ -272,7 +272,7 @@ default_cache_behavior {
 ```
 
 
-###  4.5. <a name='SetRestrictions'></a>Set Restrictions
+###  4.5. <span id="SetRestrictions"></span>Set Restrictions
 We define the restrictions for the distribution:
 
 ```hcl
@@ -287,7 +287,7 @@ restrictions {
 
 
 
-###  4.6. <a name='ConfiguretheViewerCertificate'></a>Configure the Viewer Certificate
+###  4.6. <span id="ConfiguretheViewerCertificate"></span>Configure the Viewer Certificate
 We'll leverage CloudFront's default certificate for viewers. As I am not creating a Route53 domain (mostly due to Amazon not verifying my account), I will skip the part of creating a custom SSL certificate and creating the necessary CName records.
 
 ```hcl
@@ -295,7 +295,7 @@ viewer_certificate {
   cloudfront_default_certificate = true
 }
 ```
-###  4.7. <a name='SetthePriceClass'></a>Set the Price Class
+###  4.7. <span id="SetthePriceClass"></span>Set the Price Class
 We set the price class for the distribution:
 
 ```hcl
@@ -307,7 +307,7 @@ price_class = "PriceClass_200"
 
 The URL for the distribution can be found under the Domain name column. For example_ _[﻿d1iw3f2bekq5bl.cloudfront.net](https://d1iw3f2bekq5bl.cloudfront.net/). Hopefully, you will see your static website by accessing this URL on your web browser.
 
-##  5. <a name='Step6:AddJavascripttofetchthevisitorscount.'></a>Step 6: Add Javascript to fetch the visitor's count.
+##  5. <span id="Step6:AddJavascripttofetchthevisitorscount."></span>Step 6: Add Javascript to fetch the visitor's count.
 In subsequent steps, we will create an API that returns the visitor's count. We will create the javascript to update the resume static website with the value.
 
 
@@ -346,7 +346,7 @@ This JavaScript code fetches data from the specified visitor's count API endpoin
     };
 </script>
 ```
-##  6. <a name='Step7:CreatetheDynamoDBTableUsingTerraform'></a>Step 7: Create the DynamoDB Table Using Terraform
+##  6. <span id="Step7:CreatetheDynamoDBTableUsingTerraform"></span>Step 7: Create the DynamoDB Table Using Terraform
 First, we'll set up DynamoDB as our NoSQL database using Terraform. DynamoDB is a fully managed NoSQL database service that provides fast and predictable performance with seamless scalability. This database will serve the purpose of hosting the visitor's count data.  
 
 ```
@@ -367,9 +367,9 @@ attribute {
 
 
 
-##  7. <a name='Step8:BuildtheAPItoreturnthevisitorscountwithAWSLambda.'></a>Step 8: Build the API to return the visitors count with AWS Lambda. 
+##  7. <span id="Step8:BuildtheAPItoreturnthevisitorscountwithAWSLambda."></span>Step 8: Build the API to return the visitors count with AWS Lambda.
 
-###  7.1. <a name='PythonScripttoreadthedatafromtheAWSthedynamodbtable'></a>Python Script to read the data from the AWS  the dynamodb table
+###  7.1. <span id="PythonScripttoreadthedatafromtheAWSthedynamodbtable"></span>Python Script to read the data from the AWS  the dynamodb table
 Before discussing the infrastructure and permission elements we need to build element, let's discuss the Python script in the AWS Lambda function. 
 
 
@@ -522,7 +522,7 @@ resource "aws_iam_role_policy_attachment" "lambda_dynamodb" {
 ```
 Now it is time to build the API Gateway to invoke the lambda function.
 
-##  8. <a name='Step9:CreatetheAPIGatewaytointegratewithAWSLambda.'></a>Step 9: Create the API Gateway to integrate with AWS Lambda. 
+##  8. <span id="Step9:CreatetheAPIGatewaytointegratewithAWSLambda."></span>Step 9: Create the API Gateway to integrate with AWS Lambda.
 Here, we're setting up an API Gateway endpoint and establishing a root resource within it. Once deployed, this setup enables access to the endpoint at "<URL>/count", with "count" representing the specific path name. This configuration supports the creation of multiple resources, each designated by distinct paths.
 
 Each API Gateway resource incorporates four key elements: Method request, Integration Request, Integration Response, and Method Response. These elements play crucial roles in handling incoming requests and managing outgoing responses with diverse processing capabilities.
@@ -715,7 +715,7 @@ Once the deployment is completed we can see Lambda Function is successfully inte
 
 
 
-##  9. <a name='Step10:CreatetheGitHubActionsworkflow.'></a>Step 10: Create the GitHub Actions workflow.
+##  9. <span id="Step10:CreatetheGitHubActionsworkflow."></span>Step 10: Create the GitHub Actions workflow.
 
 
 Now we take an exception from the original AWSResumeChallenge.

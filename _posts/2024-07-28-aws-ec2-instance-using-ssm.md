@@ -8,15 +8,12 @@ tags: [ AWS , IAM , Security , Permissions ]
 
 ---
 
-# AWS CookBook 1.6 Connecting to EC2 Instances using AWS SSM Session Manager
-
 #aws/cookbook/security
 
-1. [AWS CookBook 1.6 Connecting to EC2 Instances using AWS SSM Session Manager](#aws-cookbook-16-connecting-to-ec2-instances-using-aws-ssm-session-manager)
-   1. [Introduction](#introduction)
-   2. [Problem](#problem)
-   3. [Solutions](#solutions)
-   4. [Steps](#steps)
+1. [Introduction](#introduction)
+2. [Problem](#problem)
+3. [Solutions](#solutions)
+4. [Steps](#steps)
 
 ## Introduction
 

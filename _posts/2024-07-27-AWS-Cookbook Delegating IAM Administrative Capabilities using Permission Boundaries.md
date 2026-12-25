@@ -8,15 +8,12 @@ tags: [ AWS , IAM , Security , Permissions  ]
 
 ---
 
-# AWS CookBook 1.5 Delegating IAM Administrative Capabilities using Permission Boundaries
-
 #aws/cookbook/security
 
-1. [AWS CookBook 1.5 Delegating IAM Administrative Capabilities using Permission Boundaries](#aws-cookbook-15-delegating-iam-administrative-capabilities-using-permission-boundaries)
-   1. [**Problem** ](#problem)
-   1. [**Discussions**](#discussions)
-   1. [**Solution**](#solution)
-   1. [**Validation Checks**](#validation-checks)
+1. [**Problem** ](#problem)
+1. [**Discussions**](#discussions)
+1. [**Solution**](#solution)
+1. [**Validation Checks**](#validation-checks)
 
 ## **Problem**
 
@@ -34,7 +31,7 @@ Permission Boundaries act as a guardrail and limit privilege escalation. In orde
 
 Here are few more details:
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/YQsK4MtsELU" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/YQsK4MtsELU" title="YouTube video: Delegating IAM administrative capabilities using permission boundaries" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 ## **Solution**
 
@@ -354,4 +351,4 @@ TEST_ROLE_1=$(aws iam create-role --role-name AWSCookbookSuryendu105test1 \
 
 We can verify that the role is created in the console.
 
-![](/assets/img/AWSRole.png)
+![IAM role created in the AWS console](/assets/img/AWSRole.png)

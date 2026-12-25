@@ -9,9 +9,6 @@ share-img: /assets/img/tf-storage.jpg
 tags: [Azure security, Microsoft Defender for Cloud, Terraform, Infrastructure as Code, Azure resources, AzureRM Provider, Security API, MDC , IAC]
 ---
 
-
-# Enabling Microsoft Defender for Cloud Plan using Terraform
-
 Terraform is a widely adopted **Infrastructure as Code (IAC)** tool that is utilized extensively by enterprises that prioritize Azure security. It is recommended to deploy all Azure security-related configurations using Terraform to ensure consistency.  
 
 ## Review Enabled Defender Plans from Azure Portal
@@ -140,11 +137,11 @@ The following files are present in the Terraform workspace:
 
 Details about the security center-related resources can be found in the [AzureRM Provider documentation](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/advanced_threat_protection), which is aggregated under the "Security Center" section. The resource required to enable the Microsoft Defender plan in the subscription is used in the following code snippets.
   
-#### data.tf
+### data.tf
 ```terraform
 data "azurerm_subscription" "current" {}
 ```
-#### main.tf
+### main.tf
 ```terraform
 terraform {
   required_version = ">=0.12"

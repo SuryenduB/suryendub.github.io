@@ -10,9 +10,6 @@ readtime: true
 
 ---
 
-
-# Containerization using Docker for IIQ
-
 Containerization using Docker has become increasingly popular in the world of software development and deployment. It addresses the challenges of deploying applications across different environments by providing a consistent and isolated runtime environment. With Docker, applications and their dependencies are packaged into containers, which encapsulate everything needed to run the application, including the code, runtime, system tools, and libraries. This eliminates the "it works on my machine" problem and ensures that applications run consistently across different environments, from development to production.
 
 I recently came across a resource for containerizing IdentityIQ (IIQ) using Docker, and I wanted to share some insights on how this can be done.

@@ -9,8 +9,6 @@ tags: [ Azure Active Directory, EntraID, Networking, ZeroTrust, Security]
 
 ---
 
-# Entra ID Alternate Login ID: A Useful Feature with Some Potential Pitfalls
-
 ## What is Entra ID Alternate Login ID?
 
 In Entra ID, an alternate login ID is like an optional way to log in using a Proxy Address. It's a different ID that's not your usual username (UPN). This can be really helpful when your usual ID is hard to remember or when, due to business or compliance reasons, the organization doesn't want to use the on-premises UPN to sign in to Entra ID.

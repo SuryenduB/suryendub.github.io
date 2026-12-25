@@ -5,12 +5,11 @@ subtitle:  Enforce Best Practices for Azure AD Applications using Terraform and 
 cover-img: /assets/img/terramod1.png
 thumbnail-img: /assets/img/terramod2.png
 share-img: /assets/img/terramod1.png
-tags: [ Terraform,Entra ID,Application Registration,Access management,Access packages,Identity Governance,RBAC,Catalog
-Application Management ]
+tags: [Terraform, Entra ID, Application Registration, Access management, Access packages, Identity Governance, RBAC, Catalog Application Management]
 
 ---
+## Prevent Overpriviliged Application Creation and tie it to Identity Governance in Entra ID
 
-# Prevent Overpriviliged Application Creation and tie it to Identity Governance in Entra ID
 ## Table of Contents
 
 

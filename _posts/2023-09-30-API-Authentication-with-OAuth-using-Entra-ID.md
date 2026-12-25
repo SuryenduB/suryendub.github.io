@@ -1,13 +1,14 @@
 ---
 layout: post
 title: How to Implement API Authentication with OAuth using Entra ID
-subtitle :   Demystifying API Authentication
+subtitle:   Demystifying API Authentication
 cover-img: /assets/img/API-OAuth-01.png
 thumbnail-img: /assets/img/API-OAuth-01.png
 share-img: /assets/img/API-OAuth-01.png
 tags: [ Azure Active Directory, EntraID, MicrosoftEntra, Security, ZeroTrust, API , OAuth]
 
 ---
+
 ## Table of Contents
 
 - [Introduction](#introduction)
@@ -242,8 +243,7 @@ Now that we have registered the API and the API Consumer application, and grante
 Showing this is beyond the scope of this article, as an alternative you can use the Azure API Management to offload the authentication and authorization logic from the API.
 
 Now let's add a user to the Dashboard App and request the access token.
-`https://login.microsoftonline.com/{{tenant-id}}/oauth2/v2.0/authorize?client_id={{Dashboard App Application ID}}&nonce=defaultNonce&response_type=token&redirect_uri=https%3A%2F%2Fjwt.ms&scope=api://{{Cat API App ID}}/catapi.access
-`
+{% raw %}`https://login.microsoftonline.com/{{tenant-id}}/oauth2/v2.0/authorize?client_id={{Dashboard App Application ID}}&nonce=defaultNonce&response_type=token&redirect_uri=https%3A%2F%2Fjwt.ms&scope=api://{{Cat API App ID}}/catapi.access`{% endraw %}
 User will be prompted to sign in and consent to the API permissions.![API Authentication with OAuth](/assets/img/API-OAuth-05.png). Notice that the access token requires permission for the Access Cat API scope.![API Authentication with OAuth](/assets/img/API-OAuth-06.png)
 
 We can verify the access token at `https://jwt.ms.` The access token is a JWT token and it contains the audience claim which is the API App ID, the issuer claim which is the Entra ID tenant ID, and the scp claim is is the API scope configured. 

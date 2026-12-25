@@ -1,0 +1,186 @@
+# Generated from post cover/thumbnail images: intrinsic dimensions and WebP variants.
+# Original image URLs remain unchanged and act as the fallback.
+"/assets/img/API-OAuth-01.png":
+  width: 1045
+  height: 661
+  webp: "/assets/img/API-OAuth-01.webp"
+"/assets/img/APIBlog7.png":
+  width: 588
+  height: 239
+  webp: "/assets/img/APIBlog7.webp"
+"/assets/img/AWSIAMPolicy.png":
+  width: 1386
+  height: 942
+  webp: "/assets/img/AWSIAMPolicy.webp"
+"/assets/img/AWSRole.png":
+  width: 3030
+  height: 2048
+  webp: "/assets/img/AWSRole.webp"
+"/assets/img/AWSVPCDesign.png":
+  width: 1984
+  height: 1116
+  webp: "/assets/img/AWSVPCDesign.webp"
+"/assets/img/AWSVPCInternet.png":
+  width: 1884
+  height: 1256
+  webp: "/assets/img/AWSVPCInternet.webp"
+"/assets/img/Architecture.png":
+  width: 1228
+  height: 540
+  webp: "/assets/img/Architecture.webp"
+"/assets/img/AzureSpringClean.png":
+  width: 2545
+  height: 1429
+  webp: "/assets/img/AzureSpringClean.webp"
+"/assets/img/CABlog16.png":
+  width: 970
+  height: 553
+  webp: "/assets/img/CABlog16.webp"
+"/assets/img/CCPBlogTitle1.png":
+  width: 1336
+  height: 708
+  webp: "/assets/img/CCPBlogTitle1.webp"
+"/assets/img/ConnectionEC2SSM.png":
+  width: 2372
+  height: 1242
+  webp: "/assets/img/ConnectionEC2SSM.webp"
+"/assets/img/ConvertToInternalThumb.png":
+  width: 751
+  height: 199
+  webp: "/assets/img/ConvertToInternalThumb.webp"
+"/assets/img/Existing%20Identity%20Enterprise%20.jpg":
+  width: 834
+  height: 582
+  webp: "/assets/img/Existing%20Identity%20Enterprise%20.webp"
+"/assets/img/ExtensionAttributeBlog33.png":
+  width: 1366
+  height: 744
+  webp: "/assets/img/ExtensionAttributeBlog33.webp"
+"/assets/img/FID1.jpg":
+  width: 2225
+  height: 889
+  webp: "/assets/img/FID1.webp"
+"/assets/img/Future%20Identity%20Enterprise%20Bulk%20API%20.jpg":
+  width: 751
+  height: 370
+  webp: "/assets/img/Future%20Identity%20Enterprise%20Bulk%20API%20.webp"
+"/assets/img/GCN1.png":
+  width: 1597
+  height: 715
+  webp: "/assets/img/GCN1.webp"
+"/assets/img/GCN3.png":
+  width: 512
+  height: 512
+  webp: "/assets/img/GCN3.webp"
+"/assets/img/HRTest10.png":
+  width: 676
+  height: 814
+  webp: "/assets/img/HRTest10.webp"
+"/assets/img/LAPSTitle.jpg":
+  width: 2560
+  height: 1302
+  webp: "/assets/img/LAPSTitle.webp"
+"/assets/img/PIM-Role-Assignment-Nestor.jpg":
+  width: 2883
+  height: 579
+  webp: "/assets/img/PIM-Role-Assignment-Nestor.webp"
+"/assets/img/PIM.jpg":
+  width: 297
+  height: 300
+  webp: "/assets/img/PIM.webp"
+"/assets/img/PIMForApp22.jpg":
+  width: 900
+  height: 550
+  webp: "/assets/img/PIMForApp22.webp"
+"/assets/img/PowershellConnector.jpeg":
+  width: 1024
+  height: 1024
+  webp: "/assets/img/PowershellConnector.webp"
+"/assets/img/Private%20Access%20To%20LDAP.jpg":
+  width: 1051
+  height: 420
+  webp: "/assets/img/Private%20Access%20To%20LDAP.webp"
+"/assets/img/ProxyAddress6.jpg":
+  width: 1507
+  height: 427
+  webp: "/assets/img/ProxyAddress6.webp"
+"/assets/img/RoleActivationLogo.png.jpg":
+  width: 1024
+  height: 1024
+  webp: "/assets/img/RoleActivationLogo.png.webp"
+"/assets/img/RoleActivationThumbnail.png":
+  width: 1024
+  height: 1024
+  webp: "/assets/img/RoleActivationThumbnail.webp"
+"/assets/img/SCIM-Identity-Governance.jpg":
+  width: 1719
+  height: 1635
+  webp: "/assets/img/SCIM-Identity-Governance.webp"
+"/assets/img/SCIM-Part2-4.png":
+  width: 1560
+  height: 1521
+  webp: "/assets/img/SCIM-Part2-4.webp"
+"/assets/img/TerraformAssociate.png":
+  width: 704
+  height: 704
+  webp: "/assets/img/TerraformAssociate.webp"
+"/assets/img/VPCNATDesign.png":
+  width: 2464
+  height: 1384
+  webp: "/assets/img/VPCNATDesign.webp"
+"/assets/img/VPCPeering2.png":
+  width: 2912
+  height: 1638
+  webp: "/assets/img/VPCPeering2.webp"
+"/assets/img/alz.png":
+  width: 784
+  height: 290
+  webp: "/assets/img/alz.webp"
+"/assets/img/blp-thumb.jpg":
+  width: 768
+  height: 480
+  webp: "/assets/img/blp-thumb.webp"
+"/assets/img/cross-tenant.jpg":
+  width: 1806
+  height: 768
+  webp: "/assets/img/cross-tenant.webp"
+"/assets/img/diagram-export-30-06-2024-12_37_32.png":
+  width: 4315
+  height: 3731
+  webp: "/assets/img/diagram-export-30-06-2024-12_37_32.webp"
+"/assets/img/download.png":
+  width: 512
+  height: 512
+  webp: "/assets/img/download.webp"
+"/assets/img/iiq-container6.png":
+  width: 512
+  height: 512
+  webp: "/assets/img/iiq-container6.webp"
+"/assets/img/path.jpg":
+  width: 1199
+  height: 585
+  webp: "/assets/img/path.webp"
+"/assets/img/sta-cond-diag.jpg":
+  width: 1176
+  height: 717
+  webp: "/assets/img/sta-cond-diag.webp"
+"/assets/img/taras-shypka-iFSvn82XfGo-unsplash.jpg":
+  width: 5184
+  height: 3456
+  webp: "/assets/img/taras-shypka-iFSvn82XfGo-unsplash.webp"
+"/assets/img/terramod1.png":
+  width: 512
+  height: 512
+  webp: "/assets/img/terramod1.webp"
+"/assets/img/terramod2.png":
+  width: 781
+  height: 737
+  webp: "/assets/img/terramod2.webp"
+"/assets/img/tf-storage.jpg":
+  width: 435
+  height: 252
+  webp: "/assets/img/tf-storage.webp"
+"/assets/img/thumb.png":
+  width: 424
+  height: 423
+  webp: "/assets/img/thumb.webp"

@@ -8,7 +8,6 @@ tags: [ IAM, IGA , ENTRA, ENTRAID , ConditionAccess , CA Policy]
 readtime: true
 
 ---
-# Require Re-authentication for Registering Security Info
 
 Microsoft deserves commendation for its relentless efforts in pushing organizations to adopt **stronger authentication methods**. However, it is important to acknowledge that even with these measures in place, bad actors can still gain unauthorized access to employee accounts through tactics such as phishing and social engineering. Once inside, they can add authentication methods of their choice to bypass multi-factor authentication (MFA). This is why it is important to require users to re-authenticate every time they register their security information.
 
@@ -52,7 +51,7 @@ Click “Create” to save your policy.
 When a user tries to register new security information, they will be prompted to re-authenticate.
 
 <div style="display: flex; justify-content: center;">
-  <video controls>
+  <video preload="metadata" poster="/assets/img/posters/role-activation-reauth.jpg" controls>
     <source src="/assets/img/RoleActivation9_muted.mp4" type="video/mp4">
     Your browser does not support the video tag.
   </video>

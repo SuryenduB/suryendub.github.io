@@ -9,10 +9,7 @@ tags: [ Azure Active Directory, Multi-Tenant Organization, Cross-Tenant Synchron
 
 ---
 
-
-
-
-# Cross Tenant Sync
+Cross Tenant Sync
 
 [Cross-tenant synchronization](https://learn.microsoft.com/en-us/azure/active-directory/multi-tenant-organizations/cross-tenant-synchronization-overview) is a new feature in Azure Active Directory for connecting individuals across multiple tenants in a [Multi-tenant organization](https://learn.microsoft.com/en-us/azure/active-directory/multi-tenant-organizations/).
 

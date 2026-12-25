@@ -8,8 +8,7 @@ share-img: /assets/img/TerraformAssociate.png
 tags: [IAC,Terraform,Exam,Certification]
 ---
 
-
-# Terraform Associate Level Questions Part 2
+Terraform Associate Level Questions Part 2
 
 > How many ways you can assign variables in the configuration?
 * Define a variable within a module or configuration file
@@ -87,7 +86,7 @@ Skips plugin installation. Terraform will use plugins installed in the user plug
 
 In Terraform, dependencies are relationships between resources that affect the order in which they are created and destroyed. There are two types of dependencies in Terraform: implicit and explicit.
 
-#### Implicit Dependencies:
+## Implicit Dependencies:
 
 Implicit dependencies are relationships between resources that are automatically detected by Terraform based on the resource configuration. For example, if you create an Azure resource group and then create an Azure virtual machine that uses that resource group, Terraform will automatically detect the dependency between the two resources.
 
@@ -114,7 +113,7 @@ resource_group_name = azurerm_resource_group.example.name
 
 In this example, the `azurerm_virtual_machine` resource has an implicit dependency on the `azurerm_resource_group` and `azurerm_network_interface` resources because it references them in its configuration.
 
-#### Explicit Dependencies:
+## Explicit Dependencies:
 
 Explicit dependencies are relationships between resources that are defined explicitly in the Terraform configuration. You can use the `depends_on` attribute to specify explicit dependencies between resources.
 
@@ -145,6 +144,7 @@ depends_on = [azurerm_storage_account.example]
 In this example, the `azurerm_storage_blob` resource has an explicit dependency on the `azurerm_storage_account` resource because it specifies the `depends_on` attribute with the `azurerm_storage_account.example` reference.
 
 > How do you save the execution plan?
+
 ```
 terraform plan -out=tfplan
 
@@ -152,6 +152,7 @@ terraform plan -out=tfplan
 
 terraform apply tfplan
 ```
+
 >What is a partial configuration in terms of configuring Backends?
 
 In Terraform, a partial configuration is a way to specify only a subset of the full configuration for a particular resource or backend. 

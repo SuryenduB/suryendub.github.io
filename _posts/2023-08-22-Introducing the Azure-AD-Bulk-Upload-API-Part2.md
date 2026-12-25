@@ -1,13 +1,14 @@
 ---
 layout: post
 title: Embracing the New, A Journey from  Legacy Hybrid Chaos to Modern Identity Management
-cover-img: /assets/img/Future Identity Enterprise Bulk API .jpg
-thumbnail-img: /assets/img/Future Identity Enterprise Bulk API .jpg
-share-img: /assets/img/Future Identity Enterprise Bulk API .jpg
+cover-img: /assets/img/Future%20Identity%20Enterprise%20Bulk%20API%20.jpg
+thumbnail-img: /assets/img/Future%20Identity%20Enterprise%20Bulk%20API%20.jpg
+share-img: /assets/img/Future%20Identity%20Enterprise%20Bulk%20API%20.jpg
 tags: [ Azure Active Directory, EntraID , AzureAD , MicrosoftGraph , Provisioning , BulkAPI , MIM]
 
 ---
-#  The Next Generation of Provisioning for Enterprise IAM - Part 2
+
+The Next Generation of Provisioning for Enterprise IAM - Part 2
 
 Continuing the same discussion from my Previous article [The Next Generation of Provisioning for Enterprise IAM](https://suryendub.github.io/2023-08-21-Introducing-the-Azure-AD-Bulk-Upload-API/), we did manage to break the link between on premise active directory and Entra ID , for our Pilot Users. We Managed to restore the user with same attributes as cloud only user.
 
@@ -50,7 +51,7 @@ Switch the Provisioning Mode from Manual to Automatic.
 
 Once the save operation is successful, we will see two more expansion panels – one for Mappings and one for Settings. Before proceeding to the next step, we need to provide a valid notification email id and Save the configuration once more.
 
-![](https://learn.microsoft.com/en-us/azure/active-directory/app-provisioning/media/inbound-provisioning-api-configure-app/provisioning-notification-email.png)
+![Provisioning notification email setting in the Microsoft Entra admin center](https://learn.microsoft.com/en-us/azure/active-directory/app-provisioning/media/inbound-provisioning-api-configure-app/provisioning-notification-email.png)
 
 
 ### Grant Permission for API Driven Provisioning

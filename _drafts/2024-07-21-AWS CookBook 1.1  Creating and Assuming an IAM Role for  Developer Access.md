@@ -78,7 +78,7 @@ As an IAM Engineer, it is always our responsibility to ensure high privileged pe
    --role-session-name AWSSuryendu101
    ```
    7. We will get output similar to this.
-   ![](image.png)
+   ![AWS CLI output after assuming the IAM role](/assets/img/draft-awscli-assume-role.png)
    8. If we would like to enforce MFA, at the time of Role assumption, we can adda condition in our assume policy.
    ```
    {

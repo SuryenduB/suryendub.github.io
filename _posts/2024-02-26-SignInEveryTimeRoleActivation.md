@@ -9,7 +9,6 @@ tags: [ IAM, IGA , PIM, ENTRA, ENTRAID]
 readtime: true
 
 ---
-# Require Sign in every time a user activates role membership in Entra ID
 
 One of the most common Privileged Identity Management (PIM) requirements is the ability to require sign-in every time a user activates a role membership and depending on the role permissions have a different level of secure authentication methods, like phishing-resistant security keys, passkeys or biometrics. In this article, we will show how you can configure Entra ID PIM to require sign-in every time a user activates a role membership.
 
@@ -82,8 +81,8 @@ Click “Create” to save your policy.
 When an admin activates the role membership for the role with the authentication context `Tier 0 Role Activation (Sign-in Everytime)` they are prompted to sign in again to complete the activation.
 
 <center>
-<video width="320" height="240" controls>
-  <source src="/assets/img/RoleActivation8 (1).mp4" type="video/mp4">
+<video preload="metadata" poster="/assets/img/posters/role-activation-signin.jpg" width="320" height="240" controls>
+  <source src="/assets/img/RoleActivation8%20(1).mp4" type="video/mp4">
 </video>
 </center>
 
