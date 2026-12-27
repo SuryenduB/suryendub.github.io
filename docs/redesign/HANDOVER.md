@@ -386,5 +386,60 @@ Core Web Vitals from live production traffic are still not available):
   CSS) reduced `/projects/` CLS from 0.28 to 0 and raised its performance
   score from 61 to 74. Repeated runs vary with live third-party ad/CDN
   responses; these are local measurements, not field Core Web Vitals.
+  **Superseded in §9:** the blanket 280/300 px reservation created visible
+  blank bands when ads did not fill, so §9 replaces it with collapsed-by-default
+  ad slots.
 - **Remote-side rollback:** GitHub Pages legacy branch build will rebuild from
   reverted `master`; no separate deployment configuration was added.
+
+## 9. Post-deployment accuracy and UX iteration (Phase 14)
+
+Addressed the second live-site review (8.5/10) of deployment `96dd084`:
+
+- **GitHub Actions authentication fixed (P1)** in
+  `_posts/2026-12-27-entra-lifecycle-workflows-as-code.md`: removed the
+  unresolvable `microsoft/setup-msgraph-powershell@v1` action and the incorrect
+  `Connect-MgGraph -Identity` calls in both `plan` and `apply`. The examples now
+  install `Microsoft.Graph.Authentication`, obtain a Graph token via
+  `az account get-access-token --resource-type ms-graph`, and pass it to
+  `Connect-MgGraph -AccessToken`. The prose explains GitHub OIDC via
+  `azure/login@v2`, why `-Identity` does not apply, and the required Graph
+  application permissions and admin consent for the service principal.
+- **Drift detection strengthened (P2):** the reconciliation snippet now builds
+  a normalized `Get-WorkflowFingerprint` covering category, description,
+  `isEnabled`, trigger type/attribute/offset, scope type/rule, and ordered tasks
+  with `isEnabled`, `continueOnError`, display name, and normalized arguments.
+  It is explicitly scoped as a narrow guard over declared properties, not a
+  full reconciliation engine; `isSchedulingEnabled` remains a post-preview
+  tenant promotion. `Prefer: include-unknown-enum-members` is sent on reads.
+- **Editorial accuracy (P2):** the Pester example is explicitly labelled a
+  Joiner/Leaver starter, with `mover`/`extensibility` and the evolvable-enum
+  header documented; the 100-vs-50 workflow-count discrepancy between
+  Microsoft's Graph/"What are lifecycle workflows?" docs and the ID Governance
+  licensing fundamentals page is flagged, with the lower figure recommended for
+  planning. Added authoritative references.
+- **Cross-Tenant Synchronization breadcrumb (P2):** body navigation now uses
+  current **Microsoft Entra ID** labels and *Automatically redeem invitations
+  with the tenant*, while explicitly noting the legacy Azure AD / Preview labels
+  visible in the original screenshots. Historical title/tags are unchanged.
+- **Ad-space blank bands fixed (P1):** removed `.page-ad-slot` from
+  `_layouts/page.html` and the blanket 280/300 px `min-height` from
+  `assets/css/site.css`. Ad slots now stay collapsed by default and reveal only
+  when AdSense sets `data-ad-status="filled"`, so unfilled slots no longer leave
+  blank gaps on About, static pages, or the homepage.
+- **LCP optimization:** the homepage featured-guide hero image in
+  `_includes/homepage/featured-guide.html` is no longer `loading="lazy"` and now
+  carries `fetchpriority="high"`; Lighthouse identified it as the LCP element.
+
+**Verification (local production build, 64 pages, 51 posts, 0 validator
+warnings, 6 unit tests):** PowerShell snippets parse with 0 syntax errors and
+the fingerprint detects trigger/continueOnError changes while tolerating
+argument reordering; GitHub Actions YAML parses; all edited rendered HTML
+verified. Browser checks across 6 routes × 2 viewports show 0 px ad-slot height
+with no horizontal overflow, and clean About/homepage screenshots with no blank
+bands. axe-core 4.10.3: 0 violations on 7 representative routes. Lighthouse
+12.8.2: A11y 100, SEO 100, Best Practices 96 (`errors-in-console` from live
+third-party ad requests), home LCP improved from 8.1 s to 4.5–5.7 s, CLS 0–0.028
+(remaining home CLS traced to Google Fonts swap, not ads). Field Core Web Vitals
+remain unmeasured; live filled-ad CLS should be checked via Search Console /
+CrUX after deployment.

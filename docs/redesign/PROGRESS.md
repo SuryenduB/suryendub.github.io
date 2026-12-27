@@ -139,3 +139,24 @@ merged and pushed to `master` (`2481f45`).
   token contrast, CommentBox iframe title, and task-list checkbox labels), and
   Lighthouse 12.8.2 on 4 routes (A11y/BP/SEO 100; Perf 70–81; CLS 0–0.028
   after reserving ad space on utility pages).
+
+## Phase 14 — Accuracy and blank ad-space fixes (Complete)
+- Replaced the broken Graph PowerShell GitHub Actions example (`setup-msgraph-powershell@v1`,
+  `Connect-MgGraph -Identity`) with `Install-Module Microsoft.Graph.Authentication`
+  + `az account get-access-token --resource-type ms-graph` +
+  `Connect-MgGraph -AccessToken` in both `plan` and `apply`, and documented the
+  required Graph app permissions/admin consent and the `-Identity` distinction.
+- Strengthened the reconciliation drift guard with a normalized
+  `Get-WorkflowFingerprint` (trigger, scope, ordered tasks, arguments,
+  `continueOnError`, category, `isEnabled`) plus
+  `Prefer: include-unknown-enum-members`; explicitly qualified its scope.
+- Qualified the Joiner/Leaver starter coverage (`mover`, `extensibility`) and
+  Microsoft's conflicting 100-vs-50 workflow limits, with current references.
+- Updated Cross-Tenant Synchronization portal breadcrumbs to Microsoft Entra ID
+  while preserving historical screenshots/title context.
+- Removed the blanket 280/300 px ad reservation from `_layouts/page.html` and
+  `assets/css/site.css`; `.ad-slot` now collapses unless AdSense reports
+  `data-ad-status="filled"`. Set `fetchpriority="high"` on the homepage's LCP
+  hero image. Verified with PowerShell parser, YAML parser, Jekyll build,
+  validator, unit tests, Playwright ad-height checks, axe-core, and Lighthouse.
+  Details in `HANDOVER.md` §9.

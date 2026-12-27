@@ -22,7 +22,7 @@
         <a class="featured-guide-media" href="{{ featured_post.url | relative_url }}" data-track="featured-article" data-placement="home-primary" tabindex="-1" aria-hidden="true">
           <picture>
             {% if image_meta.webp %}<source srcset="{{ image_meta.webp | relative_url }}" type="image/webp">{% endif %}
-            <img src="{{ feat_img | relative_url }}" alt="" loading="lazy" decoding="async"{% if image_meta.width %} width="{{ image_meta.width }}" height="{{ image_meta.height }}"{% endif %}>
+            <img src="{{ feat_img | relative_url }}" alt="" fetchpriority="high" decoding="async"{% if image_meta.width %} width="{{ image_meta.width }}" height="{{ image_meta.height }}"{% endif %}>
           </picture>
         </a>
       {% endif %}

@@ -53,9 +53,9 @@ Follow the following steps to configure **Cross Tenant Synchronization**:
 
 * Sign in to the Azure portal as an administrator in the target tenant.
 
-* Select Azure Active Directory > External Identities.
+* Select **Microsoft Entra ID > External Identities** (called *Azure Active Directory > External Identities* in the screenshots below).
 
-* Select Cross-tenant access settings.
+* Select **Cross-tenant access settings**.
 
 * On the Organization settings tab, select Add organization.
 
@@ -68,7 +68,7 @@ Follow the following steps to configure **Cross Tenant Synchronization**:
 
     ![Consent prompt](/assets/img/cross-tenant-external-2.jpg)
 
-* Select the Cross-tenant sync (Preview) tab.
+* Select the **Cross-tenant sync** tab (labelled *Cross-tenant sync (Preview)* in the original screenshot).
 
 * Check the Allow users sync into this tenant check box.  
     ![Allow user sync](/assets/img/cross-tenant-external-3.jpg)
@@ -82,9 +82,9 @@ Follow the following steps to configure **Cross Tenant Synchronization**:
 
 * Sign in to the Azure portal as an administrator of the source tenant.
 
-* Select Azure Active Directory > External Identities.
+* Select **Microsoft Entra ID > External Identities** (called *Azure Active Directory > External Identities* in the screenshots below).
 
-* Select Cross-tenant access settings.
+* Select **Cross-tenant access settings**.
 
 * On the Organization settings tab, select Add organization.
 
@@ -97,7 +97,7 @@ Follow the following steps to configure **Cross Tenant Synchronization**:
 
 * Select the Trust settings tab.
 
-* Check the Suppress consent prompts for users from my tenant when they access apps and resources in the other tenant check box.
+* Check the **Automatically redeem invitations with the tenant** check box (called *Suppress consent prompts for users from my tenant when they access apps and resources in the other tenant* when this guide was first written).
 
   ![Screenshot that shows the Add organization pane to add the source tenant.](/assets/img/cross-tenant-source-3.jpg)
 
@@ -105,7 +105,7 @@ Follow the following steps to configure **Cross Tenant Synchronization**:
 
 ### 3. **Create a configuration in the source tenant**
 
-* In the source tenant, select Azure Active Directory > Cross-tenant synchronization (Preview).
+* In the source tenant, select **Microsoft Entra ID > Cross-tenant synchronization** (called *Azure Active Directory > Cross-tenant synchronization (Preview)* in the original screenshot).
 
     ![Screenshot that shows the Add organization pane to add the source tenant.](/assets/img/cross-tenant-crt.jpg)
 Select Configurations.

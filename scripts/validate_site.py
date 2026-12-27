@@ -969,10 +969,13 @@ class Validator:
                 self.error(f"{context}: <iframe> is missing a non-empty title ({iframe.get('src', '')}).")
 
         if rel == "index.html" or re.fullmatch(r"page\d+/index\.html", rel):
-            cards = re.findall(r"<picture>(.*?)</picture>", page["raw"], re.DOTALL)
+            cards = list(re.finditer(r"<picture>(.*?)</picture>", page["raw"], re.DOTALL))
             if not cards:
                 self.error(f"{context}: home page has no <picture> post previews.")
-            for card in cards:
+            for match in cards:
+                card = match.group(1)
+                preceding = page["raw"][max(0, match.start() - 260):match.start()]
+                is_hero = 'class="featured-guide-media"' in preceding
                 if 'type="image/webp"' not in card:
                     self.error(f"{context}: home post preview is missing a WebP <source>.")
                 image_tag = re.search(r"<img\b[^>]*>", card)
@@ -980,9 +983,13 @@ class Validator:
                     self.error(f"{context}: home post preview is missing an <img>.")
                     continue
                 image_text = image_tag.group(0)
-                for attr in ('loading="lazy"', 'decoding="async"', 'width="', 'height="'):
+                # The featured-guide hero is the homepage LCP element: load it
+                # eagerly at high priority; all other previews stay lazy.
+                attrs = ('fetchpriority="high"',) if is_hero else ('loading="lazy"',)
+                for attr in attrs + ('decoding="async"', 'width="', 'height="'):
                     if attr not in image_text:
-                        self.error(f"{context}: home post preview image is missing {attr}.")
+                        label = "featured hero image" if is_hero else "home post preview image"
+                        self.error(f"{context}: {label} is missing {attr}.")
 
         prev_level = 0
         for heading in parser.headings:

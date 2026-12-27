@@ -29,8 +29,8 @@ Microsoft Graph imposes several rules that make "treat workflows like immutable 
 
 | Constraint | Engineering consequence |
 | --- | --- |
-| Up to 100 workflows per tenant; up to 25 tasks per workflow | Keep definitions modular and avoid per-department workflow sprawl; use attribute scope rules instead. |
-| A task's category must match the workflow category (`joiner` or `leaver`) | Validate category compatibility in CI before calling Graph. |
+| Workflow and task limits: the Graph overview and "What are lifecycle workflows?" state **100 workflows per tenant** and **25 tasks per workflow**, while the [ID Governance licensing fundamentals](https://learn.microsoft.com/en-us/entra/id-governance/licensing-fundamentals) page still states **50 workflows**. Treat the lower figure as the conservative planning number until your tenant confirms otherwise. | Keep definitions modular and avoid per-department workflow sprawl; use attribute scope rules instead. |
+| A task's category must match the workflow category; Graph v1.0 defines `joiner`, `leaver`, `mover`, and `extensibility` | Validate category compatibility in CI before calling Graph. The starter example below is deliberately limited to `joiner` and `leaver`. |
 | `executionConditions` and `tasks` cannot be updated on an existing workflow | Create a new `workflowVersion` from the existing workflow rather than attempting a PATCH on task logic. |
 | `isSchedulingEnabled` cannot be `true` while `isEnabled` is `false` | Start with `isEnabled: true, isSchedulingEnabled: false` and enable scheduling only after a successful preview. |
 | Tenant-wide schedule runs scheduled workflows every 3 hours by default (configurable from 1 to 24 hours) | Trigger timing is not instantaneous; use on-demand or preview runs for urgent terminations. |
@@ -87,6 +87,8 @@ Two deliberately conservative choices matter here: `isSchedulingEnabled` stays `
 
 A small Pester suite turns tribal knowledge into a pull-request gate. At minimum, assert that every definition parses as JSON, has a supported category, carries valid `executionConditions`, has between 1 and 25 tasks, and uses only task definition IDs allowed for that category.
 
+The example is a **Joiner/Leaver starter**: `$AllowedTasks` and the category assertion intentionally cover only `joiner` and `leaver`. Microsoft Graph v1.0 also defines `mover` (employee changes, group membership changes, job-profile changes) and `extensibility` categories; Mover templates include tasks such as sending a notification to a user's manager on a move. If you extend the model, discover task definitions from the `taskDefinition` and `workflowTemplate` endpoints, add `mover` and `extensibility` to `$AllowedTasks`, and send `Prefer: include-unknown-enum-members` on Graph reads so those evolvable enum members are returned rather than omitted.
+
 ```powershell
 $AllowedTasks = @{
     joiner = @(
@@ -138,7 +140,7 @@ Refresh `$AllowedTasks` from the `taskDefinition` Graph endpoint whenever Micros
 
 ## Apply with idempotent Graph calls
 
-The reconciliation script compares the desired `displayName` against the current tenant workflows, creates missing ones, and reports drift instead of blindly deleting or overwriting. Editing tasks or execution conditions on an existing workflow requires creating a new `workflowVersion`, so the script fails loudly when a definition's task set or scope differs from the deployed version — a human reviews and promotes the version.
+The reconciliation script compares the desired `displayName` against the current tenant workflows, creates missing ones, and reports drift instead of blindly deleting or overwriting. Editing tasks or execution conditions on an existing workflow requires creating a new `workflowVersion`, so the script builds a normalized fingerprint of the intended configuration and fails loudly on any mismatch — a human reviews and promotes the version.
 
 ```powershell
 param(
@@ -147,9 +149,45 @@ param(
 )
 
 $Base = 'https://graph.microsoft.com/v1.0/identityGovernance/lifecycleWorkflows/workflows'
-$Existing = (Invoke-MgGraphRequest -Method GET -Uri $Base).value
+$Headers = @{ Prefer = 'include-unknown-enum-members' }
+$Existing = (Invoke-MgGraphRequest -Method GET -Uri $Base -Headers $Headers).value
 $ByName = @{}
 foreach ($wf in $Existing) { $ByName[$wf.displayName] = $wf }
+
+function Get-WorkflowFingerprint {
+    param([Parameter(Mandatory)] $Workflow)
+
+    $conditions = $Workflow.executionConditions
+    $trigger = $conditions.trigger
+    $scope = $conditions.scope
+
+    # Preserve task order (execution order is significant); normalize argument order.
+    $tasks = @($Workflow.tasks | ForEach-Object {
+        $arguments = @($_.arguments | Sort-Object name |
+            ForEach-Object { "$($_.name)=$($_.value)" }) -join ','
+        [ordered]@{
+            taskDefinitionId = $_.taskDefinitionId
+            displayName      = $_.displayName
+            isEnabled        = [bool]$_.isEnabled
+            continueOnError  = [bool]$_.continueOnError
+            arguments        = $arguments
+        } | ConvertTo-Json -Depth 6 -Compress
+    }) -join '|'
+
+    # isSchedulingEnabled is intentionally omitted: it is enabled in the tenant
+    # after preview, not declared in Git.
+    [ordered]@{
+        category           = $Workflow.category
+        description        = $Workflow.description
+        isEnabled          = [bool]$Workflow.isEnabled
+        triggerType        = ($trigger.'@odata.type' -split '\.')[-1]
+        timeBasedAttribute = $trigger.timeBasedAttribute
+        offsetInDays       = $trigger.offsetInDays
+        scopeType          = ($scope.'@odata.type' -split '\.')[-1]
+        scopeRule          = $scope.rule
+        tasks              = $tasks
+    } | ConvertTo-Json -Depth 8 -Compress
+}
 
 foreach ($file in Get-ChildItem -Path $DefinitionsPath -Filter '*.json') {
     $desired = Get-Content $file.FullName -Raw | ConvertFrom-Json
@@ -166,17 +204,14 @@ foreach ($file in Get-ChildItem -Path $DefinitionsPath -Filter '*.json') {
     }
 
     $current = $ByName[$desired.displayName]
-    $desiredTasks = ($desired.tasks.taskDefinitionId | Sort-Object) -join ','
-    $currentTasks = ($current.tasks.taskDefinitionId | Sort-Object) -join ','
-    $desiredScope = $desired.executionConditions.scope.rule
-    $currentScope = $current.executionConditions.scope.rule
-
-    if ($desiredTasks -ne $currentTasks -or $desiredScope -ne $currentScope) {
+    if ((Get-WorkflowFingerprint $desired) -ne (Get-WorkflowFingerprint $current)) {
         throw "Definition '$($desired.displayName)' differs from deployed version $($current.version). Publish a new workflowVersion after review."
     }
     Write-Host "OK $($desired.displayName) [$($current.id)] version $($current.version)"
 }
 ```
+
+This is a **narrow drift guard over the properties declared in Git**, not a full reconciliation engine: it intentionally ignores `isSchedulingEnabled` (promoted after preview) and server-managed fields, and it does not manage tenant-wide schedule settings or custom task extension definitions. Extend the fingerprint whenever you bring another workflow property under source control.
 
 Authenticate with the least-privilege Graph application permission (`LifecycleWorkflows-Workflow.ReadWrite.All`) using certificate or federated credentials before invoking the script. For read-only pull-request validation, grant only `LifecycleWorkflows-Workflow.Read.All` and pass `-WhatIf`.
 
@@ -244,11 +279,22 @@ jobs:
           client-id: ${{ vars.AZURE_CLIENT_ID }}
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
           subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
-      - uses: microsoft/setup-msgraph-powershell@v1
+      - name: Install Microsoft Graph PowerShell
+        shell: pwsh
+        run: |
+          Install-Module Microsoft.Graph.Authentication `
+            -Scope CurrentUser -Repository PSGallery -Force
       - name: Connect to Graph and plan
         shell: pwsh
         run: |
-          Connect-MgGraph -Identity -NoWelcome
+          $token = az account get-access-token `
+            --resource-type ms-graph `
+            --query accessToken -o tsv
+          if ([string]::IsNullOrWhiteSpace($token)) {
+            throw 'Could not obtain a Microsoft Graph access token.'
+          }
+          $secureToken = ConvertTo-SecureString $token -AsPlainText -Force
+          Connect-MgGraph -AccessToken $secureToken -NoWelcome
           ./scripts/reconcile-workflows.ps1 -DefinitionsPath workflows/ -WhatIf
 
   apply:
@@ -263,17 +309,30 @@ jobs:
           client-id: ${{ vars.AZURE_CLIENT_ID }}
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
           subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
-      - uses: microsoft/setup-msgraph-powershell@v1
+      - name: Install Microsoft Graph PowerShell
+        shell: pwsh
+        run: |
+          Install-Module Microsoft.Graph.Authentication `
+            -Scope CurrentUser -Repository PSGallery -Force
       - name: Connect to Graph and reconcile
         shell: pwsh
         run: |
-          Connect-MgGraph -Identity -NoWelcome
+          $token = az account get-access-token `
+            --resource-type ms-graph `
+            --query accessToken -o tsv
+          if ([string]::IsNullOrWhiteSpace($token)) {
+            throw 'Could not obtain a Microsoft Graph access token.'
+          }
+          $secureToken = ConvertTo-SecureString $token -AsPlainText -Force
+          Connect-MgGraph -AccessToken $secureToken -NoWelcome
           ./scripts/reconcile-workflows.ps1 -DefinitionsPath workflows/
 ```
 
 {% endraw %}
 
-The `azure/login@v2` + `Connect-MgGraph -Identity` pair exchanges the GitHub OIDC token for an Azure token and obtains a Graph token without storing a client secret. Scope the federated credential to the specific repository, branch, and environment.
+`azure/login@v2` exchanges the GitHub OIDC token for an Azure CLI session backed by a federated credential on your app registration or service principal. The Azure CLI then obtains a Microsoft Graph token with `az account get-access-token --resource-type ms-graph`, and `Connect-MgGraph -AccessToken` uses that bearer token directly — no client secret is stored. Do **not** use `Connect-MgGraph -Identity` here: `-Identity` authenticates with a Managed Identity attached to an Azure service instance, not with a GitHub OIDC login.
+
+The Graph permissions must be granted to the service principal itself and consented by a tenant administrator: `LifecycleWorkflows-Workflow.Read.All` is sufficient for the read-only `plan` job, and `LifecycleWorkflows-Workflow.ReadWrite.All` is required for `apply`. Scope the federated credentials to the specific repository, branch, and environment.
 
 ## Operational checklist and failure modes
 
@@ -290,7 +349,12 @@ For policy-as-code patterns using Terraform rather than Graph REST, see [CI / CD
 ## References
 
 - [Overview of Lifecycle Workflows APIs (Microsoft Graph v1.0)](https://learn.microsoft.com/en-us/graph/api/resources/identitygovernance-lifecycleworkflows-overview)
+- [workflowBase resource type — category enum and `Prefer: include-unknown-enum-members`](https://learn.microsoft.com/en-us/graph/api/resources/identitygovernance-workflowbase)
 - [Create workflow — permissions, request body, and examples](https://learn.microsoft.com/en-us/graph/api/identitygovernance-lifecycleworkflowscontainer-post-workflows)
 - [workflow: previewWorkflow](https://learn.microsoft.com/en-us/graph/api/identitygovernance-workflow-previewworkflow)
 - [List userProcessingResults](https://learn.microsoft.com/en-us/graph/api/identitygovernance-workflow-list-userprocessingresults)
+- [What are lifecycle workflows? (100-workflow statement)](https://learn.microsoft.com/en-us/entra/id-governance/what-are-lifecycle-workflows)
+- [Microsoft Entra ID Governance licensing fundamentals (50-workflow statement)](https://learn.microsoft.com/en-us/entra/id-governance/licensing-fundamentals)
+- [Connect-MgGraph — `-AccessToken` and `-Identity` parameters](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.authentication/connect-mggraph)
+- [az account get-access-token — `--resource-type ms-graph`](https://learn.microsoft.com/en-us/cli/azure/account#az-account-get-access-token)
 - [Create a lifecycle workflow in the Microsoft Entra admin center](https://learn.microsoft.com/en-us/entra/id-governance/create-lifecycle-workflow)

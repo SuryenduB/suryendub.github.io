@@ -2238,21 +2238,18 @@ a.tag-chip:focus {
 
 /* --- Ad slot ------------------------------------------------------------- */
 
+/* Collapse by default: an unfilled AdSense slot must not leave a blank band
+   on static pages or the homepage. AdSense sets data-ad-status="filled" only
+   when a creative is rendered, so reveal the slot (with spacing) at that point. */
 .ad-slot {
-  margin: 1.75rem auto;
+  display: none;
+  margin: 0;
   max-width: 100%;
 }
 
-/* Reserve space for the in-article fluid ad on short utility pages so an
-   asynchronous ad load does not shift the content grid below it (CLS). */
-.page-ad-slot .ad-slot {
-  min-height: 280px;
-}
-
-@media (max-width: 767.98px) {
-  .page-ad-slot .ad-slot {
-    min-height: 300px;
-  }
+.ad-slot:has(ins.adsbygoogle[data-ad-status="filled"]) {
+  display: block;
+  margin: 1.75rem auto;
 }
 
 /* --- Footer -------------------------------------------------------------- */
