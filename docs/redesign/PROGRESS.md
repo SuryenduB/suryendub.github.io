@@ -112,6 +112,30 @@ deployed.
   and authoring docs updated). Created `HANDOVER.md` with classification,
   evidence, limitations, owner decisions, deployment gate, and rollback.
 
-Final state: **READY FOR REVIEW**. No commit, push, or deployment performed.
-Owner approval is required before deployment; unresolved owner decisions are
-listed in `HANDOVER.md`.
+Final state (Phase 1–12): **READY FOR REVIEW**. That branch was subsequently
+merged and pushed to `master` (`2481f45`).
+
+## Phase 13 — Post-review editorial iteration (Complete)
+- Addressed the live-site review's remaining priorities without another visual
+  overhaul: removed accidental generated-text residue from 2 posts, published a
+  new Microsoft Graph Lifecycle Workflows-as-code article verified against
+  current Learn docs, added honest archive-status framing on the homepage, and
+  applied genuine `last_reviewed` metadata + review notes to 2 evergreen guides.
+- Replaced the homepage's chronological "Latest engineering notes" feed with an
+  explicit identity-focused editorial selection (`_data/featured.yml:
+  home_latest`), leaving the full chronological archive unchanged.
+- Removed the visible "Powered by Beautiful Jekyll" footer line; enriched all
+  four Projects cards with verified architecture, contribution, and key-file
+  details; expanded validator checks and `docs/AUTHORING.md`.
+- Re-verified: build (64 HTML pages, 51 posts), validator (0 warnings), 6 unit
+  tests, 0/58 baseline URLs missing, 64/64 canonicals, 63 valid JSON-LD blocks,
+  63 sitemap URLs, 20 feed items, 57 search corpus entries, 30 route/viewport
+  CDP checks with 0 overflow/exceptions, and working search, mobile menu, TOC,
+  and code-copy interactions. Details in `HANDOVER.md` §8.
+- Closed the remaining verification gaps: 7-query search relevance check, full
+  keyboard-only workflow (skip link, dialog trap/Escape/focus restoration,
+  result activation), Chrome Accessibility tree semantics, axe-core 4.10.3
+  WCAG 2.0/2.1 A/AA across all 64 pages (0 violations after fixing syntax
+  token contrast, CommentBox iframe title, and task-list checkbox labels), and
+  Lighthouse 12.8.2 on 4 routes (A11y/BP/SEO 100; Perf 70–81; CLS 0–0.028
+  after reserving ad space on utility pages).

@@ -15,14 +15,10 @@ JIT Administration ensures that privileged access is granted only when needed, m
 
 Recently, Microsoft unveiled a Preview of the **Entra ID** capability, marking an exciting development in the realm of identity and access management. With this innovative feature, organizations can now explore the possibility of extending **PIM** functionality to other SCIM (System for Cross-domain Identity Management) supported Line of Business (LOB) applications. This advancement signifies Microsoft's commitment to providing scalable and adaptable solutions for identity management, allowing businesses to streamline their operations and enhance security not only within the Microsoft ecosystem but also across a wider array of third-party applications, ultimately promoting a more efficient and secure identity governance framework.
 
-Recently, Microsoft unveiled a Preview of the **Entra ID** capability, marking an exciting development in the realm of identity and access management. With this innovative feature, organizations can now explore the possibility of extending its functionality to other SCIM (System for Cross-domain Identity Management) supported Line of Business (LOB) applications. This advancement signifies Microsoft's commitment to providing scalable and adaptable solutions for identity management, allowing businesses to streamline their operations and enhance security not only within the Microsoft ecosystem but also across a wider array of third-party applications, ultimately promoting a more efficient and secure identity governance framework.
-
 In this article, we will delve deeper into the exciting possibilities that organizations can effectively implement to harness their potential to extend the **Zero Trust** capability.
 
 
 ## Implementation of JIT for SCIM-Based Application Privilege Access
-
-Certainly, here are the step-by-step instructions for implementing Privileged Identity Management (PIM) for an application, based on the provided diagram:
 
 ![PIM for App SequentialSteps](/assets/img/PIMForApp.jpg)
 

@@ -1,8 +1,8 @@
 # Verified GitHub repositories referenced directly in published articles under _posts/.
-# All four repository URLs returned HTTP 200 on GitHub during the final review
-# (2026-12-26). Re-check reachability before adding entries: a repository linked
-# from an old post may later be deleted or made private.
-# Do not add fabricated projects, metrics, star counts, or unverified outcomes.
+# All four repository URLs returned HTTP 200 on GitHub during review (2026-12-27).
+# Architecture, contribution, and artifact details are taken from each repository's
+# public file listing and README; do not add fabricated projects, metrics, star
+# counts, or unverified outcomes.
 
 - id: "conditional-access-zero-trust-terraform"
   title: "ConditionalAccessforZeroTrustResourcesTerraform"
@@ -10,9 +10,12 @@
   repository: "https://github.com/SuryenduB/ConditionalAccessforZeroTrustResourcesTerraform"
   guide_url: "/2023-11-09-ca-zero-trust-terraform/"
   guide_label: "CI / CD Deployment of Conditional Access Policies for a Zero Trust Framework"
-  technologies: ["Terraform", "Microsoft Entra ID", "Conditional Access", "GitHub Actions"]
+  technologies: ["Terraform", "Microsoft Entra ID", "Conditional Access", "GitHub Actions", "OIDC"]
   problem: "Manual portal changes to Conditional Access policies make Zero Trust baselines hard to review, version, and deploy consistently."
-  summary: "Source repository referenced in the Zero Trust Conditional Access series, containing Terraform code and CI/CD pipeline configuration to import existing policies into state and deploy new policies."
+  summary: "Terraform implementation of Microsoft's ConditionalAccessforZeroTrustResources framework that declares persona groups, named locations, and Conditional Access policies as reviewable code."
+  architecture: "HCL resources split by concern — azuread_conditional_access_policy.tf, azuread_group.tf, azuread_named_location.tf, data.tf (including the Intune Enrollment application exclusion), and provider.tf with a pinned .terraform.lock.hcl. A GitHub Actions pipeline separates terraform-plan (format check, OIDC Azure login, plan artifact and summary) from terraform-apply (downloads and applies the reviewed plan)."
+  contribution: "Translates the persona/protection/ring model (Internals, Developers, Externals, Guests, GuestAdmins, CorpServiceAccounts, Admins, WorkloadIdentities; BaseProtection through AttackSurfaceReduction; Ring0-Ring3) into Terraform configuration and wires federated-credential CI/CD around it."
+  artifacts: ["azuread_conditional_access_policy.tf", "azuread_group.tf", "azuread_named_location.tf", "data.tf", "provider.tf", ".github/workflows/"]
 
 - id: "mim-powershell-connectors"
   title: "MIMPowerShellConnectors"
@@ -22,17 +25,23 @@
   guide_label: "Powershell Connector for EntraID"
   technologies: ["PowerShell", "Microsoft Entra ID", "MIM", "ECMA", "REST API"]
   problem: "Connecting applications without native SCIM endpoints to Entra ID or MIM requires custom ECMA/PowerShell connectors."
-  summary: "Includes the importable Okta Provisioning REST API PowerShell connector XML configuration referenced across both Entra ID PowerShell Connector guides."
+  summary: "Fork of the MIM PowerShell Connectors collection carrying an importable Okta Provisioning REST API PowerShell connector XML configuration referenced in the Entra ID PowerShell Connector guides."
+  architecture: "Uses the Forefront Identity Manager / MIM 2016 PowerShell connector (ECMA) framework under src/, with connector documentation in wiki/ and an Okta Provisioning REST API management agent configuration added for HTTP-based user import/export."
+  contribution: "Adds and documents the Okta Provisioning REST API connector configuration for the MIM/Entra ID PowerShell connector workflow, alongside the upstream Skype/Lync, Exchange, and Flat File connector collection."
+  artifacts: ["src/OKTACore/Configuration - PowershellRestAPI(Okta).xml", "src/ECMA2HostCSV/", "src/FlatFileConnector/", "wiki/FlatFileConnector/"]
 
 - id: "entraid-bulkapi-provisioning"
   title: "EntraID-BulkAPI-Provisioning"
-  status: "Reference script"
+  status: "Custom GitHub Action"
   repository: "https://github.com/SuryenduB/EntraID-BulkAPI-Provisioning"
   guide_url: "/2023-11-25-github-action-for-inbound-api-provisioning/"
   guide_label: "Creating Custom GitHub Actions for the Entra Inbound Provisioning API"
-  technologies: ["PowerShell", "Microsoft Graph", "Inbound Provisioning API", "GitHub Actions"]
+  technologies: ["PowerShell", "Microsoft Graph", "Inbound Provisioning API", "GitHub Actions", "SCIM"]
   problem: "HR systems without built-in Entra ID connectors require an automated pipeline to push identity data to the API-driven inbound provisioning endpoint."
-  summary: "Contains APIDrivenProvisioningPowershell.ps1, referenced in the walkthrough covering BambooHR integration with Entra ID inbound provisioning."
+  summary: "A composite GitHub Action plus PowerShell scripts that read employee records from Bamboo HR, convert them to SCIM-shaped bulk requests, update the application schema, and send them to Entra ID inbound provisioning."
+  architecture: "action.yaml exposes Bamboo HR and Entra ID inputs and orchestrates APIDrivenProvisioningPowershell.ps1 (Bamboo HR API retrieval and provisioning API calls), CSV2SCIM.ps1 (CSV-to-SCIM payload conversion), and UpdateApplicationSchema.ps1 (provisioning schema alignment)."
+  contribution: "Packages the end-to-end Bamboo HR to Entra ID inbound provisioning workflow as a reusable GitHub Action with explicit secret inputs for the HR API key and service principal credentials."
+  artifacts: ["action.yaml", "APIDrivenProvisioningPowershell.ps1", "CSV2SCIM.ps1", "UpdateApplicationSchema.ps1", ".github/workflows/"]
 
 - id: "custom-claim-provider"
   title: "CustomClaimProvider"
@@ -40,6 +49,9 @@
   repository: "https://github.com/SuryenduB/CustomClaimProvider"
   guide_url: "/2024-03-05-Azure-SPring-Clean-Custom-Claim-Provider/"
   guide_label: "How to add claims from external systems in Entra ID token using the custom claims provider"
-  technologies: ["Node.js", "LDAP", "Microsoft Entra ID", "Custom Claims Provider"]
+  technologies: ["Node.js", "LDAP", "Microsoft Entra ID", "Custom Claims Provider", "Pipedream"]
   problem: "Applications migrating to Entra ID may require token claims stored in external directories rather than synchronized to Entra ID."
-  summary: "Demonstration handler (CustomClaimProviderLDAP.js) fetching telephoneNumber from an LDAP directory for a custom claims provider workflow. Explicitly noted as demonstration code in the article."
+  summary: "Two JavaScript handlers for a Pipedream endpoint backing an Entra ID custom authentication extension / custom claims provider; explicitly demonstration code in the companion article."
+  architecture: "CustomClaimProviderDemo.js shows the baseline custom claims provider request/response shape; CustomClaimProviderLDAP.js looks up the userPrincipalName prefix in an LDAP directory, returns telephoneNumber as a claim when found, and falls back to a default value. The Pipedream URL is configured as the Target URL of the Entra ID custom authentication extension."
+  contribution: "Provides runnable reference handlers for injecting an external LDAP attribute into Entra ID token claims, paired with step-by-step portal and Pipedream configuration in the guide."
+  artifacts: ["CustomClaimProviderDemo.js", "CustomClaimProviderLDAP.js", "README.md"]

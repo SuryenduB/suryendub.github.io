@@ -1286,6 +1286,10 @@ class Validator:
                         cid = entry.get("cluster")
                         if cid and cluster_ids and cid not in cluster_ids:
                             self.error(f"_data/featured.yml: unknown cluster id {cid!r} for {url}")
+                for entry in doc.get("home_latest", []) or []:
+                    url = entry.get("url", "") if isinstance(entry, dict) else str(entry)
+                    if url not in known_urls:
+                        self.error(f"_data/featured.yml: home_latest url does not match any post: {url}")
                 for url in doc.get("excluded_from_curated", []) or []:
                     if url not in known_urls:
                         self.error(f"_data/featured.yml: excluded_from_curated url does not match any post: {url}")

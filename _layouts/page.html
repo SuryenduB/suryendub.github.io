@@ -15,7 +15,9 @@ layout: base
         </div>
       {% endif %}
 
-      {% include ads.html slot=site.ads.page_in_article_slot layout="in-article" format="fluid" align="center" %}
+      <div class="page-ad-slot">
+        {% include ads.html slot=site.ads.page_in_article_slot layout="in-article" format="fluid" align="center" %}
+      </div>
 
       {% assign lazy_content = content | replace: '<img ', '<img loading="lazy" decoding="async" ' %}
       <div class="page-content">

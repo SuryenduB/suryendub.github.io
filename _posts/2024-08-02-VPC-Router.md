@@ -8,8 +8,6 @@ tags: [ AWS , IAM , Networking , Permissions ]
 
 ---
 
-Here's the Table of Contents (TOC) for the provided document:
-
 ## Table of Contents
 
 1. [Introduction](#introduction)

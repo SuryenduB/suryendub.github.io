@@ -1505,6 +1505,39 @@ pre code {
   border: 0;
 }
 
+/* Upstream pygment_highlights.css assumes a white code background; this
+   design uses --site-code-bg (#f4f6f9). Darken low-contrast tokens so all
+   syntax highlighting meets WCAG AA (4.5:1) on the code surface. */
+.highlight .nv,
+.highlight .na,
+.highlight .no,
+.highlight .vc,
+.highlight .vg,
+.highlight .vi { color: #006666; }
+
+.highlight .nb { color: #005f80; }
+
+.highlight .m,
+.highlight .mf,
+.highlight .mh,
+.highlight .mi,
+.highlight .mo,
+.highlight .il { color: #006b6b; }
+
+.highlight .c,
+.highlight .cm,
+.highlight .c1,
+.highlight .cs,
+.highlight .cp,
+.highlight .gh,
+.highlight .bp { color: #57606a; }
+
+.highlight pre.lineno,
+.lineno { color: #57606a; }
+
+.blog-post [style*="color:red"],
+.blog-post [style*="color: red"] { color: #b91c1c !important; }
+
 pre:focus-visible,
 .table-scroll:focus-visible {
   outline: 3px solid var(--site-focus);
@@ -1983,11 +2016,23 @@ a.tag-chip:focus {
 }
 
 .project-card-problem,
-.project-card-summary {
+.project-card-summary,
+.project-card-detail,
+.project-card-artifacts {
   margin: 0 !important;
   color: var(--site-text-soft);
   font-size: 0.9rem;
   line-height: 1.55 !important;
+}
+
+.project-card-artifacts {
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
+}
+
+.project-card-artifacts code {
+  font-size: 0.82em;
+  word-break: break-word;
 }
 
 .project-card-links {
@@ -2196,6 +2241,18 @@ a.tag-chip:focus {
 .ad-slot {
   margin: 1.75rem auto;
   max-width: 100%;
+}
+
+/* Reserve space for the in-article fluid ad on short utility pages so an
+   asynchronous ad load does not shift the content grid below it (CLS). */
+.page-ad-slot .ad-slot {
+  min-height: 280px;
+}
+
+@media (max-width: 767.98px) {
+  .page-ad-slot .ad-slot {
+    min-height: 300px;
+  }
 }
 
 /* --- Footer -------------------------------------------------------------- */

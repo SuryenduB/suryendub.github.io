@@ -5,6 +5,7 @@ subtitle: How to Connect Users Across Multiple Tenants in a Multi-Tenant Organiz
 cover-img: /assets/img/cross-tenant.jpg
 thumbnail-img: /assets/img/cross-tenant.jpg
 share-img: /assets/img/cross-tenant.jpg
+last_reviewed: 2026-12-27
 tags: [ Azure Active Directory, Multi-Tenant Organization, Cross-Tenant Synchronization, Collaboration, External Identities, Microsoft Identity Manager, Azure AD B2B Collaboration]
 
 ---
@@ -12,6 +13,10 @@ tags: [ Azure Active Directory, Multi-Tenant Organization, Cross-Tenant Synchron
 Cross Tenant Sync
 
 [Cross-tenant synchronization](https://learn.microsoft.com/en-us/azure/active-directory/multi-tenant-organizations/cross-tenant-synchronization-overview) is a new feature in Azure Active Directory for connecting individuals across multiple tenants in a [Multi-tenant organization](https://learn.microsoft.com/en-us/azure/active-directory/multi-tenant-organizations/).
+
+<div class="box-note" role="note">
+<strong>Review note (December 27, 2026):</strong> The configuration flow below was written when cross-tenant synchronization was introduced under Azure Active Directory. The core architecture — inbound/outbound cross-tenant access settings, automatic redemption, a source-tenant synchronization configuration, scoping, attribute mapping, and on-demand provisioning — still matches <a href="https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-configure">current Microsoft Learn guidance</a>, but portal labels now use Microsoft Entra ID and <em>Cross-tenant synchronization</em> (no Preview label). Current licensing requires Microsoft Entra ID P1 per synchronized user in the source tenant (ID Governance or Entra Suite when synchronizing security groups or using cross-cloud sync); no synchronization license is required in the target tenant. The trust-setting checkbox is now named <em>Automatically redeem invitations with the tenant</em>. Group synchronization, role-enabled groups, cross-cloud synchronization, and the January 2024 <code>manager</code> mapping behavior were added after this article was first published — see the <a href="https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-overview">current overview</a> before implementing those scenarios.
+</div>
 
 ## **Usecase**
  

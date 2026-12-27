@@ -8,6 +8,19 @@
     <script>
       if (typeof window.commentBox === 'function') {
         window.commentBox('{{ site.commentbox }}');
+        /* CommentBox injects an untitled iframe; give it an accessible name. */
+        var labelCommentFrames = function () {
+          document.querySelectorAll('iframe[src*="commentbox.io"]').forEach(function (frame) {
+            if (!frame.getAttribute('title') && !frame.getAttribute('aria-label')) {
+              frame.setAttribute('title', 'CommentBox discussion');
+            }
+          });
+        };
+        labelCommentFrames();
+        if (typeof MutationObserver === 'function') {
+          new MutationObserver(labelCommentFrames)
+            .observe(document.documentElement, { childList: true, subtree: true });
+        }
       }
     </script>
 {% endif %}

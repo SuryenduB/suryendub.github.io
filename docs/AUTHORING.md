@@ -59,7 +59,8 @@ site defaults posts to `layout: post`, but set it explicitly in new posts.
 
 You do not need to edit HTML or Liquid to change editorial curation:
 
-- **Homepage featured & essential guides:** edit `_data/featured.yml` (keys: `primary`, `essential`, `recommended`, `excluded_from_curated`). All URLs are validated by `scripts/validate_site.py`.
+- **Homepage featured & editorial selection:** edit `_data/featured.yml` (keys: `primary`, `essential`, `recommended`, `home_latest`, `excluded_from_curated`). `home_latest` controls the identity-focused "Recent engineering notes" selection on the homepage; the full chronological archive is unchanged. All URLs are validated by `scripts/validate_site.py`.
+- **Content review dates:** add `last_reviewed: YYYY-MM-DD` only after genuinely checking an evergreen article against current Microsoft documentation. The date appears in the article header, homepage metadata, and JSON-LD `dateModified`; add a short review note in the article when current guidance or portal labels have changed.
 - **Engineering pillars & content clusters:** edit `_data/topics.yml`. Clusters match post tags case-insensitively without altering historical posts or `/tags/#...` anchors.
 - **Verified repositories (`/projects/`):** edit `_data/projects.yml`. Only list real repositories linked to companion articles.
 - **Privacy notice (`/privacy/`):** update `privacy/index.md` if you add or remove external analytics, advertising, or comment providers.

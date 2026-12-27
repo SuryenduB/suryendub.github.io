@@ -5,12 +5,17 @@ subtitle:  Learn how to create and use directory extension attributes in Entra I
 cover-img: /assets/img/ExtensionAttributeBlog33.png
 thumbnail-img: /assets/img/ExtensionAttributeBlog33.png
 share-img: /assets/img/ExtensionAttributeBlog32.png
+last_reviewed: 2026-12-27
 tags: [ Entra ID, Directory Extension Attributes, Custom Claims, SCIM Provisioning, Dynamic Groups, Identity Management, SAML, OIDC]
 readtime: true
 
 ---
 
 Customize your Entra ID Tenant with Directory Extension Attributes and use in Custom SSO Claims, SCIM Provisioning and Dynamic Groups
+
+<div class="box-note" role="note">
+<strong>Review note (December 27, 2026):</strong> The Graph-based creation flow and the three downstream scenarios below (token claims, provisioning attribute mapping, and dynamic membership rules) still match the current <a href="https://learn.microsoft.com/en-us/graph/extensibility-overview">Microsoft Graph extensibility overview</a>. Directory extensions remain created via <code>POST /applications/{id}/extensionProperties</code> (Graph API), not a portal wizard. Current limits to plan around: a maximum of five directory extension definitions per owner application and 100 extension values per directory object instance. Microsoft Entra PowerShell (<code>Get-EntraExtensionProperty</code>) is now also available alongside the Microsoft Graph PowerShell SDK.
+</div>
 
 ## Table of Contents
 

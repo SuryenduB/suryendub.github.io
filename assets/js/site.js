@@ -425,4 +425,11 @@
     table.parentNode.insertBefore(wrapper, table);
     wrapper.appendChild(table);
   });
+
+  /* --- Accessible names for kramdown-generated task-list checkboxes ------- */
+  document.querySelectorAll('input.task-list-item-checkbox').forEach(function (box) {
+    if (!box.getAttribute('aria-label') && !box.getAttribute('aria-labelledby')) {
+      box.setAttribute('aria-label', box.checked ? 'Completed checklist item' : 'Incomplete checklist item');
+    }
+  });
 })();

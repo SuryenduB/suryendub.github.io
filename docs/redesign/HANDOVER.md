@@ -1,15 +1,15 @@
 # Handover — MIM And Beyond Redesign
 
-**Classification: READY FOR REVIEW**
-(Deployment requires explicit owner approval after review; nothing has been
-committed, pushed, or deployed.)
+**Classification: DEPLOYED + POST-REVIEW EDITORIAL ITERATION**
+(The original redesign was merged and pushed to `master` at `2481f45`;
+the editorial fixes below are applied in the working tree on `master`.)
 
 - Date: 2026-12-27
-- Branch: `redesign/identity-engineering-portfolio`
-- Base commit: `11100ed` (same as local `master` and `origin/master` at resume)
-- Worktree state: uncommitted modifications and new files; `_posts/` unchanged;
-  6 pre-existing untracked user files `assets/Screenshot 2026-*.png` preserved
-  and excluded from the built site by `_config.yml`.
+- Branch: `master` (HEAD `2481f45` at start of the post-review iteration)
+- Historical base commit for the redesign: `11100ed`
+- Worktree state: post-review editorial fixes on `master`; 6 pre-existing
+  untracked user files `assets/Screenshot 2026-*.png` preserved and excluded
+  from the built site by `_config.yml`.
 - No new packages/dependencies added to `Gemfile`, no remote theme change, no
   remote GA4/AdSense configuration change, no deployment workflow added.
 
@@ -280,5 +280,111 @@ python3 -m unittest discover -s scripts -p 'test_*.py' -v
 - **After merge:** revert the merge with `git revert -m 1 <merge-sha>` (or
   revert the individual commit). No historical posts were deleted or renamed,
   so revert restores the previous layouts/assets without URL loss.
+
+## 8. Post-review editorial iteration (2026-12-27)
+
+Applied after the live-site review of the deployed redesign (`8/10 — keep this
+redesign`), focused on editorial quality and verification rather than another
+visual overhaul:
+
+1. **P0 generated-text residue removed:** deleted the unintended sentence
+   `Here's the Table of Contents (TOC) for the provided document:` from
+   `_posts/2024-08-02-VPC-Router.md` and the similar generated sentence plus a
+   duplicated paragraph from
+   `_posts/2023-09-06-Just-In-Time-Access-To-Application-Admin-Using-MicrosoftEntraID-PIM.md`.
+   Confirmed 0 occurrences in `_site/`, including meta descriptions, RSS, and
+   the search corpus.
+2. **Editorial freshness without manufactured dates:** published a genuinely new
+   article, `_posts/2026-12-27-entra-lifecycle-workflows-as-code.md`, verified
+   against current Microsoft Graph v1.0 Lifecycle Workflows documentation
+   (least-privilege permissions, workflow versions, preview mode, reporting).
+   Added an honest archive-status note to the homepage's "Recent engineering
+   notes" section, explaining that most guides date from 2020–2024 and that
+   `Reviewed` dates appear only where technical content was genuinely checked.
+3. **Selective `last_reviewed` metadata:** added `last_reviewed: 2026-12-27` and
+   concise review notes to two evergreen essential guides after checking current
+   Microsoft Learn docs:
+   `/2023-02-09-cross-sync/` (cross-tenant sync portal names, licensing,
+   auto-redemption, group/cross-cloud additions) and
+   `/2024-02-08-directory-extension-attribute/` (Graph `extensionProperty`
+   creation, five-definitions-per-app and 100-values-per-object limits). Both
+   emit `dateModified` in JSON-LD and a `Reviewed` date in the article header.
+4. **Homepage editorial balance:** added `home_latest` to `_data/featured.yml`
+   and rewired `_includes/homepage/latest-posts.html` to render an explicit
+   identity-focused selection (new 2026 guide + four 2024 Microsoft identity
+   posts, no AWS networking concentration). Full chronological ordering remains
+   intact on `/guides/` and `/page2/`–`/page5/`. `_layouts/home.html` archive
+   lead now states that the archive includes cloud/AWS labs.
+5. **Terminology and branding:** visible topic labels already used modern
+   Microsoft Entra ID naming; historical tags and legacy-post terminology were
+   intentionally preserved. Added modern terms to `_config.yml` `keywords`
+   while keeping `azuread` for historical search. Removed the visible
+   "Powered by Beautiful Jekyll" footer line; upstream attribution remains in
+   the `_layouts/base.html` source comment.
+6. **Projects depth:** enriched all four entries in `_data/projects.yml` with
+   `architecture`, `contribution`, and `artifacts` verified against the public
+   GitHub file listings and READMEs, and updated `projects/index.md` plus
+   `assets/css/site.css` to display them. All four repository URLs returned
+   HTTP 200 on 2026-12-27.
+7. **Validator and docs:** `scripts/validate_site.py` now validates
+   `_data/featured.yml: home_latest` URLs; `docs/AUTHORING.md` documents
+   `home_latest` and the honest use of `last_reviewed`.
+
+### Post-review verification (2026-12-27)
+
+- Production build: `exit 0`, 8.829 s. Validator:
+  `Validation passed: 64 HTML pages, 51 posts, 0 warning(s)`. Unit tests:
+  `Ran 6 tests ... OK`.
+- URL preservation: 0 of 58 baseline URLs missing. Canonical tags: 64/64.
+  JSON-LD: 63 blocks, 0 invalid, `dateModified` on the 2 reviewed guides.
+  Sitemap: 63 URLs; feed: 20 items; search corpus: 57 entries, 0 unresolved.
+- Browser audit (local Chrome `159.0.8154.113` over CDP, 10 routes x 3
+  viewports = 30 checks): 0 horizontal overflow, 0 broken local images, 1 H1
+  per page, skip link and labeled nav present, 0 runtime exceptions.
+- Interactions: search dialog opens, focuses input, returns 10 results for
+  "provisioning", closes with Escape; mobile menu opens and closes; TOC links
+  on long posts resolve to rendered headings (22/22, 9/9, 8/8); code copy
+  buttons and keyboard-focusable table scroll regions present on code-heavy
+  posts.
+- Local static-server timings: homepage DCL 322 ms / load 385 ms; long post
+  DCL 237 ms / load 1034 ms.
+
+### Deep accessibility, search, and performance verification (2026-12-27)
+
+Follow-up verification closed the remaining review gaps with axe-core 4.10.3
+and Lighthouse 12.8.2 (local Chrome 159.0.8154.113, local static server; field
+Core Web Vitals from live production traffic are still not available):
+
+- **Search relevance (7 queries):** `cross-tenant synchronization` → featured
+  cross-sync guide; `Maester HRProvisioningTests` → HR provisioning testing
+  guide; `Conditional Access Terraform` → CA Zero Trust Terraform guide and
+  federated-credentials guide; `Lifecycle Workflows` → new 2026 article;
+  `directory extension attributes` → Directory Extension Attributes guide;
+  `AWS VPC peering` → VPC Peering guide; nonsense query → 0 results.
+- **Keyboard-only workflow:** first Tab reaches "Skip to main content" with a
+  solid visible focus outline; Enter moves focus to `#main-content`. Enter on
+  the search trigger opens `role="dialog" aria-modal="true"`, focuses the
+  input, and sets `inert` on background siblings; Tab/Shift+Tab stay inside
+  the dialog; Escape closes it, clears `inert`, and restores focus to the
+  trigger; Enter on a result link navigates to that article.
+- **Screen-reader semantics (Chrome Accessibility tree):** 1 banner, 5
+  navigation regions, 1 main, 1 contentinfo; `role="note"` on legacy/review
+  notes; 0 unnamed links; `aria-live="polite"` on search results and copy
+  status; proper H1→H2→H3 hierarchy.
+- **axe-core WCAG 2.0/2.1 A + AA across all 64 built pages:** initially found
+  color-contrast failures in upstream Pygments token colors against the local
+  `#f4f6f9` code surface, an untitled CommentBox iframe, and unlabeled
+  kramdown task-list checkboxes. Fixed in `assets/css/site.css` (AA-compliant
+  token colors, `.highlight pre.lineno`, inline red override),
+  `_includes/commentbox.html` (accessible iframe title), and `assets/js/site.js`
+  (checkbox `aria-label`). Final result: **64/64 pages, 0 violations**.
+- **Lighthouse 12.8.2 (mobile simulation, 4 representative routes):**
+  accessibility 100, best practices 100, SEO 100 on all four, 0 failed binary
+  audits. Performance 70–81 (home 72, new article 81, guides 81, projects 74);
+  LCP 3.8–5.4 s, CLS 0–0.028, TBT 80–220 ms. Reserving space for the
+  in-article fluid ad on utility pages (`_layouts/page.html`, `.page-ad-slot`
+  CSS) reduced `/projects/` CLS from 0.28 to 0 and raised its performance
+  score from 61 to 74. Repeated runs vary with live third-party ad/CDN
+  responses; these are local measurements, not field Core Web Vitals.
 - **Remote-side rollback:** GitHub Pages legacy branch build will rebuild from
   reverted `master`; no separate deployment configuration was added.
