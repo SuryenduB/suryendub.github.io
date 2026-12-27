@@ -1,0 +1,14 @@
+{%- comment -%}
+  Progressive-enhancement Table of Contents container for technical articles.
+  Populated client-side by assets/js/site.js from rendered H2/H3 headings inside .blog-post,
+  hidden cleanly when a short article has fewer than 3 headings or JS is disabled.
+{%- endcomment -%}
+<aside class="article-toc-wrap" aria-label="Table of contents" hidden>
+  <details class="article-toc-details" open>
+    <summary class="article-toc-summary">
+      <span>On this page</span>
+      <i class="fas fa-chevron-down" aria-hidden="true"></i>
+    </summary>
+    <nav id="article-toc" class="article-toc" aria-label="Article sections"></nav>
+  </details>
+</aside>

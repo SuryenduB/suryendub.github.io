@@ -1,0 +1,27 @@
+<section class="home-section" aria-labelledby="author-section-heading">
+  <div class="container-md">
+    <div class="author-spotlight">
+      {% if site.avatar %}
+      <div class="author-spotlight-media">
+        <img src="{{ site.avatar | relative_url }}" alt="Portrait of {{ site.author }}" width="112" height="112" loading="lazy" decoding="async">
+      </div>
+      {% endif %}
+      <div class="author-spotlight-body">
+        <p class="section-eyebrow" id="author-section-heading">About the author</p>
+        <h2 class="author-spotlight-name">{{ site.author }}</h2>
+        <p class="author-spotlight-bio">Technical consultant focused on Microsoft Identity Manager, Microsoft Entra ID, identity governance, and cloud security. Previously a Cybersecurity Consultant at Microsoft designing Azure and Terraform security solutions.</p>
+        <div class="author-spotlight-actions">
+          <a class="btn-site btn-site-accent" href="{{ '/aboutme/' | relative_url }}">About &amp; certifications</a>
+          <a class="btn-site btn-site-outline" href="{{ '/projects/' | relative_url }}">Verified repositories</a>
+          {% if site.social-network-links.github %}
+          <a class="section-link" href="https://github.com/{{ site.social-network-links.github }}" data-track="github" data-placement="home-author">GitHub</a>
+          {% endif %}
+          {% if site.social-network-links.linkedin %}
+          <a class="section-link" href="https://www.linkedin.com/in/{{ site.social-network-links.linkedin }}/" data-track="linkedin" data-placement="home-author">LinkedIn</a>
+          {% endif %}
+          <a class="section-link" href="{{ '/feed.xml' | relative_url }}" data-track="rss" data-placement="home-author">RSS</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

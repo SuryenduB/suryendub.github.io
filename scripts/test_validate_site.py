@@ -50,6 +50,21 @@ class FrontMatterTests(unittest.TestCase):
         self.assertIsNone(front_matter)
         self.assertEqual(body, "# No front matter\n")
 
+    def test_yaml_loader_preserves_top_level_list(self) -> None:
+        loaded = validator._load_yaml_many(["- id: sample\n  title: Repo\n"])[0]
+        self.assertIsInstance(loaded, list)
+        self.assertEqual(loaded[0]["id"], "sample")
+
+    def test_validate_json_ld_catches_invalid_json(self) -> None:
+        v = validator.Validator(Path("."), "")
+        v.pages = {
+            "bad.html": {"raw": '<script type="application/ld+json">{not json}</script>'},
+            "good.html": {"raw": '<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite"}</script>'},
+        }
+        v.validate_json_ld()
+        self.assertTrue(any("bad.html" in e and "invalid JSON" in e for e in v.errors))
+        self.assertFalse(any("good.html" in e for e in v.errors))
+
 
 if __name__ == "__main__":
     unittest.main()

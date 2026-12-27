@@ -1,67 +1,102 @@
 {% assign date_format = site.date_format | default: "%B %-d, %Y" %}
-
-{% if page.cover-img %}
-  <div id="header-big-imgs" data-num-img="{% if page.cover-img.first %}{{ page.cover-img.size }}{% else %}1{% endif %}"
-    {% for bigimg in page.cover-img %}
-    {% assign imgnum = forloop.index %}
-    {% for imginfo in bigimg %}
-    {% if imginfo[0] %}
-      data-img-src-{{ imgnum }}="{{ imginfo[0] | absolute_url }}"
-      data-img-desc-{{ imgnum }}="{{ imginfo[1] }}"
-    {% else %}
-      data-img-src-{{ imgnum }}="{{ imginfo | absolute_url }}"
-    {% endif %}
-    {% endfor %}
-    {% endfor %}
-  ></div>
+{% assign post_cluster_id = "" %}
+{% assign post_cluster = nil %}
+{% if include.type == "post" %}
+  {% capture post_cluster_id %}{% include post-cluster.html post=page %}{% endcapture %}
+  {% assign post_cluster_id = post_cluster_id | strip %}
+  {% if post_cluster_id != "" %}
+    {% assign post_cluster = site.data.topics.clusters | where: "id", post_cluster_id | first %}
+  {% endif %}
 {% endif %}
 
-<header class="header-section {% if page.cover-img %}has-img{% endif %}">
-<div class="intro-header {% if page.cover-img %} big-img {% endif %}">
-  {% if page.cover-img or page.title %}
-  <div class="container-md">
-    <div class="row">
-      <div class="col-xl-8 offset-xl-2 col-lg-10 offset-lg-1">
-        <div class="{{ include.type }}-heading">
-          <h1 id="page-title">{% if page.title %}{{ page.title | strip_html }}{% else %}<br/>{% endif %}</h1>
-          {% if page.subtitle %}
-            {% if include.type == "page" %}
-              <hr class="small" aria-hidden="true">
-              <p class="page-subheading">{{ page.subtitle | strip_html }}</p>
-            {% else %}
-              <p class="post-subheading">{{ page.subtitle | strip_html }}</p>
-            {% endif %}
-          {% endif %}
+{% assign cover_path = "" %}
+{% if page.cover-img %}
+  {% capture cover_path %}{% include first-image.html images=page.cover-img %}{% endcapture %}
+  {% assign cover_path = cover_path | strip %}
+{% endif %}
 
-          {% if include.type == "post" %}
-            <div class="post-meta-row">
-              {% if page.author %}
-                <span class="post-meta">By <strong>{{ page.author | strip_html }}</strong></span>
-              {% endif %}
-              <span class="post-meta"><time datetime="{{ page.date | date_to_xmlschema }}">Posted on {{ page.date | date: date_format }}</time></span>
-              {% if page.last-updated %}
-                <span class="post-meta">
-                  <span class="d-none d-md-inline middot" aria-hidden="true">&middot;</span>
-                  Last updated <time datetime="{{ page.last-updated | date_to_xmlschema }}">{{ page.last-updated | date: date_format }}</time>
-                </span>
-              {% endif %}
-              {% if page.readtime %}
-                {% include readtime.html %}
-              {% endif %}
-            </div>
+{% assign show_legacy_note = false %}
+{% if include.type == "post" %}
+  {% assign check_text = page.title | append: " " | append: page.subtitle | downcase %}
+  {% if check_text contains "azure active directory" or check_text contains "azure ad" %}
+    {% assign show_legacy_note = true %}
+  {% endif %}
+{% endif %}
+
+<header class="intro-header editorial-header{% if include.type == 'post' %} editorial-header--post{% else %} editorial-header--page{% endif %}">
+  <div class="container-md">
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <ol class="breadcrumb-list">
+        <li><a href="{{ '/' | relative_url }}">Home</a></li>
+        {% if include.type == "post" %}
+          <li><a href="{{ '/guides/' | relative_url }}">Guides</a></li>
+          {% if post_cluster %}
+            <li><a href="{{ '/topics/' | relative_url }}#{{ post_cluster.id }}" data-track="topic" data-topic-id="{{ post_cluster.id }}" data-placement="breadcrumb">{{ post_cluster.short_title }}</a></li>
+          {% endif %}
+          <li aria-current="page">{{ page.title | strip_html | truncate: 48 }}</li>
+        {% else %}
+          <li aria-current="page">{{ page.title | strip_html }}</li>
+        {% endif %}
+      </ol>
+    </nav>
+
+    <div class="{{ include.type }}-heading">
+      {% if include.type == "post" and post_cluster %}
+        <p class="header-eyebrow">
+          <a href="{{ '/topics/' | relative_url }}#{{ post_cluster.id }}" data-track="topic" data-topic-id="{{ post_cluster.id }}" data-placement="article-header">{{ post_cluster.title }}</a>
+        </p>
+      {% elsif page.eyebrow %}
+        <p class="header-eyebrow">{{ page.eyebrow }}</p>
+      {% endif %}
+
+      <h1 id="page-title">{% if page.title %}{{ page.title | strip_html }}{% else %}MIM And Beyond{% endif %}</h1>
+
+      {% if page.subtitle %}
+        <p class="{{ include.type }}-subheading">{{ page.subtitle | strip_html }}</p>
+      {% endif %}
+
+      {% if include.type == "post" %}
+        <div class="post-meta-row">
+          <span class="post-meta">By <strong>{{ page.author | default: site.author | strip_html }}</strong></span>
+          <span class="post-meta"><span class="middot" aria-hidden="true">&middot;</span><time datetime="{{ page.date | date_to_xmlschema }}">Published {{ page.date | date: date_format }}</time></span>
+          {% if page.last_reviewed %}
+            <span class="post-meta"><span class="middot" aria-hidden="true">&middot;</span>Reviewed <time datetime="{{ page.last_reviewed | date_to_xmlschema }}">{{ page.last_reviewed | date: date_format }}</time></span>
+          {% elsif page.last-updated %}
+            <span class="post-meta"><span class="middot" aria-hidden="true">&middot;</span>Updated <time datetime="{{ page.last-updated | date_to_xmlschema }}">{{ page.last-updated | date: date_format }}</time></span>
+          {% endif %}
+          {% if page.readtime %}
+            {% include readtime.html %}
+          {% endif %}
+          {% if page.difficulty %}
+            <span class="post-meta"><span class="middot" aria-hidden="true">&middot;</span>{{ page.difficulty }}</span>
           {% endif %}
         </div>
-      </div>
+
+        {% if show_legacy_note %}
+        <p class="terminology-note" role="note">
+          <i class="fas fa-circle-info" aria-hidden="true"></i>
+          Azure Active Directory is now known as Microsoft Entra ID. Historical terminology is retained where relevant to this original article.
+        </p>
+        {% endif %}
+      {% endif %}
     </div>
+
+    {% if include.type == "post" and cover_path != "" %}
+      {% assign cover_meta = site.data.image_metadata[cover_path] %}
+      <figure class="article-cover">
+        <picture>
+          {% if cover_meta.webp %}<source srcset="{{ cover_meta.webp | relative_url }}" type="image/webp">{% endif %}
+          <img src="{{ cover_path | relative_url }}" alt="{{ page.title | strip_html | escape }} cover image" loading="eager" decoding="async"{% if cover_meta.width %} width="{{ cover_meta.width }}" height="{{ cover_meta.height }}"{% endif %}>
+        </picture>
+      </figure>
+    {% endif %}
   </div>
-  {% endif %}
-  {% if page.cover-img %}<span class="img-desc"></span>{% endif %}
-</div>
+</header>
 
 {% if page.header-extra %}
-  {% for file in page.header-extra %}
-    {% include {{ file }} %}
-  {% endfor %}
+  <div class="header-extra container-md">
+    {% for file in page.header-extra %}
+      {% include {{ file }} %}
+    {% endfor %}
+  </div>
 {% endif %}
-
-</header>

@@ -1,0 +1,117 @@
+# Redesign Progress Log
+
+Persistent log for resuming or reviewing this work. Branch
+`redesign/identity-engineering-portfolio` is based on `11100ed` (`master` and
+`origin/master` at resume time). Work is uncommitted; nothing was pushed or
+deployed.
+
+## Phase 1 — Discovery and Audit (Complete)
+- Reconciled baseline: 58 built HTML URLs (`url-inventory-baseline.txt`),
+  50 posts, 117 case-sensitive raw tag strings (108 distinct after lowercasing),
+  and 5 `github.com/SuryenduB/*` repositories linked from `_posts/`.
+- Audited pinned theme (`daattali/beautiful-jekyll@7286eb8`), layouts/includes,
+  `_config.yml`, `Gemfile`, CI workflow, validator, SEO tags, feed/sitemap, and
+  GA4 include.
+- Captured baseline Chrome `159.0.8154.113` screenshots (`screenshots-baseline/`)
+  showing Octocat brand image, AWS-heavy first page, white titles over diagrams,
+  missing TOC/copy/JSON-LD/topic hubs, and unconditional localhost GA4.
+- Did not edit any tracked file during baseline capture.
+
+## Phase 2 — Architecture and Design (Complete)
+- Wrote `PLAN.md`, `DESIGN.md`, `CONTENT-STRATEGY.md`, `SEO.md`, `ANALYTICS.md`,
+  `TESTING.md`, `DECISIONS.md`, `SKILLS.md`, `BASELINE.md`, and `PROGRESS.md`.
+- Locked seams: `_data/*.yml` editorial data, focused includes, existing layouts,
+  local CSS/JS layers, no framework or dependency migration.
+
+## Phase 3 — Theme Foundation (Complete)
+- Unset `title-img` so the wordmark displays; simplified navbar to Guides,
+  Topics, Projects, About, and Search; updated palette tokens and typography in
+  `assets/css/site.css`; removed floating avatar from article/page headers;
+  added print styles.
+
+## Phase 4 — Homepage Redesign (Complete)
+- Data-driven homepage (`_data/featured.yml`, `_data/topics.yml`, six
+  `_includes/homepage/*` partials) with concise hero, featured existing
+  `/2023-02-09-cross-sync/` guide (URL/content untouched), pillar/domain
+  exploration, six curated essential guides, latest posts, and author card.
+- Preserved pagination `/page2/`..`/page5/`, fixed pagination visibility in
+  final review (removed `sr-only-focusable` that hid page controls until focus).
+
+## Phase 5 — Article Experience (Complete)
+- Clean editorial header with breadcrumbs, metadata, legacy-terminology note,
+  and framed cover diagram (`_includes/header.html`); accessible sticky/details
+  TOC (`_includes/article/toc.html`); code language labels and copy controls
+  with success/failure feedback; scrollable code/tables; related guides
+  (`_includes/article/related-posts.html`); callout styles.
+
+## Phase 6 — Topic Discovery and Search (Complete)
+- Added `/guides/` and `/topics/` pages; extended search corpus generation to
+  include new utility pages/subtitles/tags, producing 56 built entries (50 posts
+  + 6 pages), all resolving to built URLs. Basic search index markup updated
+  with `jsonify` escaping.
+
+## Phase 7 — Portfolio and Privacy (Complete)
+- Elevated `/aboutme/` (portrait, focus areas, selected guides/projects links,
+  contact actions); added `/privacy/` notice documenting hosting, GA4, AdSense,
+  optional CommentBox, CDN assets, and local search.
+- Added `/projects/` with only actually reachable repositories linked from
+  published guides. Live check on 2026-12-26: four URLs returned HTTP 200;
+  `terraform-azuread-application` returned HTTP 404 and was removed from
+  `_data/projects.yml` and project metadata rather than shown as verified. The
+  companion post remains untouched.
+
+## Phase 8 — Technical SEO (Complete)
+- Added `_includes/structured-data.html`: `WebSite` + `Person` on home,
+  `BlogPosting` + `BreadcrumbList` on 50 posts, `WebPage` + `BreadcrumbList` on
+  10 utility/archive pages; valid JSON-LD on 61/62 pages (404 intentionally
+  excluded). Canonical/`og:url`, pagination titles/descriptions, RSS (20 items
+  with `dc:creator`), and sitemap (61 URLs; 404 excluded) verified.
+- Preserved the historical duplicate title between the two Custom Claims
+  Provider posts as an owner decision (`SEO.md`, `DECISIONS.md`).
+
+## Phase 9 — Analytics (Complete)
+- Added host guard in `_includes/gtag.html` (skips loader/config on localhost,
+  loopback, `*.localhost`, `*.local`, `file:`; disabled state reason recorded)
+  and DNT/GPC suppression.
+- Added `assets/js/analytics.js` delegated event helper for documented events;
+  never sends clipboard/code contents, raw search query, or PII; fails silently
+  when GA is absent/blocked. Updated `/privacy/` and `ANALYTICS.md`. Remote GA4
+  settings were not changed.
+
+## Phase 10 — Performance and Accessibility (Complete)
+- Extended validator/tests for new pages, data files, and JSON-LD; verified
+  contrast token pairs (body 15.68:1, link 7.23:1, muted 6.72:1, border strong
+  4.64:1 white / 4.32:1 surface), reduced motion, print CSS, table regions,
+  TOC anchors, and responsive layout. Fixed duplicate `loading`/`decoding`
+  attributes on the About portrait by removing manual attributes from
+  `aboutme.md` (page layout supplies lazy loading once).
+- Verified 0 horizontal overflow across 7 viewports, 0 runtime exceptions, and
+  0 broken local images in CDP audit.
+
+## Phase 11 — Comprehensive QA (Complete)
+- Production build succeeds; validator passes `62 HTML pages, 50 posts,
+  0 warning(s)`; 6 unit tests pass (`OK`).
+- Baseline URL preservation: 0 of 58 missing; 4 new pages (`/guides/`,
+  `/privacy/`, `/projects/`, `/topics/`); sitemap 61 URLs (57 baseline in
+  sitemap plus 4 new, `/404.html` excluded); feed 20 items.
+- Static audit: 2,746 internal `<a>` links checked (2,621 built page targets +
+  125 `/feed.xml`, including 999 fragment links), 0 broken, 0 missing anchors,
+  0 duplicate IDs, 0 missing descriptions/titles, 0 canonical/`og:url` errors,
+  0 duplicate attributes, only the documented duplicate post title.
+- Deep Chrome CDP audit (2026-12-27T01:28:01.600Z, Chrome 159.0.8154.113):
+  62 routes, 184 route/viewport checks, 0 failures, 23 screenshots; interaction,
+  production-host GA, DNT/GPC, CommentBox-blocked, print, reduced-motion checks
+  passed. Final verification rerun after documentation edits confirmed build,
+  validator, tests, and audit results unchanged.
+- Direct two-axis self-review completed; sub-agent delegation was unavailable
+  (`Free usage limit reached`), so no independent second-agent review exists.
+
+## Phase 12 — Handover (Complete)
+- Reconciled docs with actual implementation and findings (`CONTENT-STRATEGY.md`
+  tags match `_data/topics.yml`; decisions, baseline, analytics, SEO, testing,
+  and authoring docs updated). Created `HANDOVER.md` with classification,
+  evidence, limitations, owner decisions, deployment gate, and rollback.
+
+Final state: **READY FOR REVIEW**. No commit, push, or deployment performed.
+Owner approval is required before deployment; unresolved owner decisions are
+listed in `HANDOVER.md`.

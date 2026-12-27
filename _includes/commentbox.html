@@ -1,0 +1,13 @@
+{% if site.commentbox %}
+    {%- comment -%}
+      Local override of the pinned Beautiful Jekyll include: guard the widget
+      bootstrap so privacy blockers or CDN failures degrade without a runtime error.
+    {%- endcomment -%}
+    <div class="commentbox"></div>
+    <script src="https://unpkg.com/commentbox.io/dist/commentBox.min.js"></script>
+    <script>
+      if (typeof window.commentBox === 'function') {
+        window.commentBox('{{ site.commentbox }}');
+      }
+    </script>
+{% endif %}

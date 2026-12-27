@@ -4,43 +4,43 @@ layout: base
 
 {% include header.html type="post" %}
 
-<main id="main-content" class="{% if page.full-width %} container-fluid {% else %} container-md {% endif %} site-main" tabindex="-1">
-  <div class="row">
-    <div class="{% if page.full-width %} col {% else %} col-xl-8 offset-xl-2 col-lg-10 offset-lg-1 {% endif %}">
-
-      {% if page.gh-repo %}
-        {% assign gh_split =  page.gh-repo | split:'/'  %}
-        {% assign gh_user =  gh_split[0]  %}
-        {% assign gh_repo =  gh_split[1]  %}
-
-        <div id="header-gh-btns" aria-label="GitHub repository">
-          {% if page.gh-badge.size > 0 %}
-            {% for badge in page.gh-badge %}
-              {% case badge %}
-                {% when 'star'%}
-                  <iframe src="https://ghbtns.com/github-btn.html?user={{ gh_user }}&repo={{ gh_repo }}&type=star&count=true" title="GitHub stars" frameborder="0" scrolling="0" width="120px" height="20px"></iframe>
-                {% when 'watch'%}
-                  <iframe src="https://ghbtns.com/github-btn.html?user={{ gh_user }}&repo={{ gh_repo }}&type=watch&v=2&count=true" title="GitHub watchers" frameborder="0" scrolling="0" width="120px" height="20px"></iframe>
-                {% when 'fork'%}
-                  <iframe src="https://ghbtns.com/github-btn.html?user={{ gh_user }}&repo={{ gh_repo }}&type=fork&count=true" title="GitHub forks" frameborder="0" scrolling="0" width="120px" height="20px"></iframe>
-                {% when 'follow'%}
-                  <iframe src="https://ghbtns.com/github-btn.html?user={{ gh_user }}&type=follow&count=true" title="Follow on GitHub" frameborder="0" scrolling="0" width="220px" height="20px"></iframe>
-              {% endcase %}
-            {% endfor %}
-          {% endif %}
-        </div>
+<main id="main-content" class="container-md site-main" tabindex="-1">
+  {% if page.gh-repo %}
+    {% assign gh_split = page.gh-repo | split: '/' %}
+    {% assign gh_user = gh_split[0] %}
+    {% assign gh_repo = gh_split[1] %}
+    <div id="header-gh-btns" aria-label="GitHub repository">
+      {% if page.gh-badge.size > 0 %}
+        {% for badge in page.gh-badge %}
+          {% case badge %}
+            {% when 'star' %}
+              <iframe src="https://ghbtns.com/github-btn.html?user={{ gh_user }}&repo={{ gh_repo }}&type=star&count=true" title="GitHub stars" frameborder="0" scrolling="0" width="120px" height="20px"></iframe>
+            {% when 'watch' %}
+              <iframe src="https://ghbtns.com/github-btn.html?user={{ gh_user }}&repo={{ gh_repo }}&type=watch&v=2&count=true" title="GitHub watchers" frameborder="0" scrolling="0" width="120px" height="20px"></iframe>
+            {% when 'fork' %}
+              <iframe src="https://ghbtns.com/github-btn.html?user={{ gh_user }}&repo={{ gh_repo }}&type=fork&count=true" title="GitHub forks" frameborder="0" scrolling="0" width="120px" height="20px"></iframe>
+            {% when 'follow' %}
+              <iframe src="https://ghbtns.com/github-btn.html?user={{ gh_user }}&type=follow&count=true" title="Follow on GitHub" frameborder="0" scrolling="0" width="220px" height="20px"></iframe>
+          {% endcase %}
+        {% endfor %}
       {% endif %}
+    </div>
+  {% endif %}
 
-      {% if page.before-content %}
-        <div class="before-content">
-          {% for file in page.before-content %}
-            {% include {{ file }} %}
-          {% endfor %}
-        </div>
-      {% endif %}
+  {% if page.before-content %}
+    <div class="before-content">
+      {% for file in page.before-content %}
+        {% include {{ file }} %}
+      {% endfor %}
+    </div>
+  {% endif %}
 
+  <div class="article-layout{% if page.full-width %} article-layout--wide{% endif %}">
+    {% include article/toc.html %}
+
+    <div class="article-main">
       {% assign lazy_content = content | replace: '<img ', '<img loading="lazy" decoding="async" ' %}
-      <article class="blog-post{% unless page.full-width %} blog-post--readable{% endunless %}">
+      <article class="blog-post{% unless page.full-width %} blog-post--readable{% endunless %}" data-article-path="{{ page.url }}">
         {{ lazy_content }}
       </article>
 
@@ -49,7 +49,7 @@ layout: base
           <span class="tag-label">Tags:</span>
           <ul class="list-inline" role="list">
             {% for tag in page.tags %}
-              <li class="list-inline-item"><a class="tag-chip" href="{{ '/tags' | relative_url }}#{{ tag | replace: ' ', '-' | uri_escape }}">{{ tag | escape }}</a></li>
+              <li class="list-inline-item"><a class="tag-chip" href="{{ '/tags/' | relative_url }}#{{ tag | replace: ' ', '-' | uri_escape }}">{{ tag | escape }}</a></li>
             {% endfor %}
           </ul>
         </div>
@@ -66,6 +66,8 @@ layout: base
       {% if page.social-share %}
         {% include social-share.html %}
       {% endif %}
+
+      {% include article/related-posts.html %}
 
       {% include ads.html slot=site.ads.post_related_slot format="autorelaxed" %}
 

@@ -1,0 +1,24 @@
+{%- comment -%}
+  Resolve the primary content cluster ID for a post from _data/topics.yml.
+  Usage: {% capture cluster_id %}{% include post-cluster.html post=page %}{% endcapture %}
+  Returns the cluster id string (or empty string if unmatched).
+{%- endcomment -%}
+{%- assign target_post = include.post -%}
+{%- assign normalized_tags = "|" -%}
+{%- for tag in target_post.tags -%}
+  {%- assign tag_lc = tag | downcase | strip -%}
+  {%- assign normalized_tags = normalized_tags | append: tag_lc | append: "|" -%}
+{%- endfor -%}
+{%- assign matched_id = "" -%}
+{%- for cluster in site.data.topics.clusters -%}
+  {%- if matched_id == "" -%}
+    {%- for ctag in cluster.tags -%}
+      {%- assign needle = ctag | downcase | strip | prepend: "|" | append: "|" -%}
+      {%- if normalized_tags contains needle -%}
+        {%- assign matched_id = cluster.id -%}
+        {%- break -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endfor -%}
+{{- matched_id -}}

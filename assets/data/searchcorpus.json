@@ -5,19 +5,27 @@ layout: null
 {% for post in site.posts %}
   {
     "title": {% if post.title != "" %}{{ post.title | strip_html | jsonify }}{% else %}{{ post.excerpt | strip_html | strip | jsonify }}{% endif %},
-    "desc": {% if post.title != "" %}{{ post.title | strip_html | jsonify }}{% else %}{{ post.excerpt | strip_html | strip | jsonify }}{% endif %},
+    "desc": {{ post.subtitle | default: post.excerpt | strip_html | normalize_whitespace | truncatewords: 24 | jsonify }},
     "category": {{ post.tags | join: ', ' | jsonify }},
     "url": {{ site.baseurl | append: post.url | jsonify }},
     "date": {{ post.date | date: "%B %e, %Y" | default: "January 1, 1970" | jsonify }}
   },
 {% endfor %}
-{% for page in site.html_pages %}{% if page.title != "{title}" and page.title != "404 - Page not found" %}
+{% assign searchable_pages = "" | split: "," %}
+{% for p in site.html_pages %}
+  {% if p.title and p.title != "{title}" and p.title != "404 - Page not found" and p.url != "/" %}
+    {% unless p.url contains "/page" %}
+      {% assign searchable_pages = searchable_pages | push: p %}
+    {% endunless %}
+  {% endif %}
+{% endfor %}
+{% for page in searchable_pages %}
   {
     "title": {% if page.title != "" %}{{ page.title | strip_html | jsonify }}{% else %}{{ page.excerpt | strip_html | strip | jsonify }}{% endif %},
-    "desc": {% if page.title != "" %}{{ page.title | strip_html | jsonify }}{% else %}{{ page.excerpt | strip_html | strip | jsonify }}{% endif %},
+    "desc": {{ page.share-description | default: page.subtitle | default: page.excerpt | strip_html | normalize_whitespace | truncatewords: 24 | jsonify }},
     "category": {% if page.tags %}{{ page.tags | join: ', ' | jsonify }}{% else %}"page"{% endif %},
     "url": {{ site.baseurl | append: page.url | jsonify }},
-    "date": {{ page.date | date: "%B %e, %Y" | default: "January 1, 1970" | jsonify }}
+    "date": {{ page.date | date: "%B %e, %Y" | default: "" | jsonify }}
   }{% unless forloop.last %},{% endunless %}
-{% endif %}{% endfor %}
+{% endfor %}
 ]

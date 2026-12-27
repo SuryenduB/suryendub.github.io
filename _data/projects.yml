@@ -1,0 +1,45 @@
+# Verified GitHub repositories referenced directly in published articles under _posts/.
+# All four repository URLs returned HTTP 200 on GitHub during the final review
+# (2026-12-26). Re-check reachability before adding entries: a repository linked
+# from an old post may later be deleted or made private.
+# Do not add fabricated projects, metrics, star counts, or unverified outcomes.
+
+- id: "conditional-access-zero-trust-terraform"
+  title: "ConditionalAccessforZeroTrustResourcesTerraform"
+  status: "Reference implementation"
+  repository: "https://github.com/SuryenduB/ConditionalAccessforZeroTrustResourcesTerraform"
+  guide_url: "/2023-11-09-ca-zero-trust-terraform/"
+  guide_label: "CI / CD Deployment of Conditional Access Policies for a Zero Trust Framework"
+  technologies: ["Terraform", "Microsoft Entra ID", "Conditional Access", "GitHub Actions"]
+  problem: "Manual portal changes to Conditional Access policies make Zero Trust baselines hard to review, version, and deploy consistently."
+  summary: "Source repository referenced in the Zero Trust Conditional Access series, containing Terraform code and CI/CD pipeline configuration to import existing policies into state and deploy new policies."
+
+- id: "mim-powershell-connectors"
+  title: "MIMPowerShellConnectors"
+  status: "Reference configuration"
+  repository: "https://github.com/SuryenduB/MIMPowerShellConnectors"
+  guide_url: "/2024-03-01-Powershell-Connector-for-EntraID/"
+  guide_label: "Powershell Connector for EntraID"
+  technologies: ["PowerShell", "Microsoft Entra ID", "MIM", "ECMA", "REST API"]
+  problem: "Connecting applications without native SCIM endpoints to Entra ID or MIM requires custom ECMA/PowerShell connectors."
+  summary: "Includes the importable Okta Provisioning REST API PowerShell connector XML configuration referenced across both Entra ID PowerShell Connector guides."
+
+- id: "entraid-bulkapi-provisioning"
+  title: "EntraID-BulkAPI-Provisioning"
+  status: "Reference script"
+  repository: "https://github.com/SuryenduB/EntraID-BulkAPI-Provisioning"
+  guide_url: "/2023-11-25-github-action-for-inbound-api-provisioning/"
+  guide_label: "Creating Custom GitHub Actions for the Entra Inbound Provisioning API"
+  technologies: ["PowerShell", "Microsoft Graph", "Inbound Provisioning API", "GitHub Actions"]
+  problem: "HR systems without built-in Entra ID connectors require an automated pipeline to push identity data to the API-driven inbound provisioning endpoint."
+  summary: "Contains APIDrivenProvisioningPowershell.ps1, referenced in the walkthrough covering BambooHR integration with Entra ID inbound provisioning."
+
+- id: "custom-claim-provider"
+  title: "CustomClaimProvider"
+  status: "Demo / reference"
+  repository: "https://github.com/SuryenduB/CustomClaimProvider"
+  guide_url: "/2024-03-05-Azure-SPring-Clean-Custom-Claim-Provider/"
+  guide_label: "How to add claims from external systems in Entra ID token using the custom claims provider"
+  technologies: ["Node.js", "LDAP", "Microsoft Entra ID", "Custom Claims Provider"]
+  problem: "Applications migrating to Entra ID may require token claims stored in external directories rather than synchronized to Entra ID."
+  summary: "Demonstration handler (CustomClaimProviderLDAP.js) fetching telephoneNumber from an LDAP directory for a custom claims provider workflow. Explicitly noted as demonstration code in the article."

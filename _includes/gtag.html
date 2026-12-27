@@ -1,0 +1,29 @@
+{% if site.gtag %}
+<!-- Global site tag (gtag.js) - Google Analytics (guarded against local/dev hosts) -->
+<script>
+  (function () {
+    var host = (window.location && window.location.hostname) ? window.location.hostname.toLowerCase() : '';
+    var isLocal = !host || host === 'localhost' || host === '127.0.0.1' || host === '[::1]' || host === '::1' || /\.localhost$/.test(host) || /\.local$/.test(host) || window.location.protocol === 'file:';
+    var dnt = navigator.doNotTrack === '1' || window.doNotTrack === '1';
+    var gpc = navigator.globalPrivacyControl === true;
+    if (isLocal) {
+      window.__mimGaDisabled = true;
+      window.__mimGaDisabledReason = 'local';
+      return;
+    }
+    if (dnt || gpc) {
+      window.__mimGaDisabled = true;
+      window.__mimGaDisabledReason = gpc ? 'gpc' : 'dnt';
+      return;
+    }
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', '{{ site.gtag }}', { anonymize_ip: true });
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id={{ site.gtag }}';
+    document.head.appendChild(script);
+  })();
+</script>
+{% endif %}

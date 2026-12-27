@@ -1,0 +1,159 @@
+{%- comment -%}
+  Structured data (JSON-LD) for WebSite, Person, BlogPosting, WebPage, and BreadcrumbList.
+  All dynamic strings pass through `jsonify` so quotes/backslashes always remain valid JSON.
+{%- endcomment -%}
+{% assign canonical_url = page.url | absolute_url | strip_index %}
+{% if page.id %}{% assign canonical_url = page.url | absolute_url %}{% endif %}
+{% assign author_name = page.author | default: site.author | strip_html %}
+{% assign site_home = '/' | absolute_url %}
+
+{% assign is_home_root = false %}
+{% if page.layout == "home" %}
+  {% if paginator == nil or paginator.page == 1 %}
+    {% assign is_home_root = true %}
+  {% endif %}
+{% endif %}
+
+{% if is_home_root %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": {{ site.title | jsonify }},
+      "url": {{ site_home | jsonify }},
+      "description": {{ site.description | jsonify }},
+      "inLanguage": {{ page.language | default: site.language | default: "en" | jsonify }}
+    },
+    {
+      "@type": "Person",
+      "name": {{ site.author | jsonify }},
+      "url": {{ '/aboutme/' | absolute_url | jsonify }},
+      "sameAs": [
+        {% assign same_as = "" | split: "," %}
+        {% if site.social-network-links.github %}{% assign gh = "https://github.com/" | append: site.social-network-links.github %}{% assign same_as = same_as | push: gh %}{% endif %}
+        {% if site.social-network-links.linkedin %}{% assign li = "https://www.linkedin.com/in/" | append: site.social-network-links.linkedin | append: "/" %}{% assign same_as = same_as | push: li %}{% endif %}
+        {% if site.social-network-links.twitter %}{% assign tw = "https://x.com/" | append: site.social-network-links.twitter %}{% assign same_as = same_as | push: tw %}{% endif %}
+        {% if site.social-network-links.bluesky %}{% assign bs = "https://bsky.app/profile/" | append: site.social-network-links.bluesky %}{% assign same_as = same_as | push: bs %}{% endif %}
+        {% for link in same_as %}{{ link | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}
+      ]
+    }
+  ]
+}
+</script>
+{% elsif page.id %}
+  {% capture post_cluster_id %}{% include post-cluster.html post=page %}{% endcapture %}
+  {% assign post_cluster_id = post_cluster_id | strip %}
+  {% assign post_cluster = site.data.topics.clusters | where: "id", post_cluster_id | first %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": {{ page.title | strip_html | jsonify }},
+      "description": {{ include.description | normalize_whitespace | strip | jsonify }},
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": {{ canonical_url | jsonify }}
+      },
+      "url": {{ canonical_url | jsonify }},
+      "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+      {% if page.last_reviewed %}
+      "dateModified": {{ page.last_reviewed | date_to_xmlschema | jsonify }},
+      {% elsif page.last-updated %}
+      "dateModified": {{ page.last-updated | date_to_xmlschema | jsonify }},
+      {% endif %}
+      "inLanguage": {{ page.language | default: site.language | default: "en" | jsonify }},
+      {% if include.image and include.image != "" %}
+      "image": [{{ include.image | absolute_url | jsonify }}],
+      {% endif %}
+      {% if page.tags.size > 0 %}
+      "keywords": {{ page.tags | join: ", " | jsonify }},
+      {% endif %}
+      "author": {
+        "@type": "Person",
+        "name": {{ author_name | jsonify }},
+        "url": {{ '/aboutme/' | absolute_url | jsonify }}
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": {{ site.title | jsonify }},
+        "url": {{ site_home | jsonify }}
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": {{ site_home | jsonify }}
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": {{ '/guides/' | absolute_url | jsonify }}
+        },
+        {% if post_cluster %}
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": {{ post_cluster.short_title | jsonify }},
+          "item": {{ '/topics/' | absolute_url | append: '#' | append: post_cluster.id | jsonify }}
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": {{ page.title | strip_html | jsonify }},
+          "item": {{ canonical_url | jsonify }}
+        }
+        {% else %}
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": {{ page.title | strip_html | jsonify }},
+          "item": {{ canonical_url | jsonify }}
+        }
+        {% endif %}
+      ]
+    }
+  ]
+}
+</script>
+{% elsif page.layout != "404" and page.title %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": {{ page.title | strip_html | jsonify }},
+      "description": {{ include.description | normalize_whitespace | strip | jsonify }},
+      "url": {{ canonical_url | jsonify }},
+      "inLanguage": {{ page.language | default: site.language | default: "en" | jsonify }}
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": {{ site_home | jsonify }}
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": {{ page.title | strip_html | jsonify }},
+          "item": {{ canonical_url | jsonify }}
+        }
+      ]
+    }
+  ]
+}
+</script>
+{% endif %}

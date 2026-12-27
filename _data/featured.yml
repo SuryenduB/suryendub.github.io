@@ -1,0 +1,55 @@
+# Data-driven editorial curation for the homepage and /guides/.
+# Every `url` is validated by scripts/validate_site.py against built posts.
+# Historical post files do not need edits when changing featured selection.
+
+primary:
+  url: "/2023-02-09-cross-sync/"
+  label: "Featured engineering guide"
+  summary: "Architecture, configuration, and provisioning flow for automatically synchronizing users across tenants inside a Microsoft Entra multi-tenant organization."
+
+essential:
+  - url: "/2024-02-08-directory-extension-attribute/"
+    cluster: "provisioning-attributes"
+    short_title: "Directory Extension Attributes"
+    summary: "Extend the Entra ID schema for SAML/OIDC custom claims, SCIM provisioning, and dynamic group membership rules."
+  - url: "/2024-03-05-Azure-SPring-Clean-Custom-Claim-Provider/"
+    cluster: "provisioning-attributes"
+    short_title: "External Custom Claims Providers"
+    summary: "Inject claims from external LDAP directories into Entra ID tokens using custom authentication extensions (Azure Spring Clean edition)."
+  - url: "/2024-12-21-Using-Maester-and-HRProvisioningTests-UnitTest-HR-DrivenProvisioning/"
+    cluster: "provisioning-attributes"
+    short_title: "HR-Driven Provisioning Testing"
+    summary: "Run Pester and Maester unit tests against HR-driven provisioning rules and share clear results with stakeholders."
+  - url: "/2023-11-09-ca-zero-trust-terraform/"
+    cluster: "identity-as-code"
+    short_title: "Conditional Access as Code"
+    summary: "Import, manage, and deploy Zero Trust Conditional Access policies using Terraform and CI/CD pipelines."
+  - url: "/2023-11-25-github-action-for-inbound-api-provisioning/"
+    cluster: "provisioning-attributes"
+    short_title: "Inbound Provisioning API Actions"
+    summary: "Automate API-driven inbound provisioning into Microsoft Entra ID using PowerShell and custom GitHub Actions."
+  - url: "/2024-02-26-SignInEveryTimeRoleActivation/"
+    cluster: "privileged-access"
+    short_title: "PIM Role Activation & Auth Context"
+    summary: "Require fresh authentication every time an eligible administrator activates a privileged role in Microsoft Entra ID."
+
+recommended:
+  - url: "/2023-02-14-Require-Step-Up-Authentication-for-Privilege-Access-with-Azure-AD-Authentication-Context/"
+    cluster: "privileged-access"
+  - url: "/2024-03-01-Powershell-Connector-for-EntraID/"
+    cluster: "provisioning-attributes"
+  - url: "/2024-01-30-terraform-azuread-application/"
+    cluster: "identity-as-code"
+  - url: "/2023-09-15-Workload-Identity-Federation-Github-Action/"
+    cluster: "identity-as-code"
+  - url: "/2023-09-30-API-Authentication-with-OAuth-using-Entra-ID/"
+    cluster: "cloud-iam"
+  - url: "/2024-01-18-Graph-Change-Notifications/"
+    cluster: "identity-as-code"
+  - url: "/2024-12-21-extCollaboration/"
+    cluster: "cross-tenant-identity"
+
+# Legacy theme sample posts preserved for URL safety and excluded from curated hubs.
+excluded_from_curated:
+  - "/2020-02-27-flake-it-till-you-make-it/"
+  - "/2020-02-28-sample-markdown/"

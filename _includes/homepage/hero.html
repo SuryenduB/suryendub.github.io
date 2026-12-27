@@ -1,0 +1,23 @@
+<header class="portfolio-hero" aria-labelledby="home-hero-title">
+  <div class="container-md">
+    <p class="hero-eyebrow">Identity Engineering &middot; Governance &middot; Automation</p>
+    <h1 id="home-hero-title">Microsoft Identity Engineering, Governance &amp; Automation</h1>
+    <p class="hero-lead">Practical architecture, implementation, and troubleshooting guides for enterprise identity engineers.</p>
+    <div class="hero-actions">
+      <a class="btn-site btn-site-primary" href="{{ '/guides/' | relative_url }}">Explore engineering guides <span aria-hidden="true">&rarr;</span></a>
+      <a class="btn-site btn-site-secondary" href="{{ '/aboutme/' | relative_url }}">About the author</a>
+      <div class="hero-social" aria-label="External profiles">
+        {% if site.social-network-links.github %}
+        <a class="hero-social-link" href="https://github.com/{{ site.social-network-links.github }}" data-track="github" data-placement="hero" aria-label="GitHub profile">
+          <i class="fab fa-github" aria-hidden="true"></i><span>GitHub</span>
+        </a>
+        {% endif %}
+        {% if site.social-network-links.linkedin %}
+        <a class="hero-social-link" href="https://www.linkedin.com/in/{{ site.social-network-links.linkedin }}/" data-track="linkedin" data-placement="hero" aria-label="LinkedIn profile">
+          <i class="fab fa-linkedin" aria-hidden="true"></i><span>LinkedIn</span>
+        </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</header>

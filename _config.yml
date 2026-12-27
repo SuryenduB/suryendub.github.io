@@ -17,7 +17,7 @@ title: MIM And Beyond
 author: Suryendu Bhattacharyya
 
 # Site-level description. Used as the default meta description and RSS description.
-description: "MIM And Beyond is a blog by Suryendu Bhattacharyya about Microsoft Identity Manager, Microsoft Entra ID, identity governance, and cloud security."
+description: "MIM And Beyond — Microsoft Identity Engineering, Governance & Automation guides covering Microsoft Entra ID, MIM, Active Directory, PowerShell, and cloud security."
 
 # Default sharing image for pages that do not set share-img, cover-img, or thumbnail-img.
 default_share_image: "/assets/img/share-default.png"
@@ -27,12 +27,10 @@ default_share_image: "/assets/img/share-default.png"
 ###############################################
 
 navbar-links:
-  About Me: "aboutme"
-  Resources:
-    - Tech Community Blogs: "https://techcommunity.microsoft.com/t5/security-compliance-and-identity/ct-p/MicrosoftSecurityandCompliance"
-    - Azure Portal: "https://portal.azure.com/"
-    - MIM Official Documentation: "https://learn.microsoft.com/en-us/microsoft-identity-manager/microsoft-identity-manager-2016"
-  Author's home: "https://www.linkedin.com/in/suryendub/"
+  Guides: "guides/"
+  Topics: "topics/"
+  Projects: "projects/"
+  About: "aboutme/"
 
 ################
 # --- Logo --- #
@@ -46,8 +44,8 @@ avatar: "/assets/img/icon.jpg"
 round-avatar: true
 
 # If you want to have an image logo in the top-left corner instead of having the title of the website,
-# then specify the following parameter
-title-img: "/assets/img/avatar-icon.png"
+# then specify the following parameter. Intentionally unset so the brand wordmark displays cleanly.
+#title-img: "/assets/img/avatar-icon.png"
 
 
 #####################################
@@ -90,7 +88,7 @@ social-network-links:
 
 # If you want your website to generate an RSS feed, provide a description
 # The URL for the feed will be https://<your_website>/feed.xml
-rss-description: "MIM And Beyond is a blog by Suryendu Bhattacharyya about Microsoft Identity Manager, Microsoft Entra ID, identity governance, and cloud security."
+rss-description: "Microsoft Identity Engineering, Governance & Automation guides by Suryendu Bhattacharyya covering Microsoft Entra ID, MIM, Active Directory, PowerShell, and cloud security."
 
 ###########################
 # --- General options --- #
@@ -149,16 +147,16 @@ keywords: "mim,fim,azuread,entraId, MicrosoftEntra, AzureSecurity, Azure, Cybers
 # Personalize the colours in your website. Colour values can be any valid CSS colour
 
 page-col: "#FFFFFF"
-text-col: "#1F2933"
-link-col: "#0A58CA"
-hover-col: "#084298"
+text-col: "#1A2430"
+link-col: "#175996"
+hover-col: "#0E3F6E"
 navbar-col: "#FFFFFF"
-navbar-text-col: "#0B2545"
-navbar-border-col: "#D7E2EE"
-footer-col: "#F4F8FC"
-footer-text-col: "#4A5568"
-footer-link-col: "#0B2545"
-footer-hover-col: "#0A58CA"
+navbar-text-col: "#12345B"
+navbar-border-col: "#DCE3EC"
+footer-col: "#F5F7FA"
+footer-text-col: "#4E5D70"
+footer-link-col: "#12345B"
+footer-hover-col: "#175996"
 
 # Alternatively, the navbar, footer, and page background can be set to an image
 # instead of colour
@@ -168,14 +166,15 @@ footer-hover-col: "#0A58CA"
 #page-img: "/assets/img/bgimage.png"
 
 # Suggest a colour for mobile browsers to use as the browser's theme. This is only supported by a few mobile browsers.
-mobile-theme-col: "#0B2545"
+mobile-theme-col: "#0B1F3A"
 
 # Local design layer. Loaded after the theme CSS on every page.
 site-css:
   - "/assets/css/site.css"
 
-# Local progressive enhancements (search dialog behavior, scrollable tables/code, lazy content images).
+# Local progressive enhancements (privacy-conscious analytics, search dialog, TOC, code copy, scrollable tables).
 site-js:
+  - "/assets/js/analytics.js"
   - "/assets/js/site.js"
 
 ###################################
@@ -313,6 +312,7 @@ defaults:
     values:
       layout: "post"
       readtime: true
+      show-avatar: false
       comments: false  # enable on selected posts only
       social-share: false # enable on selected posts only
   -
@@ -320,6 +320,7 @@ defaults:
       path: "" # any file that's not a post will be a "page" layout by default
     values:
       layout: "page"
+      show-avatar: false
 
 # Exclude these files from production site
 exclude:

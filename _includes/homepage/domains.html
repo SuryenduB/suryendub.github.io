@@ -1,0 +1,45 @@
+<section class="home-section home-section--tint" aria-labelledby="domains-heading">
+  <div class="container-md">
+    <div class="section-heading">
+      <div>
+        <h2 id="domains-heading">Explore by domain</h2>
+        <p class="section-note">Browse guides grouped around core enterprise identity pillars.</p>
+      </div>
+      <a class="section-link" href="{{ '/topics/' | relative_url }}">All topics <span aria-hidden="true">&rarr;</span></a>
+    </div>
+
+    <div class="domain-grid">
+      {% for cluster in site.data.topics.clusters %}
+        {% assign match_count = 0 %}
+        {% for post in site.posts %}
+          {% unless site.data.featured.excluded_from_curated contains post.url %}
+            {% assign norm_tags = "|" %}
+            {% for t in post.tags %}
+              {% assign t_lc = t | downcase | strip %}
+              {% assign norm_tags = norm_tags | append: t_lc | append: "|" %}
+            {% endfor %}
+            {% assign matched = false %}
+            {% for ct in cluster.tags %}
+              {% assign needle = ct | downcase | strip | prepend: "|" | append: "|" %}
+              {% if norm_tags contains needle %}
+                {% assign matched = true %}
+                {% break %}
+              {% endif %}
+            {% endfor %}
+            {% if matched %}
+              {% assign match_count = match_count | plus: 1 %}
+            {% endif %}
+          {% endunless %}
+        {% endfor %}
+        {% if match_count > 0 %}
+        <a class="domain-card" href="{{ '/topics/' | relative_url }}#{{ cluster.id }}" data-track="topic" data-topic-id="{{ cluster.id }}" data-placement="home-domains">
+          <span class="domain-card-icon" aria-hidden="true"><i class="{{ cluster.icon }}"></i></span>
+          <h3 class="domain-card-title">{{ cluster.short_title }}</h3>
+          <p class="domain-card-desc">{{ cluster.description }}</p>
+          <span class="domain-card-count">{{ match_count }} {% if match_count == 1 %}guide{% else %}guides{% endif %} <span aria-hidden="true">&rarr;</span></span>
+        </a>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
