@@ -15,6 +15,45 @@ This repository is the source of [MIM And Beyond](https://suryendub.github.io), 
 - Start with [docs/AUTHORING.md](docs/AUTHORING.md) for publishing, front matter, media, ads, and validation rules.
 - Copy [docs/POST_TEMPLATE.md](docs/POST_TEMPLATE.md) to create a new post.
 - Run `bundle exec jekyll build` and `python3 scripts/validate_site.py --site _site` before opening a pull request. CI runs the same build and validation, plus non-blocking responsive screenshots.
+- See [AGENTS.md](AGENTS.md) for the condensed contributor and coding-agent checklist.
+
+### Adding a new article
+
+1. **Create the post file.** Copy [docs/POST_TEMPLATE.md](docs/POST_TEMPLATE.md) to `_posts/YYYY-MM-DD-slug.md`. The filename date is the publish date and part of the URL (`_posts/2027-01-10-my-topic.md` → `/2027-01-10-my-topic/`).
+2. **Fill in the front matter.**
+
+   ```yaml
+   ---
+   layout: post
+   title: "Article title"
+   subtitle: "One sentence explaining what the post covers."
+   share-description: "One or two sentences for search results and social previews."
+   difficulty: Intermediate
+   tags: [EntraID, Microsoft Graph, PowerShell, Identity as Code]
+   readtime: true
+   # cover-img: "/assets/img/my-cover.png"
+   # thumbnail-img: "/assets/img/my-thumbnail.png"
+   # share-img: "/assets/img/my-share.png"
+   ---
+   ```
+
+   - `title` is rendered as the page H1; do not add another H1 in the body.
+   - `share-description` overrides `subtitle` for meta descriptions and social previews.
+   - Add `last_reviewed: YYYY-MM-DD` only after genuinely re-checking the article against current Microsoft documentation; it drives the "Reviewed" label and JSON-LD `dateModified`.
+   - Tags are matched case-insensitively against `_data/topics.yml`. Reuse existing tags where possible; add a new tag to the relevant cluster so the post appears under `/topics/`.
+3. **Write the body.** Start with a paragraph or `##` heading, keep heading levels sequential, and label fenced code blocks with a language. Wrap code samples containing `{{ }}` or `{% %}` in `{% raw %}…{% endraw %}`. Link to other posts with `{% post_url YYYY-MM-DD-filename %}`.
+4. **Add images if needed.** Put originals in `assets/img/` with lowercase hyphenated names, reference them with a leading slash, and give content images descriptive alt text. After adding a `cover-img` or `thumbnail-img`, run `python3 scripts/generate_image_variants.py` to create the WebP copy and update `_data/image_metadata.yml`.
+5. **Curate the homepage (optional).** Add the post URL to the top of `home_latest` in `_data/featured.yml` to show it under "Recent engineering notes", or to `essential` / `recommended` to feature it in `/guides/`. The chronological archive, `/tags/`, RSS, sitemap, and search corpus update automatically.
+6. **Build and validate locally.**
+
+   ```bash
+   JEKYLL_ENV=production bundle exec jekyll build --trace
+   python3 scripts/validate_site.py --site _site
+   python3 -m unittest discover -s scripts -p 'test_*.py'
+   ```
+
+   If the default Ruby is not 3.3, prepend the Ruby 3.3 bin directory and use the vendored bundle: `PATH="/usr/local/Cellar/ruby@3.3/3.3.14_1/bin:$PATH" BUNDLE_PATH=vendor/bundle ...`.
+7. **Commit and push to `master`.** Wait for the **Site CI** and **GitHub Pages** runs to succeed before considering the URL live.
 
 ## Table of contents
 
