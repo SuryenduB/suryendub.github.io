@@ -2238,18 +2238,24 @@ a.tag-chip:focus {
 
 /* --- Ad slot ------------------------------------------------------------- */
 
-/* Collapse by default: an unfilled AdSense slot must not leave a blank band
-   on static pages or the homepage. AdSense sets data-ad-status="filled" only
-   when a creative is rendered, so reveal the slot (with spacing) at that point. */
+/* Keep the unit visible while AdSense makes its request (initially hidden
+   units may not fill), then collapse only after AdSense reports that the
+   response was unfilled. Google documents the ins-level rule; we also apply
+   it to the wrapper so its margins collapse. `unfill-optimized` is reported
+   when the account's "Fill empty in-page ads" setting is enabled. */
 .ad-slot {
-  display: none;
-  margin: 0;
+  margin: 1.75rem auto;
   max-width: 100%;
 }
 
-.ad-slot:has(ins.adsbygoogle[data-ad-status="filled"]) {
-  display: block;
-  margin: 1.75rem auto;
+ins.adsbygoogle[data-ad-status="unfilled"],
+ins.adsbygoogle[data-ad-status="unfill-optimized"] {
+  display: none !important;
+}
+
+.ad-slot:has(ins.adsbygoogle[data-ad-status="unfilled"]),
+.ad-slot:has(ins.adsbygoogle[data-ad-status="unfill-optimized"]) {
+  display: none;
 }
 
 /* --- Footer -------------------------------------------------------------- */

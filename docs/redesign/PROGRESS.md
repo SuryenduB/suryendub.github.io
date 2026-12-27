@@ -159,4 +159,22 @@ merged and pushed to `master` (`2481f45`).
   `data-ad-status="filled"`. Set `fetchpriority="high"` on the homepage's LCP
   hero image. Verified with PowerShell parser, YAML parser, Jekyll build,
   validator, unit tests, Playwright ad-height checks, axe-core, and Lighthouse.
-  Details in `HANDOVER.md` §9.
+  Details in `HANDOVER.md` §9. The ad-slot behaviour was superseded in Phase 15
+  (hidden units may not fill).
+
+## Phase 15 — Re-review corrective iteration (Complete)
+- Fixed workflow hydration in the Lifecycle Workflows reconciliation snippet:
+  list summaries are matched by `displayName`, then each existing workflow is
+  hydrated with `GET /workflows/{id}` (tasks expanded by default) and the
+  `Prefer: include-unknown-enum-members` header before fingerprinting. The
+  fingerprint throws a clear "not hydrated" error if given a list summary.
+- Refined the fingerprint: tasks ordered by `executionSequence` (falling back to
+  array order for desired JSON), sequence included, and task `category`
+  normalized against the workflow category.
+- Corrected AdSense CSS: units stay visible during the request, then collapse
+  only on `data-ad-status="unfilled"` (and `unfill-optimized`), with the rule
+  applied to both `ins` and the parent `.ad-slot`.
+- Verified with PowerShell parser and a realistic list+GET mock harness,
+  browser ad-state tests (before response, unfilled, simulated filled,
+  unfill-optimized), Jekyll build, validator, unit tests, axe-core, and
+  Lighthouse. Details in `HANDOVER.md` §10.

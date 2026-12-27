@@ -424,9 +424,10 @@ Addressed the second live-site review (8.5/10) of deployment `96dd084`:
   visible in the original screenshots. Historical title/tags are unchanged.
 - **Ad-space blank bands fixed (P1):** removed `.page-ad-slot` from
   `_layouts/page.html` and the blanket 280/300 px `min-height` from
-  `assets/css/site.css`. Ad slots now stay collapsed by default and reveal only
-  when AdSense sets `data-ad-status="filled"`, so unfilled slots no longer leave
-  blank gaps on About, static pages, or the homepage.
+  `assets/css/site.css`. Ad slots initially stayed collapsed by default and
+  revealed only when AdSense set `data-ad-status="filled"`. **Superseded in
+  §10:** a hidden unit may not fill, so slots are now visible during the
+  request and collapse only on an unfilled response.
 - **LCP optimization:** the homepage featured-guide hero image in
   `_includes/homepage/featured-guide.html` is no longer `loading="lazy"` and now
   carries `fetchpriority="high"`; Lighthouse identified it as the LCP element.
@@ -443,3 +444,43 @@ third-party ad requests), home LCP improved from 8.1 s to 4.5–5.7 s, CLS 0–0
 (remaining home CLS traced to Google Fonts swap, not ads). Field Core Web Vitals
 remain unmeasured; live filled-ad CLS should be checked via Search Console /
 CrUX after deployment.
+
+## 10. Re-review corrective iteration (Phase 15)
+
+Addressed the third live-site review (9/10) of deployment `4df278f`:
+
+- **Workflow hydration fixed (P1):** `GET /identityGovernance/lifecycleWorkflows/workflows`
+  returns only summary properties and supports `$expand` for `createdBy` /
+  `lastModifiedBy` only, so `executionConditions` and `tasks` are absent. The
+  reconciliation snippet in `_posts/2026-12-27-entra-lifecycle-workflows-as-code.md`
+  now lists summaries for `displayName` matching, then calls
+  `GET /workflows/{id}` (which expands `tasks` by default) with the
+  `Prefer: include-unknown-enum-members` header before fingerprinting.
+  `Get-WorkflowFingerprint` throws an explicit "not hydrated" error if passed a
+  summary object.
+- **Fingerprint refinements (P2):** tasks are ordered by `executionSequence`
+  when present (falling back to array order for desired JSON), the sequence is
+  included in the normalized fingerprint, and task `category` is included after
+  normalizing Graph's multi-valued values (`joiner,leaver`) against the
+  workflow category. Prose and references updated with the list/get/task docs.
+- **AdSense loading fixed (P1):** `.ad-slot` is visible by default so AdSense
+  can request and render an ad. The documented `ins.adsbygoogle[data-ad-status="unfilled"]`
+  rule hides unfilled units, extended to the parent `.ad-slot` so margins
+  collapse, plus `unfill-optimized` for accounts with "Fill empty in-page ads"
+  enabled.
+
+**Verification:** PowerShell snippets parse with 0 errors. A realistic harness
+using Microsoft's documented list-summary shape and hydrated `GET` response
+confirms: hydrated workflow matches desired JSON, summary-only input throws the
+hydration error, trigger / task-sequence / `continueOnError` / argument /
+task-category changes are all detected, the reconciliation loop issues list GET
+then hydrated GET with the Prefer header, and returns OK on match. Ad-state
+browser tests confirm: before response `display:block` (not hidden, script
+blocked), unfilled → `display:none` height 0, simulated filled → `display:block`
+250 px with 28 px margins, `unfill-optimized` → `display:none`. Build: 64 pages,
+51 posts, validator 0 warnings, 6 unit tests; axe-core 0 violations on 7 routes.
+Lighthouse 12.8.2: A11y/BP/SEO 100, home perf 71 LCP 6.3 s CLS 0.028, article
+perf 76 LCP 4.2 s CLS 0, projects perf 67 CLS 0.315 during the unfilled
+transition (the measured cost of keeping the unit visible until AdSense
+responds; final state collapses to 0 px). Field Core Web Vitals remain
+unmeasured; Google Fonts and filled-ad CLS remain the next performance items.

@@ -142,6 +142,8 @@ Refresh `$AllowedTasks` from the `taskDefinition` Graph endpoint whenever Micros
 
 The reconciliation script compares the desired `displayName` against the current tenant workflows, creates missing ones, and reports drift instead of blindly deleting or overwriting. Editing tasks or execution conditions on an existing workflow requires creating a new `workflowVersion`, so the script builds a normalized fingerprint of the intended configuration and fails loudly on any mismatch — a human reviews and promotes the version.
 
+Two Graph behaviours matter for this script. First, the list-workflows endpoint returns only summary fields (`category`, `description`, `displayName`, `id`, `isEnabled`, `isSchedulingEnabled`, `version`) and supports `$expand` only for `createdBy` and `lastModifiedBy`; it does **not** return `executionConditions` or `tasks`. Second, `GET /workflows/{id}` returns the full workflow and expands the `tasks` relationship by default. The script therefore lists summaries to match `displayName`, then hydrates the matching workflow before fingerprinting it.
+
 ```powershell
 param(
     [Parameter(Mandatory)] [string] $DefinitionsPath,
@@ -157,20 +159,51 @@ foreach ($wf in $Existing) { $ByName[$wf.displayName] = $wf }
 function Get-WorkflowFingerprint {
     param([Parameter(Mandatory)] $Workflow)
 
+    # Fail clearly if a list summary (no executionConditions/tasks) is passed
+    # instead of a hydrated GET /workflows/{id} resource.
+    if (-not $Workflow.executionConditions -or -not $Workflow.tasks) {
+        throw "Workflow '$($Workflow.displayName)' is not hydrated. Retrieve it with GET /workflows/{id} before fingerprinting."
+    }
+
     $conditions = $Workflow.executionConditions
     $trigger = $conditions.trigger
     $scope = $conditions.scope
 
-    # Preserve task order (execution order is significant); normalize argument order.
-    $tasks = @($Workflow.tasks | ForEach-Object {
-        $arguments = @($_.arguments | Sort-Object name |
+    # Desired JSON relies on array order; Graph returns executionSequence.
+    # Prefer executionSequence when present, otherwise fall back to array order.
+    $ordered = @($Workflow.tasks | ForEach-Object {
+        [pscustomobject]@{
+            Sequence = if ($null -ne $_.executionSequence) { [int]$_.executionSequence } else { 0 }
+            Task     = $_
+        }
+    })
+    if (-not ($ordered | Where-Object { $_.Sequence -gt 0 })) {
+        for ($i = 0; $i -lt $ordered.Count; $i++) { $ordered[$i].Sequence = $i + 1 }
+    }
+
+    $tasks = @($ordered | Sort-Object Sequence | ForEach-Object {
+        $t = $_.Task
+        $arguments = @($t.arguments | Sort-Object name |
             ForEach-Object { "$($_.name)=$($_.value)" }) -join ','
+
+        # Graph reports built-in tasks as multi-valued categories ("joiner,leaver")
+        # while desired JSON omits category. Normalize to the workflow's category
+        # when supported, otherwise keep the returned categories to surface drift.
+        $category = if ($t.category) {
+            $categories = @($t.category -split ',' | ForEach-Object { $_.Trim() })
+            if ($categories -contains $Workflow.category) { $Workflow.category } else { $categories -join ',' }
+        } else {
+            $Workflow.category
+        }
+
         [ordered]@{
-            taskDefinitionId = $_.taskDefinitionId
-            displayName      = $_.displayName
-            isEnabled        = [bool]$_.isEnabled
-            continueOnError  = [bool]$_.continueOnError
-            arguments        = $arguments
+            executionSequence = $_.Sequence
+            taskDefinitionId  = $t.taskDefinitionId
+            category          = $category
+            displayName       = $t.displayName
+            isEnabled         = [bool]$t.isEnabled
+            continueOnError   = [bool]$t.continueOnError
+            arguments         = $arguments
         } | ConvertTo-Json -Depth 6 -Compress
     }) -join '|'
 
@@ -203,8 +236,12 @@ foreach ($file in Get-ChildItem -Path $DefinitionsPath -Filter '*.json') {
         continue
     }
 
-    $current = $ByName[$desired.displayName]
-    if ((Get-WorkflowFingerprint $desired) -ne (Get-WorkflowFingerprint $current)) {
+    $currentSummary = $ByName[$desired.displayName]
+    $current = Invoke-MgGraphRequest -Method GET -Uri "$Base/$($currentSummary.id)" -Headers $Headers
+
+    $desiredFingerprint = Get-WorkflowFingerprint $desired
+    $currentFingerprint = Get-WorkflowFingerprint $current
+    if ($desiredFingerprint -ne $currentFingerprint) {
         throw "Definition '$($desired.displayName)' differs from deployed version $($current.version). Publish a new workflowVersion after review."
     }
     Write-Host "OK $($desired.displayName) [$($current.id)] version $($current.version)"
@@ -351,6 +388,9 @@ For policy-as-code patterns using Terraform rather than Graph REST, see [CI / CD
 - [Overview of Lifecycle Workflows APIs (Microsoft Graph v1.0)](https://learn.microsoft.com/en-us/graph/api/resources/identitygovernance-lifecycleworkflows-overview)
 - [workflowBase resource type — category enum and `Prefer: include-unknown-enum-members`](https://learn.microsoft.com/en-us/graph/api/resources/identitygovernance-workflowbase)
 - [Create workflow — permissions, request body, and examples](https://learn.microsoft.com/en-us/graph/api/identitygovernance-lifecycleworkflowscontainer-post-workflows)
+- [List workflows — summary response and `$expand` limits](https://learn.microsoft.com/en-us/graph/api/identitygovernance-lifecycleworkflowscontainer-list-workflows)
+- [Get workflow — `executionConditions` and default `tasks` expansion](https://learn.microsoft.com/en-us/graph/api/identitygovernance-workflow-get)
+- [task resource type — `executionSequence` and `category`](https://learn.microsoft.com/en-us/graph/api/resources/identitygovernance-task)
 - [workflow: previewWorkflow](https://learn.microsoft.com/en-us/graph/api/identitygovernance-workflow-previewworkflow)
 - [List userProcessingResults](https://learn.microsoft.com/en-us/graph/api/identitygovernance-workflow-list-userprocessingresults)
 - [What are lifecycle workflows? (100-workflow statement)](https://learn.microsoft.com/en-us/entra/id-governance/what-are-lifecycle-workflows)
