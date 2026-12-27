@@ -24,21 +24,24 @@
       {{ pagetitle }}
     {%- endif -%}
   {% endcapture %}
+  {% if paginator and paginator.page and paginator.page > 1 %}
+    {% capture title %}{{ title }} - Page {{ paginator.page }}{% endcapture %}
+  {% endif %}
 
   {% capture description %}
     {%- if share_description != "" -%}
-      {{ share_description | strip_html | xml_escape }}
+      {{ share_description | strip_html | normalize_whitespace }}
     {%- elsif subtitle_value != "" -%}
-      {{ subtitle_value | strip_html | xml_escape }}
+      {{ subtitle_value | strip_html | normalize_whitespace }}
     {%- elsif page.layout == "home" and site.description -%}
-      {{ site.description | strip_html | xml_escape }}
+      {{ site.description | strip_html | normalize_whitespace }}
     {%- else -%}
       {%- assign excerpt_length = site.excerpt_length | default: 50 -%}
-      {%- assign content_description = page.content | strip_html | normalize_whitespace | xml_escape | truncatewords: excerpt_length | strip -%}
+      {%- assign content_description = page.content | strip_html | normalize_whitespace | truncatewords: excerpt_length | strip -%}
       {%- if content_description != "" -%}
         {{ content_description }}
       {%- elsif site.description -%}
-        {{ site.description | strip_html | xml_escape }}
+        {{ site.description | strip_html | normalize_whitespace }}
       {%- endif -%}
     {%- endif -%}
   {% endcapture %}
@@ -56,7 +59,7 @@
   <meta name="author" content="{{ author }}">
   {% endif %}
 
-  <meta name="description" content="{{ description }}">
+  <meta name="description" content="{{ description | xml_escape }}">
 
   {% if site.mobile-theme-col %}
   <meta name="theme-color" content="{{ site.mobile-theme-col }}">
@@ -138,7 +141,7 @@
   {%- assign img=img | strip -%}
 
   <meta property="og:title" content="{{ title }}">
-  <meta property="og:description" content="{{ description }}">
+  <meta property="og:description" content="{{ description | xml_escape }}">
 
   {% if img != "" %}
   <meta property="og:image" content="{{ img | absolute_url }}">
@@ -172,7 +175,7 @@
   <meta name="twitter:creator" content="@{{ site.social-network-links.twitter }}">
 
   <meta property="twitter:title" content="{{ title }}">
-  <meta property="twitter:description" content="{{ description }}">
+  <meta property="twitter:description" content="{{ description | xml_escape }}">
 
   {% if img != "" %}
   <meta name="twitter:image" content="{{ img | absolute_url }}">
@@ -189,6 +192,8 @@
   {% if favicon_exists == 1 %}
   <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" />
   {% endif %}
+
+  {% include structured-data.html description=description image=img %}
 
   {% if page.head-extra %}
     {% for file in page.head-extra %}

@@ -1,16 +1,39 @@
 ---
 layout: page
 title: About me
+eyebrow: Author & Engineering Profile
 subtitle: Technical Consultant | AZ-500 | AZ-700 | AZ-900 | SC-300 | SC-200 | SC-900 | SC-100 | Terraform Associate (002)
 share-description: "About Suryendu Bhattacharyya, technical consultant focused on Microsoft Identity Manager, Entra ID, and cloud security."
 ---
 
-I provide technical support and guidance for identity and access management (IAM) solutions, using Microsoft Identity Manager and Entra ID.  
+<div class="about-intro-card">
+  <img class="about-portrait" src="{{ site.avatar | relative_url }}" alt="Portrait of {{ site.author }}" width="120" height="120">
+  <div>
+    <p>I provide technical support and guidance for identity and access management (IAM) solutions, using Microsoft Identity Manager and Entra ID.</p>
+    <p>Previously, I was a Cybersecurity Consultant at Microsoft, where I designed and implemented security solutions for various clients, using Azure, Terraform, and other tools. I have a Bachelor in Technology in Computer Science And Engineering from the Government College Of Engineering and Textile Technology, Berhampore.</p>
+    <div class="about-links">
+      <a class="btn-site btn-site-accent" href="https://github.com/{{ site.social-network-links.github }}" data-track="github" data-placement="about"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
+      <a class="btn-site btn-site-outline" href="https://www.linkedin.com/in/{{ site.social-network-links.linkedin }}/" data-track="linkedin" data-placement="about"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
+      <a class="btn-site btn-site-outline" href="mailto:{{ site.social-network-links.email }}" data-track="contact" data-placement="about"><i class="fas fa-envelope" aria-hidden="true"></i> Email</a>
+    </div>
+  </div>
+</div>
 
-Previously, I was a Cybersecurity Consultant at Microsoft, where I designed and implemented security solutions for various clients, using Azure, Terraform, and other tools. I obtained multiple Microsoft certifications in security, compliance, and identity domains, demonstrating my proficiency and expertise in these areas. I have a Bachelor in Technology in Computer Science And Engineering from the Government College Of Engineering and Textile Technology, Berhampore. I am passionate about learning new technologies and skills and staying updated with the latest trends and best practices in the cybersecurity field. I am also committed to delivering secure, efficient, and reliable solutions that meet the expectations and requirements of the customers and the organization.
+## Areas of focus
 
+I publish practical notes and reproducible walkthroughs covering the topics I work with:
 
-## **Technical Certifications**
+- **Identity Architecture:** Cross-tenant synchronization, hybrid identity, and Microsoft Identity Manager (MIM).
+- **Identity Provisioning:** HR-driven provisioning, SCIM, directory extension attributes, custom claims providers, inbound provisioning API, and PowerShell connectors.
+- **Identity Security:** Conditional Access, Privileged Identity Management (PIM), authentication context, Zero Trust patterns, and cloud IAM.
+- **Identity Automation:** Microsoft Graph, PowerShell, Terraform, Maester/Pester testing, and GitHub Actions.
+
+## Selected guides and repositories
+
+- Browse curated walkthroughs in [Engineering Guides]({{ '/guides/' | relative_url }}) or explore by domain in [Topics]({{ '/topics/' | relative_url }}).
+- View selected public GitHub repositories referenced in published guides on the [Projects]({{ '/projects/' | relative_url }}) page.
+
+## Technical Certifications
 
 |Certificate|About|Badge|
 |----------|----------|----------|

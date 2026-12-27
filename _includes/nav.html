@@ -1,4 +1,4 @@
-<nav class="navbar navbar-expand-xl navbar-light fixed-top navbar-custom {% if page.nav-short %}top-nav-short-permanent{% else %}top-nav-regular{% endif %}" aria-label="Main navigation">
+<nav class="navbar navbar-expand-lg navbar-light fixed-top navbar-custom {% if page.nav-short %}top-nav-short-permanent{% else %}top-nav-regular{% endif %}" aria-label="Main navigation">
 
   {%- if site.title-img -%}
     <a class="navbar-brand navbar-brand-logo" href="{{ '/' | relative_url }}" aria-label="{{ site.title | escape }} home"><img alt="" src="{{ site.title-img | relative_url }}"/></a>
@@ -11,7 +11,7 @@
   </button>
 
   <div class="collapse navbar-collapse" id="main-navbar">
-    <ul class="navbar-nav ml-auto">
+    <ul class="navbar-nav ml-auto align-items-lg-center">
       {%- for link in site.navbar-links -%}
         {%- if link[1].first -%}
           <li class="nav-item dropdown">
@@ -25,16 +25,24 @@
             </div>
           </li>
         {% else %}
+          {%- assign target_url = link[1] | relative_url -%}
+          {%- assign current_page_url = page.url | relative_url -%}
+          {%- assign is_nav_active = false -%}
+          {%- if current_page_url == target_url -%}
+            {%- assign is_nav_active = true -%}
+          {%- elsif link[1] == 'guides/' and page.layout == 'post' -%}
+            {%- assign is_nav_active = true -%}
+          {%- endif -%}
           <li class="nav-item">
-            <a class="nav-link" href="{{ link[1] | relative_url }}">{{ link[0] }}</a>
+            <a class="nav-link{% if is_nav_active %} is-active{% endif %}" href="{{ target_url }}"{% if current_page_url == target_url %} aria-current="page"{% endif %}>{{ link[0] }}</a>
           </li>
         {%- endif -%}
       {%- endfor -%}
       {% if site.post_search %}
-        <li class="nav-item">
+        <li class="nav-item nav-search-item">
           <button type="button" class="nav-link nav-search-trigger" id="nav-search-link" aria-controls="beautifuljekyll-search-overlay" aria-expanded="false" aria-haspopup="dialog" aria-label="Search this site">
             <span id="nav-search-icon" class="fa fa-search" aria-hidden="true"></span>
-            <span id="nav-search-text">Search</span>
+            <span class="nav-search-label">Search</span>
           </button>
         </li>
       {%- endif -%}

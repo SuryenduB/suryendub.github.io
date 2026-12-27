@@ -1,0 +1,124 @@
+{%- comment -%}
+  Deterministic related-articles module.
+  Priority: explicit page.related_posts -> same primary content cluster -> shared tags.
+  Excludes current post and legacy sample posts; capped at 3 guides.
+{%- endcomment -%}
+{% assign date_format = site.date_format | default: "%B %-d, %Y" %}
+{% capture current_cluster_id %}{% include post-cluster.html post=page %}{% endcapture %}
+{% assign current_cluster_id = current_cluster_id | strip %}
+{% assign excluded_urls = site.data.featured.excluded_from_curated | default: "" %}
+
+{% assign related_urls = "" | split: "," %}
+{% assign max_related = 3 %}
+
+{%- comment -%} 1. Explicit related_posts {%- endcomment -%}
+{% if page.related_posts %}
+  {% for rel_url in page.related_posts %}
+    {% if related_urls.size < max_related and rel_url != page.url %}
+      {% assign candidate = site.posts | where: "url", rel_url | first %}
+      {% if candidate %}
+        {% assign related_urls = related_urls | push: candidate.url %}
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+{% endif %}
+
+{%- comment -%} 2. Same cluster with >= 2 shared tags first, then same cluster {%- endcomment -%}
+{% assign page_tags_norm = "|" %}
+{% for pt in page.tags %}
+  {% assign pt_lc = pt | downcase | strip %}
+  {% assign page_tags_norm = page_tags_norm | append: pt_lc | append: "|" %}
+{% endfor %}
+
+{% for post in site.posts %}
+  {% if related_urls.size >= max_related %}{% break %}{% endif %}
+  {% if post.url == page.url %}{% continue %}{% endif %}
+  {% if excluded_urls contains post.url %}{% continue %}{% endif %}
+  {% if related_urls contains post.url %}{% continue %}{% endif %}
+  {% assign shared = 0 %}
+  {% for t in post.tags %}
+    {% assign needle = t | downcase | strip | prepend: "|" | append: "|" %}
+    {% if page_tags_norm contains needle %}
+      {% assign shared = shared | plus: 1 %}
+    {% endif %}
+  {% endfor %}
+  {% if shared >= 2 %}
+    {% capture cand_cluster %}{% include post-cluster.html post=post %}{% endcapture %}
+    {% assign cand_cluster = cand_cluster | strip %}
+    {% if current_cluster_id != "" and cand_cluster == current_cluster_id %}
+      {% assign related_urls = related_urls | push: post.url %}
+    {% endif %}
+  {% endif %}
+{% endfor %}
+
+{%- comment -%} 3. Same cluster (any overlap) {%- endcomment -%}
+{% if current_cluster_id != "" and related_urls.size < max_related %}
+  {% for post in site.posts %}
+    {% if related_urls.size >= max_related %}{% break %}{% endif %}
+    {% if post.url == page.url %}{% continue %}{% endif %}
+    {% if excluded_urls contains post.url %}{% continue %}{% endif %}
+    {% if related_urls contains post.url %}{% continue %}{% endif %}
+    {% capture cand_cluster %}{% include post-cluster.html post=post %}{% endcapture %}
+    {% assign cand_cluster = cand_cluster | strip %}
+    {% if cand_cluster == current_cluster_id %}
+      {% assign related_urls = related_urls | push: post.url %}
+    {% endif %}
+  {% endfor %}
+{% endif %}
+
+{%- comment -%} 4. Any shared tag fallback {%- endcomment -%}
+{% if related_urls.size < max_related %}
+  {% for post in site.posts %}
+    {% if related_urls.size >= max_related %}{% break %}{% endif %}
+    {% if post.url == page.url %}{% continue %}{% endif %}
+    {% if excluded_urls contains post.url %}{% continue %}{% endif %}
+    {% if related_urls contains post.url %}{% continue %}{% endif %}
+    {% assign has_overlap = false %}
+    {% for t in post.tags %}
+      {% assign needle = t | downcase | strip | prepend: "|" | append: "|" %}
+      {% if page_tags_norm contains needle %}
+        {% assign has_overlap = true %}
+        {% break %}
+      {% endif %}
+    {% endfor %}
+    {% if has_overlap %}
+      {% assign related_urls = related_urls | push: post.url %}
+    {% endif %}
+  {% endfor %}
+{% endif %}
+
+{% if related_urls.size > 0 %}
+<section class="related-articles" aria-labelledby="related-guides-heading">
+  <div class="section-heading">
+    <h2 id="related-guides-heading">Related engineering guides</h2>
+    {% if current_cluster_id != "" %}
+      {% assign cobj = site.data.topics.clusters | where: "id", current_cluster_id | first %}
+      {% if cobj %}
+        <a class="section-link" href="{{ '/topics/' | relative_url }}#{{ cobj.id }}" data-track="topic" data-topic-id="{{ cobj.id }}" data-placement="related-heading">More in {{ cobj.short_title }} <span aria-hidden="true">&rarr;</span></a>
+      {% endif %}
+    {% endif %}
+  </div>
+  <div class="related-grid">
+    {% for rurl in related_urls %}
+      {% assign rpost = site.posts | where: "url", rurl | first %}
+      {% if rpost %}
+        {% assign rwords = rpost.content | strip_html | number_of_words %}
+        {% assign rmins = rwords | divided_by: 200 | plus: 1 %}
+        <article class="related-card">
+          <p class="guide-card-meta">
+            <time datetime="{{ rpost.date | date_to_xmlschema }}">{{ rpost.date | date: date_format }}</time>
+            <span aria-hidden="true">&middot;</span>
+            <span>{{ rmins }} min read</span>
+          </p>
+          <h3 class="related-card-title">
+            <a href="{{ rpost.url | relative_url }}" data-track="related-article" data-destination="{{ rpost.url }}">{{ rpost.title | strip_html }}</a>
+          </h3>
+          {% if rpost.subtitle %}
+            <p class="related-card-desc">{{ rpost.subtitle | strip_html }}</p>
+          {% endif %}
+        </article>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>
+{% endif %}

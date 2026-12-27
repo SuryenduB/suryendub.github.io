@@ -48,8 +48,21 @@ site defaults posts to `layout: post`, but set it explicitly in new posts.
 | `tags` | No | Inline list, for example `[EntraID, Identity]`. Tags feed the home page, post pages, and `/tags/`. |
 | `readtime` | No | Show the reading time in the post header. Defaults to `true` for all posts (matching home-page cards); set `false` to hide it. |
 | `last-updated` | No | Date to show after the original date, for example `2026-01-15`. |
+| `last_reviewed` | No | Date when technical content was genuinely reviewed, for example `2026-12-25`. Also populates `dateModified` in JSON-LD. |
+| `difficulty` | No | Optional label shown in the post header metadata row (for example `Intermediate`). |
+| `eyebrow` | No | Short uppercase label shown above a page title (used by new utility pages; not required for posts). |
+| `related_posts` | No | Optional list of explicit related post URLs (for example `["/2023-02-09-cross-sync/"]`). Takes priority over cluster and tag matching. |
 | `comments` | No | Set `true` to enable comments for a post. Default is `false`. |
 | `social-share` | No | Set `true` to show share buttons. Default is `false`. |
+
+## Curating the homepage, topics, and projects
+
+You do not need to edit HTML or Liquid to change editorial curation:
+
+- **Homepage featured & essential guides:** edit `_data/featured.yml` (keys: `primary`, `essential`, `recommended`, `excluded_from_curated`). All URLs are validated by `scripts/validate_site.py`.
+- **Engineering pillars & content clusters:** edit `_data/topics.yml`. Clusters match post tags case-insensitively without altering historical posts or `/tags/#...` anchors.
+- **Verified repositories (`/projects/`):** edit `_data/projects.yml`. Only list real repositories linked to companion articles.
+- **Privacy notice (`/privacy/`):** update `privacy/index.md` if you add or remove external analytics, advertising, or comment providers.
 
 Other Beautiful Jekyll fields such as `author`, `show-avatar`, `nav-short`,
 `gh-repo`, and `gh-badge` are also available. See the
@@ -151,9 +164,13 @@ depend on an excerpt. The home page uses its `site.description` setting.
   ```
 
   Keep the slot IDs in `_config.yml`. Do not hard-code them in layouts or posts.
-- Do not activate or change Cookiebot, Google Analytics, or CommentBox as part
-  of content work. Their configuration stays in `_config.yml` and the existing
-  includes.
+- The local `_includes/gtag.html` guard skips loading GA4 on localhost and when
+  Do Not Track or Global Privacy Control is enabled. `assets/js/analytics.js`
+  (loaded before `site.js` through `site-js` in `_config.yml`) sends the
+  documented privacy-conscious interaction events and is a safe no-op when GA4
+  is unavailable. Do not change remote GA4 settings from this repository.
+- Do not activate or change Cookiebot or CommentBox as part of content work.
+  Their configuration stays in `_config.yml` and the existing includes.
 - Search uses the pinned local copy of Simple Jekyll Search 1.10.0 in
   `assets/js/simple-jekyll-search.min.js` and the existing search corpus at
   `assets/data/searchcorpus.json`. Do

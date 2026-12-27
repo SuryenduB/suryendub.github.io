@@ -1,0 +1,53 @@
+{% assign featured_cfg = site.data.featured.primary %}
+{% assign featured_post = site.posts | where: "url", featured_cfg.url | first %}
+{% if featured_post %}
+  {%- capture feat_img -%}
+    {%- if featured_post.thumbnail-img != nil and featured_post.thumbnail-img != "" -%}
+      {{- featured_post.thumbnail-img | strip -}}
+    {%- elsif featured_post.cover-img -%}
+      {% include first-image.html images=featured_post.cover-img %}
+    {%- endif -%}
+  {%- endcapture -%}
+  {% assign feat_img = feat_img | strip %}
+  {% assign feat_words = featured_post.content | strip_html | number_of_words %}
+  {% assign feat_minutes = feat_words | divided_by: 200 | plus: 1 %}
+  {% assign date_format = site.date_format | default: "%B %-d, %Y" %}
+
+<section class="home-section" aria-labelledby="featured-guide-heading">
+  <div class="container-md">
+    <p class="section-eyebrow" id="featured-guide-heading">{{ featured_cfg.label | default: "Featured engineering guide" }}</p>
+    <article class="featured-guide-card">
+      {% if feat_img != "" %}
+        {% assign image_meta = site.data.image_metadata[feat_img] %}
+        <a class="featured-guide-media" href="{{ featured_post.url | relative_url }}" data-track="featured-article" data-placement="home-primary" tabindex="-1" aria-hidden="true">
+          <picture>
+            {% if image_meta.webp %}<source srcset="{{ image_meta.webp | relative_url }}" type="image/webp">{% endif %}
+            <img src="{{ feat_img | relative_url }}" alt="" loading="lazy" decoding="async"{% if image_meta.width %} width="{{ image_meta.width }}" height="{{ image_meta.height }}"{% endif %}>
+          </picture>
+        </a>
+      {% endif %}
+      <div class="featured-guide-body">
+        <p class="post-card-meta">
+          <time datetime="{{ featured_post.date | date_to_xmlschema }}">{{ featured_post.date | date: date_format }}</time>
+          <span aria-hidden="true">&middot;</span>
+          <span>{{ feat_minutes }} min read</span>
+        </p>
+        <h2 class="featured-guide-title">
+          <a href="{{ featured_post.url | relative_url }}" data-track="featured-article" data-placement="home-primary">{{ featured_post.title | strip_html }}</a>
+        </h2>
+        <p class="featured-guide-summary">{{ featured_cfg.summary | default: featured_post.subtitle }}</p>
+        {% if featured_post.tags.size > 0 %}
+        <ul class="tag-list list-inline" role="list">
+          {% for tag in featured_post.tags limit: 4 %}
+            <li class="list-inline-item"><a class="tag-chip" href="{{ '/tags/' | relative_url }}#{{ tag | replace: ' ', '-' | uri_escape }}">{{ tag | escape }}</a></li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+        <div class="featured-guide-cta">
+          <a class="btn-site btn-site-accent" href="{{ featured_post.url | relative_url }}" data-track="featured-article" data-placement="home-primary-cta">Read the engineering guide <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+{% endif %}

@@ -48,6 +48,8 @@ ALLOWED_POST_KEYS = {
     "head-extra", "language", "js", "ext-js", "css", "ext-css", "image",
     "date", "permalink", "published", "category", "categories",
     "excerpt_separator",
+    "content_id", "pillar", "difficulty", "technologies", "last_reviewed",
+    "featured", "series", "series_order", "related_posts",
 }
 IMAGE_FIELDS = ("share-img", "cover-img", "thumbnail-img")
 
@@ -115,7 +117,7 @@ def _load_yaml_many(texts: list[str]) -> list[object]:
                 if not isinstance(parsed, list) or len(parsed) != len(missing):
                     parsed = [{"__yaml_error__": "YAML parser output count mismatch"}] * len(missing)
                 for text, doc in zip(missing, parsed):
-                    _YAML_CACHE[text] = doc if isinstance(doc, dict) else {}
+                    _YAML_CACHE[text] = doc if isinstance(doc, (dict, list)) else {}
     return [_YAML_CACHE[text] for text in texts]
 
 
@@ -711,8 +713,9 @@ class Validator:
     def validate_required_files(self) -> None:
         required = [
             "index.html", "aboutme/index.html", "tags/index.html", "404.html",
+            "guides/index.html", "topics/index.html", "projects/index.html", "privacy/index.html",
             "feed.xml", "sitemap.xml", "assets/data/searchcorpus.json",
-            "assets/css/site.css", "assets/js/site.js",
+            "assets/css/site.css", "assets/js/site.js", "assets/js/analytics.js",
             "assets/js/simple-jekyll-search.min.js",
             "assets/img/share-default.png", "ads.txt",
         ]
@@ -1252,6 +1255,70 @@ class Validator:
             if stem.lower() in raw:
                 self.error(f"searchcorpus.json includes draft content: {stem}")
 
+    def validate_data_files(self) -> None:
+        known_urls = {"/" + rel[:-len("index.html")] if rel.endswith("index.html") else "/" + rel for rel in self.posts}
+        featured_path = ROOT / "_data/featured.yml"
+        topics_path = ROOT / "_data/topics.yml"
+        projects_path = ROOT / "_data/projects.yml"
+        cluster_ids: set[str] = set()
+        if topics_path.is_file():
+            doc = _load_yaml_many([topics_path.read_text(encoding="utf-8")])[0]
+            if isinstance(doc, dict) and "__yaml_error__" not in doc:
+                for cluster in doc.get("clusters", []) or []:
+                    cid = cluster.get("id")
+                    if not cid:
+                        self.error("_data/topics.yml: cluster missing id.")
+                    else:
+                        cluster_ids.add(cid)
+            else:
+                self.error("_data/topics.yml: invalid YAML.")
+        if featured_path.is_file():
+            doc = _load_yaml_many([featured_path.read_text(encoding="utf-8")])[0]
+            if isinstance(doc, dict) and "__yaml_error__" not in doc:
+                primary = doc.get("primary") or {}
+                if primary.get("url") and primary["url"] not in known_urls:
+                    self.error(f"_data/featured.yml: primary.url does not match any post: {primary['url']}")
+                for group in ("essential", "recommended"):
+                    for entry in doc.get(group, []) or []:
+                        url = entry.get("url", "")
+                        if url not in known_urls:
+                            self.error(f"_data/featured.yml: {group} url does not match any post: {url}")
+                        cid = entry.get("cluster")
+                        if cid and cluster_ids and cid not in cluster_ids:
+                            self.error(f"_data/featured.yml: unknown cluster id {cid!r} for {url}")
+                for url in doc.get("excluded_from_curated", []) or []:
+                    if url not in known_urls:
+                        self.error(f"_data/featured.yml: excluded_from_curated url does not match any post: {url}")
+            else:
+                self.error("_data/featured.yml: invalid YAML.")
+        if projects_path.is_file():
+            doc = _load_yaml_many([projects_path.read_text(encoding="utf-8")])[0]
+            if isinstance(doc, list):
+                for entry in doc:
+                    gurl = entry.get("guide_url", "")
+                    if gurl and gurl not in known_urls:
+                        self.error(f"_data/projects.yml: guide_url does not match any post: {gurl}")
+                    repo = entry.get("repository", "")
+                    if not repo.startswith("https://github.com/"):
+                        self.error(f"_data/projects.yml: invalid repository URL: {repo}")
+            else:
+                self.error("_data/projects.yml: invalid YAML (expected list).")
+
+    def validate_json_ld(self) -> None:
+        pattern = re.compile(r'<script\s+type="application/ld\+json"\s*>(.*?)</script>', re.DOTALL | re.IGNORECASE)
+        for rel, page in sorted(self.pages.items()):
+            blocks = pattern.findall(page["raw"])
+            if rel != "404.html" and not rel.startswith("page") and not blocks:
+                self.error(f"{rel}: missing JSON-LD structured data.")
+            for idx, block in enumerate(blocks, start=1):
+                try:
+                    data = json.loads(block)
+                except json.JSONDecodeError as exc:
+                    self.error(f"{rel}: JSON-LD block {idx} is invalid JSON: {exc}")
+                    continue
+                if data.get("@context") != "https://schema.org":
+                    self.error(f"{rel}: JSON-LD block {idx} missing @context=https://schema.org.")
+
     def validate_smoke_pages(self) -> None:
         for label, rel in SMOKE_PAGES.items():
             if rel not in self.pages:
@@ -1280,6 +1347,8 @@ class Validator:
         for rel in sorted(self.pages):
             self.validate_page(rel)
         self.validate_feed_and_sitemap()
+        self.validate_data_files()
+        self.validate_json_ld()
         self.validate_smoke_pages()
         self.validate_search_corpus()
 
