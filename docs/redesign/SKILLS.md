@@ -44,3 +44,26 @@ scratch directory, outside the repository) rather than a skill CLI.
 | Analytics | GA4 guard and events | No dedicated GA4 skill | N/A | Audited upstream `gtag.html`; added localhost/DNT/GPC guard, `assets/js/analytics.js`, privacy documentation; verified production-host event dispatch and suppression in Chrome CDP. Remote GA4 settings were not changed or inspected. | `ANALYTICS.md`, `privacy/index.md`, audit report |
 | Performance | Lighthouse / Core Web Vitals | No dedicated skill; binary unavailable | N/A | Measured asset sizes and runtime behavior in Chrome; observed inherited lazy-image layout shift on one untouched post; did not claim Lighthouse scores. | `TESTING.md`, `HANDOVER.md` |
 | Deployment | GitHub Actions / GitHub Pages | No dedicated skill | N/A | Preserved `.github/workflows/ci.yml` build/validate/artifact workflow; did not commit, push, or deploy. | `.github/workflows/ci.yml`, `HANDOVER.md` |
+
+## Addendum — Editorial redesign assignment (2026-12-28)
+
+Discovery repeated for this assignment: the global skills directory was found
+through the environment configuration at `~/.agents/skills/` (358 entries;
+`~/.claude/skills` symlinks and `~/.config/opencode/skills` were also checked),
+not just the repository. Relevant `SKILL.md` files read in full:
+`code-review`, `codebase-design`, `improve-codebase-architecture`, `simplify`,
+`ui-test`, `browser`, `technical-writing`, `unslop`, `writing-for-agents`,
+`principle-redesign-from-first-principles`, `principle-subtract-before-you-add`,
+`principle-minimize-reader-load`, `principle-experience-first`.
+
+- **Found:** general code review, architecture, simplification, writing and
+  testing skills (listed above).
+- **Not found:** any dedicated frontend/web-design, design-system, Jekyll/Liquid,
+  WCAG/axe or Lighthouse skill — in the global catalog or the repository. None
+  is claimed.
+- **Applied directly (no skill loader invoked):** first-principles redesign of
+  the homepage/page composition; subtraction of six old homepage partials,
+  `home_latest`, validator dead code and stale README/AUTHORING guidance;
+  reader-load reduction in Liquid (one feed partial, one discovery partial, one
+  token layer); adversarial browser checks for overflow, keyboard flow, search,
+  TOC, copy and mobile navigation (see `EDITORIAL.md` §5–6).

@@ -41,7 +41,7 @@ SMOKE_PAGES = {
 }
 ALLOWED_POST_KEYS = {
     "layout", "title", "subtitle", "share-title", "share-description",
-    "share-img", "cover-img", "thumbnail-img", "tags", "readtime",
+    "share-img", "cover-img", "cover-alt", "thumbnail-img", "tags", "readtime",
     "last-updated", "author", "comments", "social-share", "show-avatar",
     "full-width", "mathjax", "gh-repo", "gh-badge", "nav-short",
     "header-extra", "footer-extra", "before-content", "after-content",
@@ -477,6 +477,9 @@ class Validator:
             subtitle = front_matter.get("subtitle")
             if subtitle is not None and not isinstance(subtitle, str):
                 self.error(f"{context}: subtitle must be a string.")
+            cover_alt = front_matter.get("cover-alt")
+            if cover_alt is not None and not isinstance(cover_alt, str):
+                self.error(f"{context}: cover-alt must be a string.")
             tags = front_matter.get("tags")
             if tags is not None:
                 if not isinstance(tags, list) or not tags or any(not str(tag).strip() for tag in tags):
@@ -974,8 +977,6 @@ class Validator:
                 self.error(f"{context}: home page has no <picture> post previews.")
             for match in cards:
                 card = match.group(1)
-                preceding = page["raw"][max(0, match.start() - 260):match.start()]
-                is_hero = 'class="featured-guide-media"' in preceding
                 if 'type="image/webp"' not in card:
                     self.error(f"{context}: home post preview is missing a WebP <source>.")
                 image_tag = re.search(r"<img\b[^>]*>", card)
@@ -983,13 +984,9 @@ class Validator:
                     self.error(f"{context}: home post preview is missing an <img>.")
                     continue
                 image_text = image_tag.group(0)
-                # The featured-guide hero is the homepage LCP element: load it
-                # eagerly at high priority; all other previews stay lazy.
-                attrs = ('fetchpriority="high"',) if is_hero else ('loading="lazy"',)
-                for attr in attrs + ('decoding="async"', 'width="', 'height="'):
+                for attr in ('loading="lazy"', 'decoding="async"', 'width="', 'height="'):
                     if attr not in image_text:
-                        label = "featured hero image" if is_hero else "home post preview image"
-                        self.error(f"{context}: {label} is missing {attr}.")
+                        self.error(f"{context}: home post preview image is missing {attr}.")
 
         prev_level = 0
         for heading in parser.headings:
@@ -1250,6 +1247,8 @@ class Validator:
             if path is None or self.resolve_path(path) is None:
                 self.error(f"searchcorpus.json URL does not resolve: {url}")
             else:
+                if path == "/404.html":
+                    self.error("searchcorpus.json must not include /404.html.")
                 urls.add(urllib.parse.unquote(path).rstrip("/"))
         for rel, info in self.posts.items():
             url_path = "/" + rel[:-len("index.html")]
@@ -1293,15 +1292,22 @@ class Validator:
                         cid = entry.get("cluster")
                         if cid and cluster_ids and cid not in cluster_ids:
                             self.error(f"_data/featured.yml: unknown cluster id {cid!r} for {url}")
-                for entry in doc.get("home_latest", []) or []:
-                    url = entry.get("url", "") if isinstance(entry, dict) else str(entry)
-                    if url not in known_urls:
-                        self.error(f"_data/featured.yml: home_latest url does not match any post: {url}")
                 for url in doc.get("excluded_from_curated", []) or []:
                     if url not in known_urls:
                         self.error(f"_data/featured.yml: excluded_from_curated url does not match any post: {url}")
             else:
                 self.error("_data/featured.yml: invalid YAML.")
+        summaries_path = ROOT / "_data/summaries.yml"
+        if summaries_path.is_file():
+            doc = _load_yaml_many([summaries_path.read_text(encoding="utf-8")])[0]
+            if isinstance(doc, dict) and "__yaml_error__" not in doc:
+                for url, summary in doc.items():
+                    if url not in known_urls:
+                        self.error(f"_data/summaries.yml: url does not match any post: {url}")
+                    elif not isinstance(summary, str) or not summary.strip():
+                        self.error(f"_data/summaries.yml: summary must be a non-empty string for {url}")
+            else:
+                self.error("_data/summaries.yml: invalid YAML.")
         if projects_path.is_file():
             doc = _load_yaml_many([projects_path.read_text(encoding="utf-8")])[0]
             if isinstance(doc, list):

@@ -1,0 +1,60 @@
+{%- comment -%}
+  Shared short summary for homepage feed cards and curated lists.
+  Order: explicit override (_data/summaries.yml) → subtitle → share-description
+  → first prose paragraph (4+ words, never the title). Paragraph fallbacks are
+  truncated to `include.limit` words (default 30).
+{%- endcomment -%}
+{%- assign ps_post = include.post -%}
+{%- assign ps_limit = include.limit | default: 30 -%}
+{%- assign ps_title = ps_post.title | strip_html | normalize_whitespace | strip -%}
+{%- assign ps_summary = site.data.summaries[ps_post.url] | default: "" | strip_html | normalize_whitespace | strip -%}
+{%- if ps_summary == ps_title -%}
+  {%- assign ps_summary = "" -%}
+{%- endif -%}
+{%- if ps_summary == "" -%}
+  {%- assign ps_summary = ps_post.subtitle | default: "" | strip_html | normalize_whitespace | strip -%}
+  {%- if ps_summary == ps_title -%}
+    {%- assign ps_summary = "" -%}
+  {%- endif -%}
+{%- endif -%}
+{%- if ps_summary == "" -%}
+  {%- assign ps_summary = ps_post.share-description | default: "" | strip_html | normalize_whitespace | strip -%}
+  {%- if ps_summary == ps_title -%}
+    {%- assign ps_summary = "" -%}
+  {%- endif -%}
+{%- endif -%}
+{%- assign ps_from_para = false -%}
+{%- assign ps_has_para = false -%}
+{%- if ps_post.content contains "<p>" or ps_post.content contains "<p " -%}
+  {%- assign ps_has_para = true -%}
+{%- endif -%}
+{%- if ps_summary == "" and ps_has_para -%}
+  {%- assign ps_chunks = ps_post.content | split: "</p>" -%}
+  {%- for ps_chunk in ps_chunks -%}
+    {%- assign ps_is_para = false -%}
+    {%- if ps_chunk contains "<p>" or ps_chunk contains "<p " -%}
+      {%- assign ps_is_para = true -%}
+    {%- endif -%}
+    {%- if ps_summary == "" and ps_is_para -%}
+      {%- assign ps_para = ps_chunk | split: "<p" | last | split: ">" | slice: 1, 1000 | join: ">" | strip_html | normalize_whitespace | strip -%}
+      {%- assign ps_words = ps_para | number_of_words -%}
+      {%- if ps_words >= 4 and ps_para != ps_title -%}
+        {%- assign ps_title_size = ps_title | size -%}
+        {%- assign ps_lead = ps_para | slice: 0, ps_title_size -%}
+        {%- if ps_lead == ps_title -%}
+          {%- assign ps_para = ps_para | remove_first: ps_title | strip -%}
+          {%- assign ps_words = ps_para | number_of_words -%}
+        {%- endif -%}
+        {%- if ps_words >= 4 -%}
+          {%- assign ps_summary = ps_para -%}
+          {%- assign ps_from_para = true -%}
+        {%- endif -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+{%- if ps_from_para -%}
+  {%- assign ps_summary = ps_summary | truncatewords: ps_limit -%}
+{%- endif -%}
+{%- assign ps_summary = ps_summary | replace: "&nbsp;", " " | replace: "&lt;", "<" | replace: "&gt;", ">" | replace: "&quot;", '"' | replace: "&#39;", "'" | replace: "&apos;", "'" | replace: "&rsquo;", "’" | replace: "&lsquo;", "‘" | replace: "&ldquo;", "“" | replace: "&rdquo;", "”" | replace: "&ndash;", "–" | replace: "&mdash;", "—" | replace: "&hellip;", "…" | replace: "&amp;", "&" -%}
+{{- ps_summary | escape -}}

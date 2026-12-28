@@ -7,6 +7,7 @@ share-description: "One or two sentences for search results and social previews.
 # file that exists in this repository. Use lowercase names with hyphens when you
 # add new files; legacy files with spaces need %20 in the URL.
 # cover-img: "/assets/img/my-cover.png"
+# cover-alt: "Short description of the cover image when it carries information."
 # thumbnail-img: "/assets/img/my-thumbnail.png"
 # share-img: "/assets/img/my-share.png"
 tags: [EntraID, Identity]

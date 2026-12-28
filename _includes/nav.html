@@ -3,7 +3,12 @@
   {%- if site.title-img -%}
     <a class="navbar-brand navbar-brand-logo" href="{{ '/' | relative_url }}" aria-label="{{ site.title | escape }} home"><img alt="" src="{{ site.title-img | relative_url }}"/></a>
   {%- elsif site.title -%}
-    <a class="navbar-brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    <a class="navbar-brand" href="{{ '/' | relative_url }}">
+      <span class="navbar-brand-name">{{ site.title }}</span>
+      {%- if site.navbar-tagline -%}
+      <span class="navbar-brand-tagline">{{ site.navbar-tagline }}</span>
+      {%- endif -%}
+    </a>
   {%- endif -%}
 
   <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Toggle navigation menu">
@@ -27,14 +32,14 @@
         {% else %}
           {%- assign target_url = link[1] | relative_url -%}
           {%- assign current_page_url = page.url | relative_url -%}
-          {%- assign is_nav_active = false -%}
+          {%- assign nav_current = "" -%}
           {%- if current_page_url == target_url -%}
-            {%- assign is_nav_active = true -%}
+            {%- assign nav_current = "page" -%}
           {%- elsif link[1] == 'guides/' and page.layout == 'post' -%}
-            {%- assign is_nav_active = true -%}
+            {%- assign nav_current = "true" -%}
           {%- endif -%}
           <li class="nav-item">
-            <a class="nav-link{% if is_nav_active %} is-active{% endif %}" href="{{ target_url }}"{% if current_page_url == target_url %} aria-current="page"{% endif %}>{{ link[0] }}</a>
+            <a class="nav-link{% if nav_current != '' %} is-active{% endif %}" href="{{ target_url }}"{% if nav_current != '' %} aria-current="{{ nav_current }}"{% endif %}>{{ link[0] }}</a>
           </li>
         {%- endif -%}
       {%- endfor -%}

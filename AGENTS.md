@@ -8,7 +8,7 @@ This file is the quick operating guide for contributors and coding agents workin
 - Theme: pinned remote theme `daattali/beautiful-jekyll@7286eb8478fbd4265a6d2497c2e0f84d9a9326ba`.
 - Local customizations live in `_layouts/`, `_includes/`, `assets/css/site.css`, `assets/js/site.js`, and `_data/`. Do not edit the pinned remote theme or vendored files.
 - Content: posts in `_posts/` (`YYYY-MM-DD-slug.md`); unpublished drafts in `_drafts/`; standalone pages such as `aboutme.md`, `projects/index.md`, `privacy/index.md`, `tags.html`.
-- Editorial data: `_data/featured.yml` (homepage and `/guides/` curation), `_data/topics.yml` (pillars/clusters and tag mapping), `_data/projects.yml` (verified repositories), `_data/image_metadata.yml` (generated image dimensions).
+- Editorial data: `_data/featured.yml` (homepage sidebar and `/guides/` curation), `_data/summaries.yml` (feed/guide summary overrides), `_data/topics.yml` (pillars/clusters and tag mapping), `_data/projects.yml` (verified repositories), `_data/image_metadata.yml` (generated image dimensions).
 - Design history and verification records: `docs/redesign/HANDOVER.md` and `docs/redesign/PROGRESS.md`.
 - CI: `.github/workflows/ci.yml` runs the Jekyll build, validator, unit tests, and non-blocking responsive screenshots. It does not deploy; GitHub Pages rebuilds from `master` after push.
 
@@ -55,6 +55,7 @@ node scripts/screenshots.cjs
    tags: [EntraID, Microsoft Graph, PowerShell, Identity as Code]
    readtime: true
    # cover-img: "/assets/img/my-cover.png"
+   # cover-alt: "What the cover shows, when it is an informative diagram."
    # thumbnail-img: "/assets/img/my-thumbnail.png"
    # share-img: "/assets/img/my-share.png"
    ---
@@ -62,6 +63,7 @@ node scripts/screenshots.cjs
 
    - `title` is the page H1; never add a second H1 in the body.
    - `share-description` overrides `subtitle` for meta descriptions and social previews.
+   - Covers are decorative by default: the article header renders `alt=""` and hides the figure from assistive technology. Set `cover-alt` when the cover is an informative diagram that is not repeated in the body. Body images always need short, descriptive alt text.
    - `last_reviewed: YYYY-MM-DD` is only for evergreen posts that were genuinely re-checked against current Microsoft documentation. It populates the "Reviewed" label and JSON-LD `dateModified`. Never fabricate it.
    - `last-updated`, `related_posts`, `comments`, and `social-share` are optional.
 3. **Write the body.**
@@ -73,13 +75,13 @@ node scripts/screenshots.cjs
 4. **Images and media.**
    - Store originals in `assets/img/`; reference them with a leading slash (for example `/assets/img/my-diagram.png`).
    - Use lowercase hyphenated names for new files. Legacy files with spaces must use `%20`.
-   - Give content images short, descriptive alt text; empty alt is only for decorative images hidden from assistive technology.
+   - Body images need short, descriptive alt text; empty alt is only for decorative images hidden from assistive technology. Covers follow the policy above: decorative by default, `cover-alt` when informative.
    - After adding or replacing a `cover-img` or `thumbnail-img`, run `python3 scripts/generate_image_variants.py` so `_data/image_metadata.yml` is updated and the validator passes.
    - For video use a poster and `preload="metadata"`; for YouTube embeds add a descriptive `title` to the iframe.
 5. **Curate (optional).**
-   - Add the post URL to the top of `home_latest` in `_data/featured.yml` for the homepage "Recent engineering notes" selection.
-   - Add an `essential` or `recommended` entry with `cluster` and `short_title` to feature it in `/guides/`.
+   - The homepage article feed and pagination update automatically in reverse-chronological order. To feature a post in the homepage sidebar or `/guides/`, add a `primary` or `essential` entry with `cluster` and `short_title` to `_data/featured.yml`; `recommended` entries appear on `/guides/` only.
    - If the post introduces a new tag, add it to the relevant cluster in `_data/topics.yml` so it appears under `/topics/`.
+   - If the post's subtitle or opening paragraph is not a usable feed/guide summary, add an override keyed by post URL in `_data/summaries.yml`.
    - The chronological archive, `/tags/`, RSS, sitemap, and search corpus update automatically.
 6. **Build and validate** using the commands above. Fix all validator errors and warnings before committing.
 7. **Commit and push to `master`.** Wait for both the **Site CI** run and the **GitHub Pages** deployment to succeed.
@@ -92,7 +94,7 @@ node scripts/screenshots.cjs
 - **Theme and styles:** keep local changes in `_layouts/`, `_includes/`, `assets/css/site.css`, and `assets/js/site.js`. Do not modify vendored theme files.
 - **Ads and analytics:** `_includes/ads.html` is the only ad include; slot IDs live in `_config.yml`. Do not hard-code slot IDs in layouts or posts. Do not change remote GA4, Cookiebot, or CommentBox settings as part of content work.
 - **Search:** keep the pinned local Simple Jekyll Search copy; do not switch to a CDN or `@latest`.
-- **Accessibility:** one H1 per page, sequential headings, alt text on content images, titles on iframes, accessible names on controls, WCAG AA contrast. New CSS must not reintroduce low-contrast syntax colors.
+- **Accessibility:** one H1 per page, sequential headings, alt text on body images (informative covers set `cover-alt`; decorative covers are hidden), titles on iframes, accessible names on controls, WCAG AA contrast. New CSS must not reintroduce low-contrast syntax colors.
 - **Ad slot CSS:** ad slots must stay visible until AdSense reports `data-ad-status="unfilled"` (or `unfill-optimized`); do not hide units before the request completes.
 - **Secrets:** never commit credentials, tokens, tenant IDs, or client secrets. Examples should use placeholders and OIDC/workload identity federation.
 - **Technical accuracy:** verify Microsoft Graph endpoints, permissions, enum values, and limits against current Microsoft Learn documentation before publishing; call out documentation discrepancies honestly.
@@ -101,7 +103,7 @@ node scripts/screenshots.cjs
 
 - [ ] Post file named `YYYY-MM-DD-slug.md` in `_posts/` with valid front matter.
 - [ ] No H1 in body; headings sequential; code blocks labeled; Liquid wrapped in `raw` where needed.
-- [ ] All images exist under `assets/img/` with alt text; image variants generated for cover/thumbnail.
-- [ ] New tags mapped in `_data/topics.yml`; homepage/guides updated in `_data/featured.yml` if intended.
+- [ ] All images exist under `assets/img/`; body images have alt text; informative covers set `cover-alt`; image variants generated for cover/thumbnail.
+- [ ] New tags mapped in `_data/topics.yml`; sidebar/guides curation updated in `_data/featured.yml` if intended.
 - [ ] Production build succeeds; `scripts/validate_site.py` reports no errors/warnings; unit tests pass.
 - [ ] Changes committed and pushed to `master`; Site CI and Pages deployment both green.

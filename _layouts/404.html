@@ -2,10 +2,14 @@
 layout: base
 ---
 
-<div class="intro-header" aria-hidden="true"></div>
+{% include header.html type="page" %}
 
-<main id="main-content" class="container-md site-main" tabindex="-1">
-  <div class="page-content not-found">
-    {{ content }}
+<main id="main-content" class="site-main" tabindex="-1">
+  <div class="container-md">
+    <div class="page-shell">
+      <div class="page-content not-found">
+        {{ content }}
+      </div>
+    </div>
   </div>
 </main>

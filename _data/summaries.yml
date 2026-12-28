@@ -1,0 +1,10 @@
+# Curated editorial summaries for the homepage feed and /guides/.
+# An entry here replaces the post's `subtitle`, `share-description` and opening
+# paragraph. Keys are the built post URLs. `scripts/validate_site.py` checks
+# URLs and non-empty string values.
+"/2024-08-02-AWSVPC1/": "Provision a private Amazon VPC with an IPv4 CIDR block, then validate and clean up the network using the AWS CLI."
+"/2023-02-14-Require-Step-Up-Authentication-for-Privilege-Access-with-Azure-AD-Authentication-Context/": "Use Entra ID authentication contexts, custom authentication strengths, PIM role settings, and Conditional Access to require stronger authentication when administrators activate privileged roles."
+"/2023-09-30-API-Authentication-with-OAuth-using-Entra-ID/": "Register the target API and its consumer dashboard app in Entra ID, define a scope, and validate the access token audience and issuer in the API."
+"/2023-03-01-Terraform-Associate-Exam-Practice-Question-Part-1/": "Terraform Associate practice questions on idempotence, cloud-agnostic tools, state, providers, CLI configuration, provisioners, and module design."
+"/2023-03-01-Terraform-Associate-Exam-Practice-Question-Part-2/": "Terraform Associate practice questions on variable assignment, outputs, Sentinel, plugin installation, dependencies, plans, and CLI commands."
+"/2024-02-18-containerization-iiq/": "Introduce Docker containerization concepts and share notes on containerizing SailPoint IdentityIQ components for consistent development and test environments."

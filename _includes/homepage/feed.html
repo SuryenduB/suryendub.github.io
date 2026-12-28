@@ -1,0 +1,67 @@
+{% assign date_format = site.date_format | default: "%B %-d, %Y" %}
+{% assign posts = paginator.posts | default: site.posts %}
+
+{% if include.is_first_page %}
+<div class="feed-header">
+  <h2 id="latest-posts-title">Latest articles</h2>
+  <a class="feed-all-link" href="{{ '/guides/' | relative_url }}">All guides <span aria-hidden="true">&rarr;</span></a>
+</div>
+{% else %}
+<h2 class="sr-only" id="latest-posts-title">Articles on this page</h2>
+{% endif %}
+
+<section class="home-feed" aria-labelledby="latest-posts-title">
+  <ul class="feed-list list-unstyled" role="list">
+    {% for post in posts %}
+      {%- capture thumbnail -%}
+        {%- if post.thumbnail-img != nil -%}
+          {{- post.thumbnail-img | strip -}}
+        {%- elsif post.cover-img -%}
+          {% include first-image.html images=post.cover-img %}
+        {%- endif -%}
+      {%- endcapture -%}
+      {% assign thumbnail = thumbnail | strip %}
+      {% capture cluster_id %}{% include post-cluster.html post=post %}{% endcapture %}
+      {% assign cluster_id = cluster_id | strip %}
+      {% assign cluster = site.data.topics.clusters | where: "id", cluster_id | first %}
+      {% capture read_minutes %}{% include read-time.html post=post %}{% endcapture %}
+      {% assign read_minutes = read_minutes | strip %}
+      {% capture summary %}{% include post-summary.html post=post %}{% endcapture %}
+      {% assign summary = summary | strip %}
+      <li class="feed-item{% if thumbnail != '' %} feed-item--thumb{% endif %}">
+        <article class="feed-entry">
+          <div class="feed-entry-body">
+            <p class="entry-meta">
+              {% if cluster %}
+                <a class="entry-topic" href="{{ '/topics/' | relative_url }}#{{ cluster.id }}" data-track="topic" data-topic-id="{{ cluster.id }}" data-placement="home-feed">{{ cluster.short_title }}</a>
+                <span class="meta-sep" aria-hidden="true">&middot;</span>
+              {% endif %}
+              <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: date_format }}</time>
+              <span class="meta-sep" aria-hidden="true">&middot;</span>
+              <span>{{ read_minutes }} min read</span>
+              {% if post.last_reviewed %}
+                <span class="meta-sep" aria-hidden="true">&middot;</span>
+                <span>Reviewed <time datetime="{{ post.last_reviewed | date_to_xmlschema }}">{{ post.last_reviewed | date: date_format }}</time></span>
+              {% endif %}
+            </p>
+            <h3 class="feed-title">
+              <a href="{{ post.url | relative_url }}">{{ post.title | strip_html }}</a>
+            </h3>
+            {% if summary != "" %}
+            <p class="feed-desc">{{ summary }}</p>
+            {% endif %}
+          </div>
+          {% if thumbnail != "" %}
+            {% assign image_meta = site.data.image_metadata[thumbnail] %}
+            <a class="feed-thumb" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true">
+              <picture>
+                {% if image_meta.webp %}<source srcset="{{ image_meta.webp | relative_url }}" type="image/webp">{% endif %}
+                <img src="{{ thumbnail | relative_url }}" alt="" loading="lazy" decoding="async"{% if image_meta.width %} width="{{ image_meta.width }}" height="{{ image_meta.height }}"{% endif %}>
+              </picture>
+            </a>
+          {% endif %}
+        </article>
+      </li>
+    {% endfor %}
+  </ul>
+</section>

@@ -484,3 +484,67 @@ perf 76 LCP 4.2 s CLS 0, projects perf 67 CLS 0.315 during the unfilled
 transition (the measured cost of keeping the unit visible until AdSense
 responds; final state collapses to 0 px). Field Core Web Vitals remain
 unmeasured; Google Fonts and filled-ad CLS remain the next performance items.
+
+## 11. Editorial redesign (2026-12-28, local branch, uncommitted)
+
+- Branch: `redesign/editorial-publication` from `master` at `dcb46b7`. No
+  commit, push, merge or deploy. Pre-existing untracked nested clones
+  `suryendub/` and `suryendub.github.io/` remain untouched and are excluded in
+  `_config.yml`.
+- Homepage is now an editorial publication layout: compact intro, chronological
+  paginated feed with metadata and selective desktop thumbnails, and a desktop
+  discovery sidebar (Featured guide, Start here, Topics, Archive); `home_latest`
+  was removed and the six old homepage partials were deleted. `/guides/` now
+  carries the curated lists plus the complete year-grouped archive.
+- Design layer: `assets/css/site.css` rewritten around design tokens (Lora +
+  Open Sans, navy accent, amber focus ring, 4rem fixed header, 50rem main
+  column, 72rem container). Article TOC, copy-code, tables, callouts, related
+  posts, pager, comments, print/reduced-motion and all JS, ads, GA4/analytics,
+  CommentBox, search and SEO includes are unchanged in behaviour.
+- Verification (local): production build 64 HTML pages / 51 posts / 6 pagination
+  pages; validator 0 warnings; 6 unit tests OK; responsive audit 15 routes × 7
+  viewports = 105 checks with 0 overflow and one H1 each; axe-core 0 violations
+  on 13 desktop + 10 mobile routes; search, mobile menu, skip link, TOC and copy
+  interactions pass; `scripts/screenshots.cjs` produces 26 PNGs.
+- Artefacts: reference captures and baseline/final screenshots under
+  `screenshots/editorial/{reference,baseline,final}/` (gitignored). Full
+  specification, iteration reports and limitations: `EDITORIAL.md`;
+  `DESIGN.md` now describes the current editorial system.
+- Auditor follow-up fixes: reset the upstream negative `.navbar-collapse`
+  margins below 1200px (Search aligns with the content column at 992–1199px and
+  the open mobile menu stays inside the 20px gutter), add hidden "articles" text
+  to sidebar counts, move the reading-time formula into
+  `_includes/read-time.html`, remove unused button/list CSS rules, and correct
+  the screenshot inventory in `EDITORIAL.md`.
+- Second review follow-up (Standards + Spec): the article header now shares
+  `_includes/read-time.html` (rounded up) with feed/curated lists; `.page-content`
+  prose defaults use `:where()` so component titles/meta/descriptions render as
+  designed; `/tags/` entry and chip rules are scoped under `#full-tags-list` /
+  `.tag-index`; feed and `/guides/` summaries use new `_includes/post-summary.html`
+  (with `_data/summaries.yml` override); Recommended deep dives show topic labels
+  and descriptions; covers are decorative by default with optional `cover-alt`;
+  the homepage ad slot sits below both columns; the TOC column is 15rem; active
+  nav emits `aria-current` on articles; `/404.html` uses the shared header;
+  unused `feed_show_excerpt`/`feed_show_tags` config keys removed; `DESIGN.md`,
+  `AUTHORING.md`, `POST_TEMPLATE.md` and `EDITORIAL.md` corrected. Re-verified:
+  build 64 pages, validator 0 warnings, 6 unit tests, axe 13 desktop + 10 mobile
+  routes 0 violations, 36 Playwright style/overflow checks pass, 26 screenshots
+  regenerated.
+- Third review follow-up (Standards + Spec): the search corpus excludes
+  `/404.html` by URL again (57 entries; validator rejects it); reading time uses
+  `divided_by: 200.0 | ceil` (the 400-word EC2 SSM post reads 2 min); `/tags/`
+  headings reset the prose bottom border and padding; `.about-intro
+  p:not(.about-links)` restores the 16px link-row margin; `aria-current="page"`
+  is limited to exact pages while an article's Guides parent uses
+  `aria-current="true"`; `post-summary.html` is the single owner of summary
+  decoding and escaping (callers print its output directly), parses `<p>` with
+  attributes via `</p>` chunks, and `_data/summaries.yml` has six curated
+  overrides; `AGENTS.md`/`README.md` now document the decorative
+  cover policy consistently; the validator rejects non-string summary values
+  and `cover-alt`; the `topics-nav` placement is recorded and "complete archive"
+  wording is now "chronological archive" (two legacy 2020 samples omitted as at
+  `master`). Re-verified: build 64 pages, validator 0 warnings, 6 unit tests,
+  36 regression + 21 focused Playwright checks pass, axe 13 desktop + 10 mobile
+  routes 0 violations, 26 screenshots regenerated. Stale README curation
+  wording, the old `aria-current="page"` note and the page-1 reading-time list
+  were corrected; the summary include owns entity decoding and escaping.

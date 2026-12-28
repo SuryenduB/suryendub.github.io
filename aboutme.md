@@ -1,21 +1,21 @@
 ---
 layout: page
 title: About me
-eyebrow: Author & Engineering Profile
+eyebrow: Author profile
 subtitle: Technical Consultant | AZ-500 | AZ-700 | AZ-900 | SC-300 | SC-200 | SC-900 | SC-100 | Terraform Associate (002)
 share-description: "About Suryendu Bhattacharyya, technical consultant focused on Microsoft Identity Manager, Entra ID, and cloud security."
 ---
 
-<div class="about-intro-card">
+<div class="about-intro">
   <img class="about-portrait" src="{{ site.avatar | relative_url }}" alt="Portrait of {{ site.author }}" width="120" height="120">
   <div>
     <p>I provide technical support and guidance for identity and access management (IAM) solutions, using Microsoft Identity Manager and Entra ID.</p>
     <p>Previously, I was a Cybersecurity Consultant at Microsoft, where I designed and implemented security solutions for various clients, using Azure, Terraform, and other tools. I have a Bachelor in Technology in Computer Science And Engineering from the Government College Of Engineering and Textile Technology, Berhampore.</p>
-    <div class="about-links">
-      <a class="btn-site btn-site-accent" href="https://github.com/{{ site.social-network-links.github }}" data-track="github" data-placement="about"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
-      <a class="btn-site btn-site-outline" href="https://www.linkedin.com/in/{{ site.social-network-links.linkedin }}/" data-track="linkedin" data-placement="about"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
-      <a class="btn-site btn-site-outline" href="mailto:{{ site.social-network-links.email }}" data-track="contact" data-placement="about"><i class="fas fa-envelope" aria-hidden="true"></i> Email</a>
-    </div>
+    <p class="about-links">
+      <a class="btn-site btn-site-outline" href="https://github.com/{{ site.social-network-links.github }}" data-track="github" data-placement="about">GitHub</a>
+      <a class="btn-site btn-site-outline" href="https://www.linkedin.com/in/{{ site.social-network-links.linkedin }}/" data-track="linkedin" data-placement="about">LinkedIn</a>
+      <a class="btn-site btn-site-outline" href="mailto:{{ site.social-network-links.email }}" data-track="contact" data-placement="about">Email</a>
+    </p>
   </div>
 </div>
 

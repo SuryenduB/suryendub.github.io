@@ -12,6 +12,9 @@
 # Name of website
 title: MIM And Beyond
 
+# Short descriptor shown under the wordmark in the site header (desktop).
+navbar-tagline: "Identity Engineering · Governance · Automation"
+
 
 # Your name to show in the footer
 author: Suryendu Bhattacharyya
@@ -115,16 +118,9 @@ url-pretty: "MIMAndBeyond"
 # Add the website title to the title of every page
 title-on-all-pages: true
 
-# Excerpt word length - Truncate the excerpt of each post on the feed page to the specified number of words
+# Excerpt word length used by meta-description fallbacks and the RSS feed (feed.xml).
+# The homepage feed uses its own 30-word summary limit (_includes/post-summary.html).
 excerpt_length: 50
-
-# Whether or not to show an excerpt for every blog post in the feed page
-feed_show_excerpt: true
-
-
-
-# Whether or not to show a list of tags below each post preview in the feed page
-feed_show_tags: true
 
 # Add a search button to the navbar
 post_search: true
@@ -340,6 +336,9 @@ exclude:
   - vendor/bundle/
   - "assets/Screenshot 2026-*.png"
   - _config_ci.yml
+  # Untracked local clones kept in the workspace; never part of the site build.
+  - suryendub/
+  - suryendub.github.io/
 
 plugins:
   - jekyll-remote-theme

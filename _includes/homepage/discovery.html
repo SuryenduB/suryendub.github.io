@@ -1,0 +1,97 @@
+{% assign date_format = site.date_format | default: "%B %-d, %Y" %}
+{% assign excluded_urls = site.data.featured.excluded_from_curated | default: "" %}
+{% assign featured_post = site.posts | where: "url", site.data.featured.primary.url | first %}
+
+<aside class="home-sidebar" aria-label="Discover MIM And Beyond">
+  {% if featured_post %}
+  <section class="sidebar-section" aria-labelledby="sidebar-featured-heading">
+    <h2 class="sidebar-heading" id="sidebar-featured-heading">Featured guide</h2>
+    <h3 class="sidebar-featured-title">
+      <a href="{{ featured_post.url | relative_url }}" data-track="featured-article" data-placement="home-sidebar">{{ featured_post.title | strip_html }}</a>
+    </h3>
+    <p class="sidebar-featured-desc">{{ site.data.featured.primary.summary | default: featured_post.subtitle | strip_html | normalize_whitespace | escape }}</p>
+    <a class="sidebar-more" href="{{ featured_post.url | relative_url }}" data-track="featured-article" data-placement="home-sidebar-cta">Read the guide <span aria-hidden="true">&rarr;</span></a>
+  </section>
+  {% endif %}
+
+  <section class="sidebar-section" aria-labelledby="sidebar-start-heading">
+    <h2 class="sidebar-heading" id="sidebar-start-heading">Start here</h2>
+    <ol class="sidebar-list sidebar-guides" role="list">
+      {% for entry in site.data.featured.essential %}
+        {% assign gpost = site.posts | where: "url", entry.url | first %}
+        {% if gpost %}
+          {% assign gcluster = site.data.topics.clusters | where: "id", entry.cluster | first %}
+          <li class="sidebar-guide">
+            {% if gcluster %}<span class="sidebar-guide-topic">{{ gcluster.short_title }}</span>{% endif %}
+            <a class="sidebar-link" href="{{ gpost.url | relative_url }}" data-track="featured-article" data-placement="home-sidebar-guides">{{ entry.short_title | default: gpost.title | strip_html | escape }}</a>
+          </li>
+        {% endif %}
+      {% endfor %}
+    </ol>
+    <a class="sidebar-more" href="{{ '/guides/' | relative_url }}">All engineering guides <span aria-hidden="true">&rarr;</span></a>
+  </section>
+
+  <section class="sidebar-section" aria-labelledby="sidebar-topics-heading">
+    <h2 class="sidebar-heading" id="sidebar-topics-heading">Topics</h2>
+    <ul class="sidebar-list sidebar-topics" role="list">
+      {% for cluster in site.data.topics.clusters %}
+        {% assign match_count = 0 %}
+        {% for post in site.posts %}
+          {% unless excluded_urls contains post.url %}
+            {% assign norm_tags = "|" %}
+            {% for t in post.tags %}
+              {% assign t_lc = t | downcase | strip %}
+              {% assign norm_tags = norm_tags | append: t_lc | append: "|" %}
+            {% endfor %}
+            {% assign matched = false %}
+            {% for ct in cluster.tags %}
+              {% assign needle = ct | downcase | strip | prepend: "|" | append: "|" %}
+              {% if norm_tags contains needle %}
+                {% assign matched = true %}
+                {% break %}
+              {% endif %}
+            {% endfor %}
+            {% if matched %}
+              {% assign match_count = match_count | plus: 1 %}
+            {% endif %}
+          {% endunless %}
+        {% endfor %}
+        {% if match_count > 0 %}
+        <li>
+          <a class="sidebar-link sidebar-count-link" href="{{ '/topics/' | relative_url }}#{{ cluster.id }}" data-track="topic" data-topic-id="{{ cluster.id }}" data-placement="home-sidebar">
+            <span>{{ cluster.short_title }}</span>
+            <span class="sidebar-count">{{ match_count }}<span class="sr-only"> articles</span></span>
+          </a>
+        </li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+    <a class="sidebar-more" href="{{ '/topics/' | relative_url }}">All topics <span aria-hidden="true">&rarr;</span></a>
+  </section>
+
+  <section class="sidebar-section" aria-labelledby="sidebar-archive-heading">
+    <h2 class="sidebar-heading" id="sidebar-archive-heading">Archive</h2>
+    {% assign archive_posts = "" | split: "," %}
+    {% for post in site.posts %}
+      {% unless excluded_urls contains post.url %}
+        {% assign archive_posts = archive_posts | push: post %}
+      {% endunless %}
+    {% endfor %}
+    {% assign year_groups = archive_posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+    <ul class="sidebar-list sidebar-years" role="list">
+      {% for year in year_groups %}
+      <li>
+        <a class="sidebar-link sidebar-count-link" href="{{ '/guides/' | relative_url }}#archive-{{ year.name }}">
+          <span>{{ year.name }}</span>
+          <span class="sidebar-count">{{ year.items.size }}<span class="sr-only"> articles</span></span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="sidebar-links">
+      <a class="sidebar-more" href="{{ '/guides/' | relative_url }}">Chronological archive</a>
+      <a class="sidebar-more" href="{{ '/tags/' | relative_url }}">Tag index</a>
+      <a class="sidebar-more" href="{{ '/feed.xml' | relative_url }}" data-track="rss" data-placement="home-sidebar">RSS</a>
+    </p>
+  </section>
+</aside>
