@@ -102,10 +102,10 @@
     {% for rurl in related_urls %}
       {% assign rpost = site.posts | where: "url", rurl | first %}
       {% if rpost %}
-        {% assign rwords = rpost.content | strip_html | number_of_words %}
-        {% assign rmins = rwords | divided_by: 200 | plus: 1 %}
+        {% capture rmins %}{% include read-time.html post=rpost %}{% endcapture %}
+        {% assign rmins = rmins | strip %}
         <article class="related-card">
-          <p class="guide-card-meta">
+          <p class="entry-meta">
             <time datetime="{{ rpost.date | date_to_xmlschema }}">{{ rpost.date | date: date_format }}</time>
             <span aria-hidden="true">&middot;</span>
             <span>{{ rmins }} min read</span>

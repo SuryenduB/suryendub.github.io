@@ -39,11 +39,12 @@ This repository is the source of [MIM And Beyond](https://suryendub.github.io), 
 
    - `title` is rendered as the page H1; do not add another H1 in the body.
    - `share-description` overrides `subtitle` for meta descriptions and social previews.
+   - Covers are decorative by default (`alt=""`, hidden from assistive technology). Add `cover-alt: "..."` when the cover is an informative diagram that is not repeated in the body. Body images always need descriptive alt text.
    - Add `last_reviewed: YYYY-MM-DD` only after genuinely re-checking the article against current Microsoft documentation; it drives the "Reviewed" label and JSON-LD `dateModified`.
    - Tags are matched case-insensitively against `_data/topics.yml`. Reuse existing tags where possible; add a new tag to the relevant cluster so the post appears under `/topics/`.
 3. **Write the body.** Start with a paragraph or `##` heading, keep heading levels sequential, and label fenced code blocks with a language. Wrap code samples containing `{{ }}` or `{% %}` in `{% raw %}…{% endraw %}`. Link to other posts with `{% post_url YYYY-MM-DD-filename %}`.
-4. **Add images if needed.** Put originals in `assets/img/` with lowercase hyphenated names, reference them with a leading slash, and give content images descriptive alt text. After adding a `cover-img` or `thumbnail-img`, run `python3 scripts/generate_image_variants.py` to create the WebP copy and update `_data/image_metadata.yml`.
-5. **Curate the homepage (optional).** Add the post URL to the top of `home_latest` in `_data/featured.yml` to show it under "Recent engineering notes", or to `essential` / `recommended` to feature it in `/guides/`. The chronological archive, `/tags/`, RSS, sitemap, and search corpus update automatically.
+4. **Add images if needed.** Put originals in `assets/img/` with lowercase hyphenated names, reference them with a leading slash, and give body images descriptive alt text. Covers follow the `cover-alt` rule above. After adding a `cover-img` or `thumbnail-img`, run `python3 scripts/generate_image_variants.py` to create the WebP copy and update `_data/image_metadata.yml`.
+5. **Curate (optional).** The homepage article feed and pagination update automatically in reverse-chronological order. Add the post URL to `primary` or `essential` in `_data/featured.yml` to feature it in the homepage sidebar and `/guides/`; `recommended` entries appear on `/guides/` only. If a post's subtitle or opening paragraph is not a usable feed/guide summary, add an override keyed by post URL in `_data/summaries.yml`. The chronological archive, `/tags/`, RSS, sitemap, and search corpus update automatically.
 6. **Build and validate locally.**
 
    ```bash

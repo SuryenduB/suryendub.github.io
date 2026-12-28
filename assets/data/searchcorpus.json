@@ -13,7 +13,7 @@ layout: null
 {% endfor %}
 {% assign searchable_pages = "" | split: "," %}
 {% for p in site.html_pages %}
-  {% if p.title and p.title != "{title}" and p.title != "404 - Page not found" and p.url != "/" %}
+  {% if p.title and p.title != "{title}" and p.title != "404 - Page not found" and p.url != "/404.html" and p.url != "/" %}
     {% unless p.url contains "/page" %}
       {% assign searchable_pages = searchable_pages | push: p %}
     {% endunless %}

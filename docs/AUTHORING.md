@@ -43,7 +43,8 @@ site defaults posts to `layout: post`, but set it explicitly in new posts.
 | `subtitle` | No | Short summary under the title and a fallback meta description. |
 | `share-description` | No | Description for search engines and social previews. It overrides `subtitle` and the content excerpt. |
 | `cover-img` | No | Wide image at the top of a post. It can be one path or a list of paths (or path/caption pairs). |
-| `thumbnail-img` | No | Image for the home-page post card. If it is missing, the home page uses `cover-img`. Set `thumbnail-img: ""` to disable the card image. |
+| `cover-alt` | No | Alt text for `cover-img`. When omitted, the cover is decorative (`alt=""`, figure `aria-hidden="true"`). Set it when the cover is an informative diagram that is not repeated in the body. |
+| `thumbnail-img` | No | Image shown beside the post in the desktop homepage article feed (page 1 and archive pages). If it is missing, the feed uses `cover-img`. Set `thumbnail-img: ""` to disable the feed image. |
 | `share-img` | No | Image for social sharing. |
 | `tags` | No | Inline list, for example `[EntraID, Identity]`. Tags feed the home page, post pages, and `/tags/`. |
 | `readtime` | No | Show the reading time in the post header. Defaults to `true` for all posts (matching home-page cards); set `false` to hide it. |
@@ -59,8 +60,9 @@ site defaults posts to `layout: post`, but set it explicitly in new posts.
 
 You do not need to edit HTML or Liquid to change editorial curation:
 
-- **Homepage featured & editorial selection:** edit `_data/featured.yml` (keys: `primary`, `essential`, `recommended`, `home_latest`, `excluded_from_curated`). `home_latest` controls the identity-focused "Recent engineering notes" selection on the homepage; the full chronological archive is unchanged. All URLs are validated by `scripts/validate_site.py`.
-- **Content review dates:** add `last_reviewed: YYYY-MM-DD` only after genuinely checking an evergreen article against current Microsoft documentation. The date appears in the article header, homepage metadata, and JSON-LD `dateModified`; add a short review note in the article when current guidance or portal labels have changed.
+- **Homepage and guide curation:** edit `_data/featured.yml` (keys: `primary`, `essential`, `recommended`, `excluded_from_curated`). The homepage article feed is chronological (from the paginator) and the homepage sidebar features `primary` plus `essential`. The same entries drive `/guides/`. All URLs are validated by `scripts/validate_site.py`.
+- **Feed and guide summaries:** `_includes/post-summary.html` uses an override from `_data/summaries.yml` first, then `subtitle`, then `share-description`, then the first prose paragraph (cut to 30 words). The include returns entity-decoded, HTML-escaped text; print it without a second `escape` filter. Add an override keyed by post URL to replace a missing, duplicated or weak subtitle or opening paragraph. Override URLs and non-empty string values are validated by `scripts/validate_site.py`.
+- **Content review dates:** add `last_reviewed: YYYY-MM-DD` only after genuinely checking an evergreen article against current Microsoft documentation. The date appears in the article header and homepage feed metadata, and in JSON-LD `dateModified`; add a short review note in the article when current guidance or portal labels have changed.
 - **Engineering pillars & content clusters:** edit `_data/topics.yml`. Clusters match post tags case-insensitively without altering historical posts or `/tags/#...` anchors.
 - **Verified repositories (`/projects/`):** edit `_data/projects.yml`. Only list real repositories linked to companion articles.
 - **Privacy notice (`/privacy/`):** update `privacy/index.md` if you add or remove external analytics, advertising, or comment providers.
@@ -109,9 +111,11 @@ depend on an excerpt. The home page uses its `site.description` setting.
   `width`, `height`, `loading="lazy"`, and `decoding="async"`.
   The original image URL stays available.
 
-- Content images in posts should have short, descriptive alt text. Empty alt
-  text is allowed only for decorative images that are hidden from assistive
-  technology by a parent with `aria-hidden="true"`.
+- Content images in posts should have short, descriptive alt text. Covers are
+  decorative by default (the header renders `alt=""` and hides the figure from
+  assistive technology); set `cover-alt` when the cover carries information.
+  Empty alt text is allowed only for decorative images that are hidden from
+  assistive technology by a parent with `aria-hidden="true"`.
 - For video, use a poster image and `preload="metadata"`:
 
   ```html
@@ -174,8 +178,8 @@ depend on an excerpt. The home page uses its `site.description` setting.
   Their configuration stays in `_config.yml` and the existing includes.
 - Search uses the pinned local copy of Simple Jekyll Search 1.10.0 in
   `assets/js/simple-jekyll-search.min.js` and the existing search corpus at
-  `assets/data/searchcorpus.json`. Do
-  not switch back to a CDN or `@latest`.
+  `assets/data/searchcorpus.json` (57 entries; `/404.html` is excluded by URL).
+  Do not switch back to a CDN or `@latest`.
 
 ## Build and checks
 

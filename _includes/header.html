@@ -15,6 +15,8 @@
   {% assign cover_path = cover_path | strip %}
 {% endif %}
 
+{% assign cover_alt = page.cover-alt | default: "" | strip_html | normalize_whitespace | strip %}
+
 {% assign show_legacy_note = false %}
 {% if include.type == "post" %}
   {% assign check_text = page.title | append: " " | append: page.subtitle | downcase %}
@@ -65,7 +67,9 @@
             <span class="post-meta"><span class="middot" aria-hidden="true">&middot;</span>Updated <time datetime="{{ page.last-updated | date_to_xmlschema }}">{{ page.last-updated | date: date_format }}</time></span>
           {% endif %}
           {% if page.readtime %}
-            {% include readtime.html %}
+            {% capture header_minutes %}{% include read-time.html post=page %}{% endcapture %}
+            {% assign header_minutes = header_minutes | strip %}
+            <span class="post-meta"><span class="middot" aria-hidden="true">&middot;</span>{{ header_minutes }} min read</span>
           {% endif %}
           {% if page.difficulty %}
             <span class="post-meta"><span class="middot" aria-hidden="true">&middot;</span>{{ page.difficulty }}</span>
@@ -83,10 +87,10 @@
 
     {% if include.type == "post" and cover_path != "" %}
       {% assign cover_meta = site.data.image_metadata[cover_path] %}
-      <figure class="article-cover">
+      <figure class="article-cover"{% if cover_alt == "" %} aria-hidden="true"{% endif %}>
         <picture>
           {% if cover_meta.webp %}<source srcset="{{ cover_meta.webp | relative_url }}" type="image/webp">{% endif %}
-          <img src="{{ cover_path | relative_url }}" alt="{{ page.title | strip_html | escape }} cover image" loading="eager" decoding="async"{% if cover_meta.width %} width="{{ cover_meta.width }}" height="{{ cover_meta.height }}"{% endif %}>
+          <img src="{{ cover_path | relative_url }}" alt="{{ cover_alt | escape }}" loading="eager" decoding="async"{% if cover_meta.width %} width="{{ cover_meta.width }}" height="{{ cover_meta.height }}"{% endif %}>
         </picture>
       </figure>
     {% endif %}

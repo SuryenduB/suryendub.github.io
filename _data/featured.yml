@@ -49,16 +49,9 @@ recommended:
   - url: "/2024-12-21-extCollaboration/"
     cluster: "cross-tenant-identity"
 
-# Identity-focused editorial selection for the homepage "Recent engineering notes"
-# section. This keeps the homepage aligned with Microsoft identity engineering
-# while chronological history stays intact on /guides/ and /page2/..
-# Every `url` is validated by scripts/validate_site.py against built posts.
-home_latest:
-  - url: "/2026-12-27-entra-lifecycle-workflows-as-code/"
-  - url: "/2024-12-21-extCollaboration/"
-  - url: "/2024-03-22-ClaimsMappingPolicy/"
-  - url: "/2024-03-06-Convert-External-Users-to-Internal/"
-  - url: "/2024-02-27-RequireReAuthenticationForAddingAuthenticationMethods/"
+# The homepage feed is chronological (paginator.posts). Curated discovery in the
+# homepage sidebar and on /guides/ comes from `primary`, `essential` and
+# `recommended` above.
 
 # Legacy theme sample posts preserved for URL safety and excluded from curated hubs.
 excluded_from_curated:

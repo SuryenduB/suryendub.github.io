@@ -178,3 +178,64 @@ merged and pushed to `master` (`2481f45`).
   browser ad-state tests (before response, unfilled, simulated filled,
   unfill-optimized), Jekyll build, validator, unit tests, axe-core, and
   Lighthouse. Details in `HANDOVER.md` §10.
+
+## Phase 16 — Editorial publication redesign (hartiga.de-inspired, Complete locally)
+- Branch `redesign/editorial-publication` from `master` (`dcb46b7`); work is
+  uncommitted. Pre-existing nested clones `suryendub/` and `suryendub.github.io/`
+  were excluded in `_config.yml` (not deleted) so the build stays at 64 HTML
+  pages / 51 posts / 6 pagination pages with 0 validator warnings.
+- Replaced the portfolio-style homepage (hero, featured card, domain cards,
+  essential grid, latest selection, author card) with a compact intro, a
+  chronological `paginator.posts` feed (10/page, metadata + selective desktop
+  thumbnails), and a sidebar for Featured guide, Start here, Topics and Archive.
+  Removed `home_latest` from `_data/featured.yml`, deleted six old homepage
+  partials, and added `_includes/homepage/{intro,feed,discovery}.html`.
+- Rewrote header, inner header, footer, `/guides/`, `/topics/`, `/projects/`,
+  `/aboutme/`, `/tags/`, `/404.html`, `_layouts/home.html`, `_layouts/page.html`
+  and `assets/css/site.css` (token-based editorial layer, Lora + Open Sans, navy
+  accent, 50rem main column, fixed 4rem header). Article TOC, copy-code, tables,
+  callouts, related posts, pager, comments include, print and reduced-motion are
+  preserved. JS, ads, GA4, CommentBox, search corpus and SEO includes are
+  unchanged.
+- Iterations 1–7: baseline (35 PNGs) and reference captures (4 PNGs), header,
+  homepage, discovery, articles, responsive audit (105 checks at 320–1440,
+  0 overflow), critical review fixes (guides double rules, duplicate/one-word
+  feed descriptions, mobile meta separators, footer link contrast). Updated
+  `scripts/validate_site.py` (removed dead `home_latest`/hero checks) and
+  `scripts/screenshots.cjs` (10 routes).
+- Verification: production build OK; validator 64 pages / 0 warnings; 6 unit
+  tests OK; `node scripts/screenshots.cjs` 26 PNGs; axe-core 0 violations on 13
+  desktop + 10 mobile routes; search, mobile menu, skip link, TOC and copy
+  interactions pass. Final screenshots in `screenshots/editorial/final/` (35
+  PNGs). Details and limitations: `EDITORIAL.md`.
+- Post-audit fixes after `freebuff-auditor`: reset the theme's negative
+  `.navbar-collapse` margins below 1200px (Search aligns with the content edge
+  at 992/1024/1199 and the open menu stays inside the gutter), added visually
+  hidden "articles" to sidebar counts, extracted `_includes/read-time.html`,
+  removed unused button/list CSS rules, and corrected the screenshot inventory
+  in `EDITORIAL.md`.
+- Second review fixes (Standards + Spec): shared `_includes/post-summary.html`
+  for feed and `/guides/` descriptions (with `_data/summaries.yml` override),
+  article header now uses `_includes/read-time.html`, `:where(.page-content)`
+  prose scope so components win specificity, `/tags/` selectors scoped under
+  `#full-tags-list` with chip margin reset, Recommended deep dives get topic
+  labels and descriptions, covers decorative by default with optional
+  `cover-alt`, homepage ad slot moved below both columns, 15rem TOC column,
+  `aria-current` on article nav, `/404.html` uses the shared header, unused
+  `feed_show_excerpt`/`feed_show_tags` removed, and docs corrected. Verified:
+  build, validator, 6 unit tests, axe 13 desktop + 10 mobile routes 0
+  violations, 36 Playwright style/overflow checks, 26 screenshots regenerated.
+- Third review fixes (Standards + Spec): search corpus excludes `/404.html` by
+  URL again (57 entries; validator rejects it), reading time uses `ceil`,
+  `/tags/` headings have a single hairline, `.about-links` keeps its 16px top
+  margin, article nav uses `aria-current="true"` for the Guides parent while
+  exact pages use `"page"`, `post-summary.html` owns entity-decoding/escaping
+  with six curated `_data/summaries.yml` overrides and `<p>`-attribute-safe
+  parsing, cover policy
+  matches across `AGENTS.md`/`README.md`/`AUTHORING.md`, validator checks summary
+  and `cover-alt` types, and archive wording is "chronological". Verified:
+  build, validator, 6 unit tests, 36 regression + 21 focused Playwright checks,
+  axe 13 desktop + 10 mobile routes 0 violations, 26 screenshots regenerated.
+  Audit follow-up: `post-summary.html` decodes entities and escapes output once
+  (callers print it directly); stale `aria-current`, README curation and page-1
+  reading-time lines corrected.

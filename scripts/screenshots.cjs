@@ -44,7 +44,13 @@ const MIME = {
 
 const ROUTES = [
   { name: 'home', url: '/', fullPage: true },
+  { name: 'guides', url: '/guides/', fullPage: true },
+  { name: 'topics', url: '/topics/', fullPage: true },
+  { name: 'projects', url: '/projects/', fullPage: true },
   { name: 'about', url: '/aboutme/', fullPage: true },
+  { name: 'privacy', url: '/privacy/', fullPage: true },
+  { name: 'article-cover', url: '/2023-02-09-cross-sync/', fullPage: true },
+  { name: 'article-code', url: '/2026-12-27-entra-lifecycle-workflows-as-code/', fullPage: false, midSelector: '.blog-post pre', midIndex: 0 },
   { name: 'tags', url: '/tags/', fullPage: false, midSelector: '#full-tags-list .linked-section', midIndex: 0 },
   { name: 'long-post', url: '/2024-03-01-Powershell-Connector-for-EntraID/', fullPage: false, midSelector: '.blog-post h2', midIndex: 2 },
 ];
