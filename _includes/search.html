@@ -1,22 +1,28 @@
 {% if site.post_search %}
 
-<div id="beautifuljekyll-search-overlay" role="dialog" aria-modal="true" aria-labelledby="nav-search-label" hidden>
+<div id="beautifuljekyll-search-overlay" role="dialog" aria-modal="true" aria-labelledby="nav-search-label" data-search-corpus="{{ '/assets/data/searchcorpus.json' | relative_url }}" hidden>
 
   <div class="search-dialog" role="document">
     <label id="nav-search-label" class="sr-only" for="nav-search-input">Search posts and pages</label>
-    <input type="search" id="nav-search-input" placeholder="Search posts and pages" autocomplete="off" spellcheck="false" enterkeyhint="search">
+    <input type="search" id="nav-search-input" placeholder="Search guides, topics, tags, or commands…" autocomplete="off" spellcheck="false" enterkeyhint="search">
     <button type="button" id="nav-search-exit" aria-label="Close search">✕</button>
-    <ul id="search-results-container" aria-live="polite"></ul>
+
+    <div id="search-empty-state" class="search-empty-state">
+      <p class="search-empty-prompt">Type at least 2 characters to search titles, tags, headings, and article summaries.</p>
+      <p class="search-suggestions-label" id="search-suggestions-label">Try a popular search:</p>
+      <ul class="search-suggestions" role="list" aria-labelledby="search-suggestions-label">
+        <li><button type="button" class="search-suggestion-btn" data-search-query="MFA">MFA</button></li>
+        <li><button type="button" class="search-suggestion-btn" data-search-query="PIM">PIM</button></li>
+        <li><button type="button" class="search-suggestion-btn" data-search-query="Conditional Access">Conditional Access</button></li>
+        <li><button type="button" class="search-suggestion-btn" data-search-query="Terraform">Terraform</button></li>
+        <li><button type="button" class="search-suggestion-btn" data-search-query="cross-tenant architecture">cross-tenant architecture</button></li>
+      </ul>
+    </div>
+
+    <ul id="search-results-container" aria-live="polite" hidden></ul>
   </div>
 
   <script src="{{ '/assets/js/simple-jekyll-search.min.js' | relative_url }}"></script>
-  <script>
-    SimpleJekyllSearch({
-      searchInput: document.getElementById('nav-search-input'),
-      resultsContainer: document.getElementById('search-results-container'),
-      json: '{{ "/assets/data/searchcorpus.json" | relative_url }}'
-    });
-  </script>
 </div>
 
 {% endif %}

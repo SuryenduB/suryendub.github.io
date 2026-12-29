@@ -45,7 +45,7 @@ With new **Azure AD Cross Tenant synchronization** you can achieve following:
 *	Keep user attributes synchronized between your source and target tenants
 *  Minimise user friction by allow admins to consent to sharing data across tenants.
 
-![cross-collab](/assets/img/cross-tenant.jpg)
+![cross-collab](/assets/img/cross-tenant.jpg){: width="1806" height="768" }
 
 Follow the following steps to configure **Cross Tenant Synchronization**:
 
@@ -63,15 +63,15 @@ Follow the following steps to configure **Cross Tenant Synchronization**:
 
 
 * Under Inbound access of the added organization, select Inherited from default.
-![Add from default policy](/assets/img/cross-tenant-external.jpg)
+![Add from default policy](/assets/img/cross-tenant-external.jpg){: width="3498" height="1416" }
 * Select the **Trust Settings** tab, select **Customized settings** ,  notice the **Consent Prompt** option, here is where you will want to enable this feature as it will suppress consent prompts from apps in your target tenant for synced users from synced tenant.  
 
-    ![Consent prompt](/assets/img/cross-tenant-external-2.jpg)
+    ![Consent prompt](/assets/img/cross-tenant-external-2.jpg){: width="1728" height="1524" }
 
 * Select the **Cross-tenant sync** tab (labelled *Cross-tenant sync (Preview)* in the original screenshot).
 
 * Check the Allow users sync into this tenant check box.  
-    ![Allow user sync](/assets/img/cross-tenant-external-3.jpg)
+    ![Allow user sync](/assets/img/cross-tenant-external-3.jpg){: width="1799" height="1512" }
 
 
 * Select Save. 
@@ -90,16 +90,16 @@ Follow the following steps to configure **Cross Tenant Synchronization**:
 
 * Add the target tenant by typing the tenant ID or domain name and selecting Add.
 
-    ![Screenshot that shows the Add organization pane to add the source tenant.](/assets/img/cross-tenant-source.jpg)
+    ![Screenshot that shows the Add organization pane to add the source tenant.](/assets/img/cross-tenant-source.jpg){: width="3561" height="1815" }
 
 * Under Outbound access for the target organization, select Inherited from default.
-    ![Screenshot that shows the Add organization pane to add the source tenant.](/assets/img/cross-tenant-source-2.jpg)
+    ![Screenshot that shows the Add organization pane to add the source tenant.](/assets/img/cross-tenant-source-2.jpg){: width="3090" height="1359" }
 
 * Select the Trust settings tab.
 
 * Check the **Automatically redeem invitations with the tenant** check box (called *Suppress consent prompts for users from my tenant when they access apps and resources in the other tenant* when this guide was first written).
 
-  ![Screenshot that shows the Add organization pane to add the source tenant.](/assets/img/cross-tenant-source-3.jpg)
+  ![Screenshot that shows the Add organization pane to add the source tenant.](/assets/img/cross-tenant-source-3.jpg){: width="1680" height="960" }
 
 * Select Save.
 
@@ -107,13 +107,13 @@ Follow the following steps to configure **Cross Tenant Synchronization**:
 
 * In the source tenant, select **Microsoft Entra ID > Cross-tenant synchronization** (called *Azure Active Directory > Cross-tenant synchronization (Preview)* in the original screenshot).
 
-    ![Screenshot that shows the Add organization pane to add the source tenant.](/assets/img/cross-tenant-crt.jpg)
+    ![Screenshot that shows the Add organization pane to add the source tenant.](/assets/img/cross-tenant-crt.jpg){: width="2466" height="1767" }
 Select Configurations.
 
 * At the top of the page, select New configuration.
 
 * Provide a name for the configuration and select Create.  
-    ![Screenshot that shows the Add organization pane to add the source tenant.](/assets/img/cross-tenant-crt-2.jpg)
+    ![Screenshot that shows the Add organization pane to add the source tenant.](/assets/img/cross-tenant-crt-2.jpg){: width="1623" height="1713" }
 * It can take up to 15 seconds for the configuration that you just created to appear in the list.
 
 * Select Refresh to retrieve the latest list of configurations.
@@ -132,12 +132,12 @@ Select Configurations.
 * In the Tenant Id box, enter the tenant ID of the target tenant.
 
 * Select Test Connection to test the connection.
-    ![Screenshot that shows the Add organization pane to add the source tenant.](/assets/img/cross-tenant-crt-3.jpg)
+    ![Screenshot that shows the Add organization pane to add the source tenant.](/assets/img/cross-tenant-crt-3.jpg){: width="2493" height="1722" }
 
 
 
 
-    ![Screenshot that shows the Add organization pane to add the source tenant.](/assets/img/cross-tenant-crt-4.jpg)
+    ![Screenshot that shows the Add organization pane to add the source tenant.](/assets/img/cross-tenant-crt-4.jpg){: width="1140" height="240" }
 
 * Select Save.
 
@@ -145,35 +145,35 @@ Select Configurations.
 
 * In this section, you can specify an email address for receiving sync error notifications, activate the feature to prevent accidental deletion, and select either to synchronize all users and groups (not recommended) or to limit it to the designated users and groups (recommended). Go ahead and choose your preferred option. During testing, it's best to leave this on the default setting first.
 
-    ![prov](/assets/img/crt-prov-setting.jpg)
+    ![prov](/assets/img/crt-prov-setting.jpg){: width="2493" height="1809" }
 
 * Close the Provisioning page.
 
 ### 4.**Define users to synchronize (Based on group membership and attribute value).** 
 * Navigate to the Users and Groups section on the left side. From this location, you can select the users or groups to be included in the synchronization.  
-    ![prov](/assets/img/crt-prov-user.jpg)
+    ![prov](/assets/img/crt-prov-user.jpg){: width="2934" height="1233" }
 
 * If you need to further limit the scope of the synchronization, you can use scoping filters. To do this, go back to the Provisioning blade and select "Provision Azure Active Directory Users" under the Mappings subsection.
     
-    ![prov](/assets/img/cross-tenant-mapping.jpg)
+    ![prov](/assets/img/cross-tenant-mapping.jpg){: width="2319" height="1728" }
 * From this location, select "All records" under the Source Object Scope. This enables you to determine the scope of user provisioning based on user attributes. For instance, you could limit it to only target users within the Marketing department.  
-    ![prov](/assets/img/cross-tenant-scoping-filter.jpg)
+    ![prov](/assets/img/cross-tenant-scoping-filter.jpg){: width="3189" height="1878" }
 
 
 ### 5. **What attributes to synchronize (name, department, directory extensions, etc.)** 
       
 * Any desired transformations, such as adding the domain to the end of the display name.
 
-    ![prov](/assets/img/cross-tenant-prov-attribute-mapping.jpg)
+    ![prov](/assets/img/cross-tenant-prov-attribute-mapping.jpg){: width="2280" height="1791" }
 
 
 ### 6. **Test provision on demand**
 * Navigate to the **Provision on demand** section on the left side. From this location, you can select the user.  
-    ![prov](/assets/img/cross-tenant-ondemand-prov.jpg)
+    ![prov](/assets/img/cross-tenant-ondemand-prov.jpg){: width="2322" height="1941" }
 * Click on provision, on successful provision you will see something similar to the screenshot below.  
-    ![success](/assets/img/cross-tenant-ondemand-prov-2.jpg)
+    ![success](/assets/img/cross-tenant-ondemand-prov-2.jpg){: width="3460" height="1821" }
 * Verify the same in the target tenant.
-    ![prov](/assets/img/cross-tenant-ondemand-prov-3.jpg)  
+    ![prov](/assets/img/cross-tenant-ondemand-prov-3.jpg){: width="3480" height="1482" }  
  
  >In conclusion, the Azure Active Directory's new Cross-Tenant Synchronization feature is a game-changer for organizations looking to collaborate and share resources across multiple tenants. It provides a streamlined solution to address the challenges posed by existing solutions such as Microsoft Identity Manager, which requires extensive technical knowledge and resources, and Azure AD B2B Collaboration, which lacks automated guest user lifecycle management. With Cross-Tenant Synchronization, organizations can easily add, remove and keep user attributes synchronized between source and target tenants, while ensuring that privacy concerns are addressed through the consent prompt feature. The three-step configuration process is straightforward and can be accomplished by administrators within the organization. This new feature aligns with the philosophy of engineers to make things simple, efficient and effective, providing a solution that reduces the barriers to collaboration, making it easier for businesses to work together.
 

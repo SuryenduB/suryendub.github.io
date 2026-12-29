@@ -31,6 +31,10 @@ tags: [ Azure Active Directory, EntraID, MicrosoftEntra, Security, ZeroTrust, AP
 
 ## Introduction
 
+<div class="box-warning" role="note">
+<strong>Maintenance note (December 29, 2026):</strong> The original 2023 workflow examples used <code>actions/upload-artifact@v3</code> and <code>actions/download-artifact@v3</code>, which GitHub retired on January 30, 2025. The workflow snippets below have been updated to supported <code>@v4</code> versions (and for production pipelines, pin every action to a reviewed full-length commit SHA). Verify provider versions and branch names (<code>main</code> vs <code>master</code>) before deploying.
+</div>
+
 I have not managed to write something new and my mind has progressively started to become more and more arid. Lately, I had to think about the [Conditional Access Policy](https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview) and what is the best way to deploy and manage them. I have been working on a project where we are trying to automate the deployment of Conditional Access Policies and the monitoring of the policies. Inimitable [Claus Jespersen](https://www.linkedin.com/in/claus-jespersen-25b0422/) has created an extraordinary framework [Conditional Access for Zero Trust Resources](https://github.com/microsoft/ConditionalAccessforZeroTrustResources) that ties together all the loose ends for **Conditional Access for Zero Trust**. We want to have continuous integration and continuous deployment enabled, meaning that
 each time a change to the CA policies has been committed/approved, we want to
 automatically deploy the new CA policies. Also even if there are no changes, we want to
@@ -711,7 +715,8 @@ steps:
 ```yaml
 # Save plan to artifacts  
     - name: Publish Terraform Plan
-      uses: actions/upload-artifact@v3
+      # Updated from retired @v3 (Jan 30, 2025); pin to a reviewed commit SHA in production.
+      uses: actions/upload-artifact@v4
       with:
         name: tfplan
         path: ./tfplan
@@ -806,11 +811,12 @@ terraform-apply:
 - name: Terraform Init
       run:  terraform init
 
-# Download saved plan from artifacts  q
+# Download saved plan from artifacts
 - name: Download Terraform Plan
- uses: actions/download-artifact@v3
-      with:
-        name: tfplan
+  # Updated from retired @v3 (Jan 30, 2025); pin to a reviewed commit SHA in production.
+  uses: actions/download-artifact@v4
+  with:
+    name: tfplan
 ```
 
 - Applies the Terraform plan to the Azure environment.

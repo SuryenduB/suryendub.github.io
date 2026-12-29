@@ -50,6 +50,7 @@ ALLOWED_POST_KEYS = {
     "excerpt_separator",
     "content_id", "pillar", "difficulty", "technologies", "last_reviewed",
     "featured", "series", "series_order", "related_posts",
+    "search_exclude", "noindex",
 }
 IMAGE_FIELDS = ("share-img", "cover-img", "thumbnail-img")
 
@@ -1235,8 +1236,11 @@ class Validator:
         if not isinstance(entries, list) or not entries:
             self.error("searchcorpus.json must be a non-empty list.")
             return
-        if len(entries) < self.lang_posts:
-            self.error(f"searchcorpus.json has {len(entries)} entries for {self.lang_posts} posts.")
+        if len(entries) < sum(
+            1 for info in self.posts.values()
+            if not info.get("front_matter", {}).get("search_exclude")
+        ):
+            self.error(f"searchcorpus.json has {len(entries)} entries for searchable posts.")
         urls = set()
         for entry in entries:
             if not isinstance(entry, dict) or not entry.get("title") or not entry.get("url"):
@@ -1252,6 +1256,11 @@ class Validator:
                 urls.add(urllib.parse.unquote(path).rstrip("/"))
         for rel, info in self.posts.items():
             url_path = "/" + rel[:-len("index.html")]
+            fm = info.get("front_matter", {})
+            if fm.get("search_exclude"):
+                if url_path.rstrip("/") in urls:
+                    self.error(f"searchcorpus.json must exclude post marked search_exclude: {url_path}")
+                continue
             if url_path.rstrip("/") not in urls:
                 self.error(f"searchcorpus.json is missing post: {url_path}")
             if rel not in self.pages and rel != "index.html":
@@ -1324,7 +1333,13 @@ class Validator:
     def validate_json_ld(self) -> None:
         pattern = re.compile(r'<script\s+type="application/ld\+json"\s*>(.*?)</script>', re.DOTALL | re.IGNORECASE)
         for rel, page in sorted(self.pages.items()):
+            fm = self.posts.get(rel, {}).get("front_matter", {})
+            excluded = bool(fm.get("noindex") or fm.get("search_exclude"))
             blocks = pattern.findall(page["raw"])
+            if excluded:
+                if blocks:
+                    self.error(f"{rel}: page marked noindex/search_exclude should not emit JSON-LD.")
+                continue
             if rel != "404.html" and not rel.startswith("page") and not blocks:
                 self.error(f"{rel}: missing JSON-LD structured data.")
             for idx, block in enumerate(blocks, start=1):

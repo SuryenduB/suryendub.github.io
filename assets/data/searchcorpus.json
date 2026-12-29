@@ -1,31 +1,48 @@
 ---
 layout: null
 ---
+{%- assign searchable_posts = site.posts | where_exp: "p", "p.search_exclude != true" -%}
+{%- assign searchable_pages = "" | split: "," -%}
+{%- for p in site.html_pages -%}
+  {%- if p.title and p.title != "{title}" and p.title != "404 - Page not found" and p.url != "/404.html" and p.url != "/" and p.search_exclude != true and p.noindex != true -%}
+    {%- unless p.url contains "/page" -%}
+      {%- assign searchable_pages = searchable_pages | push: p -%}
+    {%- endunless -%}
+  {%- endif -%}
+{%- endfor -%}
 [
-{% for post in site.posts %}
+{%- for post in searchable_posts -%}
+  {%- capture post_headings -%}
+    {%- assign h2_parts = post.content | split: '<h2' -%}
+    {%- for part in h2_parts offset: 1 -%}
+      {%- assign inner = part | split: '</h2>' | first | split: '>' | shift | join: '>' | strip_html | normalize_whitespace -%}
+      {%- if inner != "" and inner != "Table of Contents" %}{{ inner }} | {% endif -%}
+    {%- endfor -%}
+    {%- assign h3_parts = post.content | split: '<h3' -%}
+    {%- for part in h3_parts offset: 1 -%}
+      {%- assign inner = part | split: '</h3>' | first | split: '>' | shift | join: '>' | strip_html | normalize_whitespace -%}
+      {%- if inner != "" %}{{ inner }} | {% endif -%}
+    {%- endfor -%}
+  {%- endcapture %}
   {
     "title": {% if post.title != "" %}{{ post.title | strip_html | jsonify }}{% else %}{{ post.excerpt | strip_html | strip | jsonify }}{% endif %},
-    "desc": {{ post.subtitle | default: post.excerpt | strip_html | normalize_whitespace | truncatewords: 24 | jsonify }},
+    "desc": {{ post.subtitle | default: post.excerpt | strip_html | normalize_whitespace | truncatewords: 28 | jsonify }},
     "category": {{ post.tags | join: ', ' | jsonify }},
+    "headings": {{ post_headings | normalize_whitespace | jsonify }},
+    "body": {{ post.content | strip_html | normalize_whitespace | truncatewords: 400 | jsonify }},
     "url": {{ site.baseurl | append: post.url | jsonify }},
     "date": {{ post.date | date: "%B %e, %Y" | default: "January 1, 1970" | jsonify }}
-  },
-{% endfor %}
-{% assign searchable_pages = "" | split: "," %}
-{% for p in site.html_pages %}
-  {% if p.title and p.title != "{title}" and p.title != "404 - Page not found" and p.url != "/404.html" and p.url != "/" %}
-    {% unless p.url contains "/page" %}
-      {% assign searchable_pages = searchable_pages | push: p %}
-    {% endunless %}
-  {% endif %}
-{% endfor %}
-{% for page in searchable_pages %}
+  }{% if forloop.last == false or searchable_pages.size > 0 %},{% endif %}
+{%- endfor -%}
+{%- for page in searchable_pages -%}
   {
     "title": {% if page.title != "" %}{{ page.title | strip_html | jsonify }}{% else %}{{ page.excerpt | strip_html | strip | jsonify }}{% endif %},
-    "desc": {{ page.share-description | default: page.subtitle | default: page.excerpt | strip_html | normalize_whitespace | truncatewords: 24 | jsonify }},
+    "desc": {{ page.share-description | default: page.subtitle | default: page.excerpt | strip_html | normalize_whitespace | truncatewords: 28 | jsonify }},
     "category": {% if page.tags %}{{ page.tags | join: ', ' | jsonify }}{% else %}"page"{% endif %},
+    "headings": "",
+    "body": {{ page.content | strip_html | normalize_whitespace | truncatewords: 120 | jsonify }},
     "url": {{ site.baseurl | append: page.url | jsonify }},
     "date": {{ page.date | date: "%B %e, %Y" | default: "" | jsonify }}
   }{% unless forloop.last %},{% endunless %}
-{% endfor %}
+{%- endfor %}
 ]

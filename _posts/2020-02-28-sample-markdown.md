@@ -1,14 +1,19 @@
 ---
 layout: post
 title: Sample blog post to learn markdown tips
-subtitle: There's lots to learn!
+subtitle: Archived Beautiful Jekyll theme formatting demo — not an IAM engineering guide.
+share-description: "Archived Beautiful Jekyll theme demonstration page preserved for URL compatibility. Not an IAM engineering guide."
 gh-repo: daattali/beautiful-jekyll
 gh-badge: [star, fork, follow]
 tags: [test]
-comments: true
-mathjax: true
-author: Bill Smith
+comments: false
+search_exclude: true
+noindex: true
+author: Suryendu Bhattacharyya
 ---
+
+{: .box-warning}
+**Archived Theme Demo:** This page is a legacy [Beautiful Jekyll](https://beautifuljekyll.com/) markdown formatting demonstration preserved solely so existing links do not break. It is **not** a Microsoft Entra ID or IAM engineering guide and is excluded from site search and structured-data indexing.
 
 {: .box-success}
 This is a demo post to show you how to write blog posts with markdown.  I strongly encourage you to [take 5 minutes to learn how to write in markdown](https://markdowntutorial.com/) - it'll teach you how to transform regular text into bold/italics/tables/etc.<br/>I also encourage you to look at the [code that created this post](https://raw.githubusercontent.com/daattali/beautiful-jekyll/master/_posts/2020-02-28-sample-markdown.md) to learn some more advanced tips about using markdown in Beautiful Jekyll.
@@ -28,8 +33,7 @@ Here's a table:
 | Seven | Eight | Six |
 | Two | Three | One |
 
-You can use [MathJax](https://www.mathjax.org/) to write LaTeX expressions. For example:
-When \\(a \ne 0\\), there are two solutions to \\(ax^2 + bx + c = 0\\) and they are $$x = {-b \pm \sqrt{b^2-4ac} \over 2a}.$$
+MathJax is disabled on this site because the legacy MathJax CDN endpoint was retired. See the [MathJax documentation](https://www.mathjax.org/) if you need math rendering in your own Jekyll site.
 
 How about a yummy crepe?
 

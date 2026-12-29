@@ -26,6 +26,10 @@ readtime: true
 
 ## Introduction
 
+<div class="box-warning" role="note">
+<strong>Security notice (December 29, 2026):</strong> An earlier version of this article included a hard-coded session cookie placeholder/value, a trial tenant URL, and verbose debug logging that recorded token retrieval state, full API payloads, and raw identity attributes. All sample scripts below have been sanitized to use placeholders and non-sensitive operational logging. <strong>If you previously copied any credential, session cookie, or API token from an earlier revision or your own lab, treat it as potentially exposed and rotate it immediately.</strong> Never log tokens, cookies, <code>Authorization</code> headers, or raw identity attributes to plaintext files.
+</div>
+
 In today's technological landscape, many organizations still rely on legacy systems and applications. For small and medium-sized businesses, the cost of upgrading or replacing these systems with advanced cloud-based solutions can be a challenge. Additionally, these legacy applications often do not meet the SCIM standard for REST API integrations, making it impractical to build a SCIM framework for them.
 
 As an IAM consultant, I frequently encounter the need to integrate legacy applications with cloud-based IAM solutions. This integration is crucial for organizations to leverage the benefits of cloud-based IAM while seamlessly connecting with their existing systems. To address this challenge, the Entra ID PowerShell Connector offers a powerful tool for IAM professionals familiar with Microsoft Identity Manager.
@@ -453,6 +457,10 @@ Powershell is a great tool when it comes to integrating with applications and ha
 
 ## Scripts
 
+<div class="box-warning" role="note">
+<strong>Production security guidance:</strong> Retrieve API tokens from the ECMA2Host encrypted credential store (<code>$PSCredential</code>) or an approved secret vault (for example, Azure Key Vault with Managed Identity / Workload Identity Federation). Do <strong>not</strong> hard-code API keys, bearer tokens, tenant URLs, or session cookies (<code>Cookie: JSESSIONID=...</code>) in connector scripts. Restrict file permissions on any diagnostic log path and emit only operation counts, status codes, and correlation IDs—never PII or credentials.
+</div>
+
 ### Import Script
 
 ```powershell
@@ -526,31 +534,36 @@ function GetTokenFromCredentials {
     param (
       [System.Management.Automation.PSCredential]$Credentials
     )
-     Write-DebugLog "Retrieving TOKEN"
+    if ($null -eq $Credentials) {
+        throw "Connector credential object is required. Configure the API token in ECMA2Host Connectivity settings or retrieve it from an approved vault."
+    }
+    # Never log credential values, token length, or authorization headers.
     $token = $Credentials.GetNetworkCredential().Password
-    Write-DebugLog "TOKEN Retrieval completed"
+    if ([string]::IsNullOrWhiteSpace($token)) {
+        throw "Connector credential secret is empty."
+    }
     return $token
-  }
+}
 
 #endregion
 
 #region SCIM Functions
 
 function Import-OktaProvisionedUsers {
-    param (
-        
-    )
+    param ()
+
+    $baseUrl = "https://<your-tenant-admin>.example.com"
     $Token = GetTokenFromCredentials -Credentials $PSCredential
 
+    # Do NOT add hard-coded session cookies (e.g., JSESSIONID).
     $headers = @{
-        "Accept" = "application/json"
-        "Content-Type" = "application/json"
+        "Accept"        = "application/json"
+        "Content-Type"  = "application/json"
         "Authorization" = "SSWS $Token"
-        "Cookie" = "JSESSIONID=74D0E3DCA57D73E89D7019244B2255D1"
     }
     $results = New-Object System.Collections.Generic.List[PSObject]
 
-    $response = Invoke-RestMethod 'https://trial-8839557-admin.okta.com//api/v1/users?filter=status eq "PROVISIONED"' -Method 'GET' -Headers $headers
+    $response = Invoke-RestMethod "$baseUrl/api/v1/users?filter=status eq `"PROVISIONED`"" -Method 'GET' -Headers $headers
     foreach ($user in $response) {
         $results.Add([PSCustomObject]@{
             "status" = if ($user.status -eq "PROVISIONED") { "Active" } else { "Inactive" }
@@ -580,7 +593,7 @@ function Import-OktaProvisionedUsers {
             
         })
     }
-    $responseDeprovisioned = Invoke-RestMethod 'https://trial-8839557-admin.okta.com//api/v1/users?filter=status eq "DEPROVISIONED"' -Method 'GET' -Headers $headers
+    $responseDeprovisioned = Invoke-RestMethod "$baseUrl/api/v1/users?filter=status eq `"DEPROVISIONED`"" -Method 'GET' -Headers $headers
     foreach ($user in $responseDeprovisioned) {
         $results.Add([PSCustomObject]@{
             "status" = if ($user.status -eq "DEPROVISIONED") { "Inactive" } else { "Active" }
@@ -610,9 +623,8 @@ function Import-OktaProvisionedUsers {
         })
     }
     
-    Write-DebugLog "Imported Users from Okta"
-    $responseJSON = $results | ConvertTo-Json
-    Write-DebugLog "$responseJSON"
+    # Log counts only — never write raw user objects or JSON payloads to disk.
+    Write-DebugLog "Imported $($results.Count) user records from target API"
     $results
 
     
@@ -675,7 +687,8 @@ foreach ($record in $recordsToImport)
             $anchorAttrName = $entrySchema.AnchorAttributes[0].Name
             $value = [string]$record.$columnName
 
-            Write-DebugLog "$columnName with value equal $value"
+            # Do not log raw attribute values (may contain PII).
+            Write-DebugLog "Mapped attribute '$columnName'"
 
 
             if ($columnName -eq $anchorAttrName) {
@@ -800,9 +813,14 @@ function GetTokenFromCredentials {
   param (
     [System.Management.Automation.PSCredential]$Credentials
   )
-  Write-DebugLog "Retrieving TOKEN"
+  if ($null -eq $Credentials) {
+    throw "Connector credential object is required. Configure the API token in ECMA2Host Connectivity settings or retrieve it from an approved vault."
+  }
+  # Never log credential values, token state details, or authorization headers.
   $token = $Credentials.GetNetworkCredential().Password
-  Write-DebugLog "TOKEN Retrieval completed"
+  if ([string]::IsNullOrWhiteSpace($token)) {
+    throw "Connector credential secret is empty."
+  }
   return $token
 }
 
@@ -814,12 +832,13 @@ function Add-OktaProvisionedUser {
     $baseObject
   )
 
+  $baseUrl = "https://<your-tenant-admin>.example.com"
   $headers = New-Object "System.Collections.Generic.Dictionary[[String],[String]]"
   $Token = GetTokenFromCredentials -Credentials $PSCredential
   $headers.Add("Accept", "application/json")
   $headers.Add("Content-Type", "application/json")
   $headers.Add("Authorization", "SSWS $Token")
-  $headers.Add("Cookie", "JSESSIONID=C0B3B05DB3903768410F4B0AD4EC7BE3")
+  # Do NOT hard-code Cookie / JSESSIONID headers.
   
   $body = @"
   {
@@ -872,18 +891,16 @@ function Add-OktaProvisionedUser {
   $body = $body.Replace("CA", $($baseObject.state))
   $body = $body.Replace("94107", $($baseObject.zipCode))
   $body = $body.Replace("US", $($baseObject.countryCode))
-  Write-DebugLog -Message "Body for AddObject:\n $body"
+  # Do not log request bodies containing user PII.
+  Write-DebugLog -Message "Submitting AddObject request"
   
   try {
     [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-    $response = Invoke-RestMethod 'https://trial-8839557-admin.okta.com//api/v1/users?activate=true' -Method 'POST' -Headers $headers -Body $body
-    $response = $response | ConvertTo-Json 
-    Write-DebugLog -Message "Response: $response"
-  
-          
+    Invoke-RestMethod "$baseUrl/api/v1/users?activate=true" -Method 'POST' -Headers $headers -Body $body | Out-Null
+    Write-DebugLog -Message "AddObject completed successfully"
   }
   catch {
-    Write-DebugLog -Message "Error: $_"
+    Write-DebugLog -Message "AddObject failed: $($_.Exception.GetType().Name)"
   }
 
   
@@ -902,37 +919,33 @@ function Update-OktaUser {
     [string]$userId
   )
 
+  $baseUrl = "https://<your-tenant-admin>.example.com"
   $headers = New-Object "System.Collections.Generic.Dictionary[[String],[String]]"
   $token = GetTokenFromCredentials -Credentials $PSCredential
   $headers.Add("Accept", "application/json")
   $headers.Add("Content-Type", "application/json")
   $headers.Add("Authorization", "SSWS $token")
-  $headers.Add("Cookie", "JSESSIONID=D6E791D528C893BC8B32EDDA0FD2A8F7")
+  # Do NOT hard-code Cookie / JSESSIONID headers.
 
   if ($attributeName -eq "status") {
     if ($attributeValue -eq "Active") {
       try {
         [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-        $response = Invoke-RestMethod "https://trial-8839557-admin.okta.com//api/v1/users/$userId/lifecycle/activate?sendEmail=false" -Method 'POST' -Headers $headers
-        $response = $response | ConvertTo-Json 
-        Write-DebugLog -Message "Response: $response"
-        
+        Invoke-RestMethod "$baseUrl/api/v1/users/$userId/lifecycle/activate?sendEmail=false" -Method 'POST' -Headers $headers | Out-Null
+        Write-DebugLog -Message "User activation completed"
       }
       catch {
-        Write-DebugLog -Message "Error: $_"
+        Write-DebugLog -Message "User activation failed: $($_.Exception.GetType().Name)"
       }
-      
     }
     if ($attributeValue -eq "Inactive") {
       try {
         [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-        $response = Invoke-RestMethod "https://trial-8839557-admin.okta.com//api/v1/users/$userId/lifecycle//deactivate?sendEmail=false" -Method 'POST' -Headers $headers
-        $response = $response | ConvertTo-Json 
-        Write-DebugLog -Message "Response: $response"
-        
+        Invoke-RestMethod "$baseUrl/api/v1/users/$userId/lifecycle/deactivate?sendEmail=false" -Method 'POST' -Headers $headers | Out-Null
+        Write-DebugLog -Message "User deactivation completed"
       }
       catch {
-        Write-DebugLog -Message "Error: $_"
+        Write-DebugLog -Message "User deactivation failed: $($_.Exception.GetType().Name)"
       }
     }
   }
@@ -944,16 +957,12 @@ function Update-OktaUser {
     } | ConvertTo-Json
     try {
       [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-      $response = Invoke-RestMethod "https://trial-8839557-admin.okta.com//api/v1/users/$userId" -Method 'POST' -Headers $headers -Body $body
-      $response = $response | ConvertTo-Json 
-      Write-DebugLog -Message "Response: $response"
-  
-        
+      Invoke-RestMethod "$baseUrl/api/v1/users/$userId" -Method 'POST' -Headers $headers -Body $body | Out-Null
+      Write-DebugLog -Message "User attribute update completed for '$attributeName'"
     }
     catch {
-      Write-DebugLog -Message "Error: $_"
+      Write-DebugLog -Message "User attribute update failed for '$attributeName': $($_.Exception.GetType().Name)"
     }
-
   }
   
 
@@ -968,28 +977,22 @@ function Delete-OktaUser {
 
   )
 
+  $baseUrl = "https://<your-tenant-admin>.example.com"
   $headers = New-Object "System.Collections.Generic.Dictionary[[String],[String]]"
   $token = GetTokenFromCredentials -Credentials $PSCredential
   $headers.Add("Accept", "application/json")
   $headers.Add("Content-Type", "application/json")
   $headers.Add("Authorization", "SSWS $token")
-  $headers.Add("Cookie", "JSESSIONID=D6E791D528C893BC8B32EDDA0FD2A8F7")
+  # Do NOT hard-code Cookie / JSESSIONID headers.
 
-
-  
   try {
-    
     [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-    $url = "https://trial-8839557-admin.okta.com//api/v1/users/$userId"
-    Write-DebugLog -Message "URL: $url"
-    $response = Invoke-RestMethod -Uri $url -Method 'DELETE' -Headers $headers
-    $response = $response | ConvertTo-Json 
-    Write-DebugLog -Message "Response: $response"
-
-   
+    $url = "$baseUrl/api/v1/users/$userId"
+    Invoke-RestMethod -Uri $url -Method 'DELETE' -Headers $headers | Out-Null
+    Write-DebugLog -Message "Delete operation completed"
   }
   catch {
-    Write-DebugLog -Message "Error: $_"
+    Write-DebugLog -Message "Delete operation failed: $($_.Exception.GetType().Name)"
   }
 
 
@@ -1025,18 +1028,12 @@ foreach ($entry in $CSEntries) {
   Write-DebugLog -Message "-------------------------------------------------------------------------------------------------------"
     
   foreach ($attributeName in $entry.ChangedAttributeNames) {
-    Write-DebugLog -Message "Attribute: $attributeName"
-    Write-DebugLog -Message "Value: $($entry.AttributeChanges[$attributeName].ValueChanges[0].Value)"
+    # Do not log raw identity attribute values or anchor values.
+    Write-DebugLog -Message "Processing changed attribute: $attributeName"
     $anchorAttributeValue = $entry.AnchorAttributes[0].Value.ToString();
-    Write-DebugLog -Message "Anchor Attribute: $($entry.AnchorAttributes[0].Name)"
-    Write-DebugLog -Message "Anchor Value: $anchorAttributeValue"
     if ($entry.ObjectModificationType -eq 'Replace') {
       Update-OktaUser -attributeName $attributeName -attributeValue $entry.AttributeChanges[$attributeName].ValueChanges[0].Value -userId $anchorAttributeValue
-
-
     }
-    
-    
   }
  
   Write-DebugLog -Message "Processing object $($entry.Identifier). ObjectModificationType $($entry.ObjectModificationType)"
@@ -1053,12 +1050,8 @@ foreach ($entry in $CSEntries) {
     
 
     foreach ($attribute in $entry.ChangedAttributeNames) {
-      
-      $value = Get-CSEntryChangeValue -CSEntryChange $entry -AttributeName $attribute
-      Write-DebugLog -Message " Changed Attribute Value is : $value"
-      
-      
-
+      # Avoid logging raw changed attribute values (may contain PII).
+      Write-DebugLog -Message "Queued changed attribute '$attribute'"
     }
   }
 
@@ -1107,11 +1100,10 @@ foreach ($entry in $CSEntries) {
       }
       
       
-      foreach ($property in $baseObject.PSObject.Properties) {
-        Write-DebugLog -Message "Added $($property.Name) with value $($property.Value)"
-      }
+      # Avoid logging raw property values or identity attributes.
+      Write-DebugLog -Message "Prepared $($baseObject.PSObject.Properties.Count) attributes for export"
       if ($entry.ObjectModificationType -eq 'Add') {
-        Write-DebugLog -Message "Adding user to OKTA with Email $($baseObject.Email) and DisplayName $($baseObject.DisplayName) and UserName $($baseObject.UserName) and AzureObjectID $($baseObject.AzureObjectID)"
+        Write-DebugLog -Message "Adding user object to target API"
         Add-OktaProvisionedUser -baseObject $baseObject
       }
 
@@ -1123,7 +1115,7 @@ foreach ($entry in $CSEntries) {
   else {
     $anchorAttributeName = $entry.AnchorAttributes[0].Name;
     $anchorAttributeValue = $entry.AnchorAttributes[0].Value.ToString();
-    Write-DebugLog -Message "Delete the object with attribute '$($anchorAttributeName)' equals '$($anchorAttributeValue)'"
+    Write-DebugLog -Message "Deleting target object using anchor attribute '$anchorAttributeName'"
     Delete-OktaUser -userId $anchorAttributeValue
   }
 

@@ -6,11 +6,37 @@ cover-img: /assets/img/RoleActivationLogo.png.jpg
 thumbnail-img: /assets/img/RoleActivationLogo.png.jpg
 share-img: /assets/img/RoleActivationLogo.png.jpg
 tags: [ IAM, IGA , PIM, ENTRA, ENTRAID]
+last_reviewed: 2026-12-29
 readtime: true
 
 ---
 
+<div class="box-note" role="note">
+<strong>Review note (December 29, 2026):</strong> Verified prerequisites, emergency-access guidance, pilot scope, validation, rollback, and escalation steps for Microsoft Entra Privileged Identity Management (PIM) with Conditional Access authentication context. This is a privileged-access change; follow your organization's change-management process and do <strong>not</strong> execute directly on Global Administrator without testing first.
+</div>
+
 One of the most common Privileged Identity Management (PIM) requirements is the ability to require sign-in every time a user activates a role membership and depending on the role permissions have a different level of secure authentication methods, like phishing-resistant security keys, passkeys or biometrics. In this article, we will show how you can configure Entra ID PIM to require sign-in every time a user activates a role membership.
+
+## Audience and Safety Boundaries
+
+- **Intended audience:** Entra ID / IAM Administrators and Identity Governance Engineers with change-management approval.
+- **Not intended for:** Service Desk L1 / general helpdesk staff. If a user cannot activate an eligible role, collect the correlation ID and timestamp from Entra ID Sign-in logs and escalate to IAM / Privileged Access On-Call rather than weakening the Conditional Access policy.
+
+## Prerequisites
+
+- **Licensing:** Microsoft Entra ID P2 (or Microsoft Entra ID Governance) for PIM role settings; Conditional Access requires Microsoft Entra ID P1 (included in P2).
+- **Administrator roles:** **Privileged Role Administrator** (or Global Administrator) to edit PIM role settings, and **Conditional Access Administrator** (or Security Administrator) to create Authentication Contexts and Conditional Access policies.
+- **Eligible role assignments:** At least one test account with an eligible assignment to a low-blast-radius role (such as **Application Administrator**) before targeting Tier 0 roles.
+- **Registered authentication methods:** Confirm pilot users already have compliant MFA or phishing-resistant methods registered so enforcement does not block legitimate activations.
+- **Emergency-access (break-glass) exclusion:** Ensure cloud-only emergency-access accounts are explicitly excluded from the Conditional Access policy and monitored via sign-in alerts. Never apply interactive re-authentication constraints to your break-glass accounts.
+
+## Pilot Scope
+
+Before applying this control to all privileged roles:
+
+1. Start with a single non-production test account and a single non-Global-Admin eligible role (for example, **Application Administrator**).
+2. Create the Conditional Access policy in **Report-only** mode first, or scope it strictly to a pilot security group.
+3. Validate interactive sign-in prompts across desktop browser sessions and mobile Authenticator flows before expanding to Tier 0 roles.
 
 ## Concepts
 
@@ -85,6 +111,34 @@ When an admin activates the role membership for the role with the authentication
   <source src="/assets/img/RoleActivation8%20(1).mp4" type="video/mp4">
 </video>
 </center>
+
+## Validation
+
+After enabling the policy for the pilot group:
+
+1. Open a fresh private/incognito browser session and sign in as the pilot eligible user.
+2. Navigate to **Microsoft Entra admin center > Identity governance > Privileged Identity Management > My roles** and activate the eligible role.
+3. Confirm an interactive re-authentication prompt is presented before activation succeeds.
+4. Open **Monitoring & health > Sign-in logs** (filter by the pilot user) and verify:
+   - The **Conditional Access** tab shows the policy status as **Success** (or **Report-only: Success** during testing).
+   - The **Authentication Details** tab shows a fresh authentication performed at activation time.
+5. Open **PIM > Audit history** and confirm the role activation event matches the sign-in timestamp.
+
+## Rollback
+
+If legitimate administrators are blocked from activating eligible roles:
+
+1. **Immediate mitigation:** In **Protection > Conditional Access > Policies**, select the `Tier 0 Role Activation` policy and set **Enable policy** to **Off** (or move it back to **Report-only**), then save.
+2. **Role setting rollback (if needed):** In **Privileged Identity Management > Microsoft Entra roles > Roles > [Role] > Settings > Edit**, change **On activation, require Microsoft Entra ID Conditional Access authentication context** back to disabled/unselected and click **Update**.
+3. Verify affected pilot users can activate the role again, then review **Sign-in logs** before re-enabling.
+
+## Escalation
+
+Escalate to the **Privileged Role Administrator / IAM On-Call** team if:
+
+- A user hits repeated block errors (for example `AADSTS53003` or `AADSTS50076`) even after registering a compliant authentication method.
+- The Conditional Access policy fails to evaluate in **Report-only** logs.
+- Emergency-access (break-glass) credentials are required to restore administrative access.
 
 ## Summary
 

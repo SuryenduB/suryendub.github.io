@@ -1,26 +1,42 @@
 {% if site.commentbox %}
     {%- comment -%}
       Local override of the pinned Beautiful Jekyll include: guard the widget
-      bootstrap so privacy blockers or CDN failures degrade without a runtime error.
+      bootstrap so privacy blockers, CDN failures, or third-party empty-thread
+      responses degrade without obscuring first-party runtime errors.
     {%- endcomment -%}
-    <div class="commentbox"></div>
-    <script src="https://unpkg.com/commentbox.io/dist/commentBox.min.js"></script>
+    <div class="commentbox" data-third-party="commentbox"></div>
+    <script async src="https://unpkg.com/commentbox.io/dist/commentBox.min.js" onerror="window.__commentboxUnavailable=true"></script>
     <script>
-      if (typeof window.commentBox === 'function') {
-        window.commentBox('{{ site.commentbox }}');
-        /* CommentBox injects an untitled iframe; give it an accessible name. */
-        var labelCommentFrames = function () {
-          document.querySelectorAll('iframe[src*="commentbox.io"]').forEach(function (frame) {
-            if (!frame.getAttribute('title') && !frame.getAttribute('aria-label')) {
-              frame.setAttribute('title', 'CommentBox discussion');
-            }
-          });
+      (function () {
+        var initCommentBox = function () {
+          if (window.__commentboxUnavailable || typeof window.commentBox !== 'function') {
+            return;
+          }
+          try {
+            window.commentBox('{{ site.commentbox }}');
+          } catch (err) {
+            return;
+          }
+          /* CommentBox injects an untitled iframe; give it an accessible name. */
+          var labelCommentFrames = function () {
+            document.querySelectorAll('iframe[src*="commentbox.io"]').forEach(function (frame) {
+              if (!frame.getAttribute('title') && !frame.getAttribute('aria-label')) {
+                frame.setAttribute('title', 'CommentBox discussion');
+              }
+            });
+          };
+          labelCommentFrames();
+          if (typeof MutationObserver === 'function') {
+            new MutationObserver(labelCommentFrames)
+              .observe(document.documentElement, { childList: true, subtree: true });
+          }
         };
-        labelCommentFrames();
-        if (typeof MutationObserver === 'function') {
-          new MutationObserver(labelCommentFrames)
-            .observe(document.documentElement, { childList: true, subtree: true });
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', initCommentBox);
+        } else {
+          initCommentBox();
         }
-      }
+        window.addEventListener('load', initCommentBox);
+      })();
     </script>
 {% endif %}

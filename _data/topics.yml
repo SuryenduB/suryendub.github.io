@@ -2,6 +2,17 @@
 # into four engineering pillars and six content clusters.
 # Historical post tags and /tags/#... anchors remain completely unchanged.
 
+# Canonical display labels for fragmented legacy tag casing/variants.
+# Original /tags/#... anchor IDs and URLs are always preserved.
+tag_aliases:
+  "Powershell": "PowerShell"
+  "Oauth": "OAuth"
+  "ENTRAID": "Entra ID"
+  "EntraID": "Entra ID"
+  "MicrosoftEntra": "Microsoft Entra"
+  "Azure security": "Azure Security"
+  "Dynamic groups": "Dynamic Groups"
+
 pillars:
   - id: "identity-architecture"
     number: "01"

@@ -1,7 +1,9 @@
 {%- comment -%}
   Structured data (JSON-LD) for WebSite, Person, BlogPosting, WebPage, and BreadcrumbList.
   All dynamic strings pass through `jsonify` so quotes/backslashes always remain valid JSON.
+  Pages marked `noindex: true` or `search_exclude: true` are omitted from structured data.
 {%- endcomment -%}
+{% unless page.noindex == true or page.search_exclude == true %}
 {% assign canonical_url = page.url | absolute_url | strip_index %}
 {% if page.id %}{% assign canonical_url = page.url | absolute_url %}{% endif %}
 {% assign author_name = page.author | default: site.author | strip_html %}
@@ -157,3 +159,4 @@
 }
 </script>
 {% endif %}
+{% endunless %}
