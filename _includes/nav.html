@@ -52,9 +52,13 @@
         </li>
       {%- endif -%}
       <li class="nav-item nav-theme-item">
-        <button type="button" class="nav-link nav-theme-toggle" id="nav-theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode" aria-pressed="false">
-          <span class="fa fa-moon nav-theme-icon nav-theme-icon--moon" aria-hidden="true"></span>
-          <span class="fa fa-sun nav-theme-icon nav-theme-icon--sun" aria-hidden="true"></span>
+        <button type="button" class="nav-link nav-theme-toggle" id="nav-theme-toggle" role="switch" aria-checked="false" aria-label="Dark mode" title="Switch to dark mode">
+          <span class="nav-theme-switch" aria-hidden="true">
+            <span class="nav-theme-thumb">
+              <span class="fa fa-sun nav-theme-icon nav-theme-icon--sun"></span>
+              <span class="fa fa-moon nav-theme-icon nav-theme-icon--moon"></span>
+            </span>
+          </span>
           <span class="nav-theme-label">Dark mode</span>
         </button>
       </li>

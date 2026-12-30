@@ -949,12 +949,12 @@
     if (themeToggleBtn) {
       var isDark = theme === 'dark';
       var nextLabel = isDark ? 'Switch to light mode' : 'Switch to dark mode';
-      themeToggleBtn.setAttribute('aria-label', nextLabel);
+      themeToggleBtn.setAttribute('aria-label', 'Dark mode');
       themeToggleBtn.setAttribute('title', nextLabel);
-      themeToggleBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+      themeToggleBtn.setAttribute('aria-checked', isDark ? 'true' : 'false');
       var labelSpan = themeToggleBtn.querySelector('.nav-theme-label');
       if (labelSpan) {
-        labelSpan.textContent = isDark ? 'Light mode' : 'Dark mode';
+        labelSpan.textContent = 'Dark mode';
       }
     }
   }
