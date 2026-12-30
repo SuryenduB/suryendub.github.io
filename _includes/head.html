@@ -65,6 +65,25 @@
   <meta name="theme-color" content="{{ site.mobile-theme-col }}">
   {% endif %}
 
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('mim-theme');
+        var theme = (stored === 'dark' || stored === 'light')
+          ? stored
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.style.colorScheme = theme;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta && theme === 'dark') {
+          meta.setAttribute('content', '#0f1724');
+        }
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+
   {% if site.keywords %}
   <meta name="keywords" content="{{ site.keywords }}">
   {% endif %}
