@@ -8,41 +8,41 @@ layout: base
     {% assign is_first_page = false %}
   {% endif %}
 
-  <div class="container-md">
-    {% if is_first_page %}
-      {% include homepage/intro.html %}
-    {% else %}
+  {% if is_first_page %}
+    {% include homepage/intro.html %}
+  {% else %}
+    <div class="container-md">
       <header class="archive-header">
         <p class="section-eyebrow">Engineering archive</p>
         <h1 id="page-title">All articles &mdash; Page {{ paginator.page }} of {{ paginator.total_pages }}</h1>
         <p class="archive-lead">Chronological index of every article on MIM And Beyond, including Microsoft identity guides and cloud/AWS lab walkthroughs. For curated starting points, browse <a href="{{ '/guides/' | relative_url }}">Engineering Guides</a> and <a href="{{ '/topics/' | relative_url }}">Topics</a>.</p>
       </header>
+    </div>
+  {% endif %}
+
+  <div class="container-md home-feed-section">
+    {% include homepage/feed.html is_first_page=is_first_page %}
+
+    {% if paginator.total_pages > 1 %}
+    <nav class="pagination-nav" aria-label="Blog pagination">
+      {% if paginator.previous_page %}
+      <a class="pagination-link prev" href="{{ paginator.previous_page_path | relative_url }}" rel="prev"><span aria-hidden="true">&larr;</span> Newer posts</a>
+      {% else %}
+      <span class="pagination-spacer" aria-hidden="true"></span>
+      {% endif %}
+      <span class="pagination-status">Page {{ paginator.page }} of {{ paginator.total_pages }}</span>
+      {% if paginator.next_page %}
+      <a class="pagination-link next" href="{{ paginator.next_page_path | relative_url }}" rel="next">Older posts <span aria-hidden="true">&rarr;</span></a>
+      {% else %}
+      <span class="pagination-spacer" aria-hidden="true"></span>
+      {% endif %}
+    </nav>
     {% endif %}
   </div>
 
-  <div class="container-md home-columns">
-    <div class="home-feed-col">
-      {% include homepage/feed.html is_first_page=is_first_page %}
-
-      {% if paginator.total_pages > 1 %}
-      <nav class="pagination-nav" aria-label="Blog pagination">
-        {% if paginator.previous_page %}
-        <a class="pagination-link prev" href="{{ paginator.previous_page_path | relative_url }}" rel="prev"><span aria-hidden="true">&larr;</span> Newer posts</a>
-        {% else %}
-        <span class="pagination-spacer" aria-hidden="true"></span>
-        {% endif %}
-        <span class="pagination-status">Page {{ paginator.page }} of {{ paginator.total_pages }}</span>
-        {% if paginator.next_page %}
-        <a class="pagination-link next" href="{{ paginator.next_page_path | relative_url }}" rel="next">Older posts <span aria-hidden="true">&rarr;</span></a>
-        {% else %}
-        <span class="pagination-spacer" aria-hidden="true"></span>
-        {% endif %}
-      </nav>
-      {% endif %}
-    </div>
-
+  {% if is_first_page %}
     {% include homepage/discovery.html %}
-  </div>
+  {% endif %}
 
   <div class="container-md">
     {% include ads.html slot=site.ads.page_in_article_slot layout="in-article" format="fluid" align="center" %}

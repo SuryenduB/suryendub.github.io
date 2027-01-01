@@ -1,39 +1,13 @@
-{% assign date_format = site.date_format | default: "%B %-d, %Y" %}
 {% assign excluded_urls = site.data.featured.excluded_from_curated | default: "" %}
-{% assign featured_post = site.posts | where: "url", site.data.featured.primary.url | first %}
 
-<aside class="home-sidebar" aria-label="Discover MIM And Beyond">
-  {% if featured_post %}
-  <section class="sidebar-section" aria-labelledby="sidebar-featured-heading">
-    <h2 class="sidebar-heading" id="sidebar-featured-heading">Featured guide</h2>
-    <h3 class="sidebar-featured-title">
-      <a href="{{ featured_post.url | relative_url }}" data-track="featured-article" data-placement="home-sidebar">{{ featured_post.title | strip_html }}</a>
-    </h3>
-    <p class="sidebar-featured-desc">{{ site.data.featured.primary.summary | default: featured_post.subtitle | strip_html | normalize_whitespace | escape }}</p>
-    <a class="sidebar-more" href="{{ featured_post.url | relative_url }}" data-track="featured-article" data-placement="home-sidebar-cta">Read the guide <span aria-hidden="true">&rarr;</span></a>
-  </section>
-  {% endif %}
+<section class="home-topics-band" aria-labelledby="home-topics-heading">
+  <div class="container-md">
+    <div class="feed-header">
+      <h2 id="home-topics-heading">Explore by topic</h2>
+      <a class="feed-all-link" href="{{ '/topics/' | relative_url }}">View all topics <span aria-hidden="true">&rarr;</span></a>
+    </div>
 
-  <section class="sidebar-section" aria-labelledby="sidebar-start-heading">
-    <h2 class="sidebar-heading" id="sidebar-start-heading">Start here</h2>
-    <ol class="sidebar-list sidebar-guides" role="list">
-      {% for entry in site.data.featured.essential %}
-        {% assign gpost = site.posts | where: "url", entry.url | first %}
-        {% if gpost %}
-          {% assign gcluster = site.data.topics.clusters | where: "id", entry.cluster | first %}
-          <li class="sidebar-guide">
-            {% if gcluster %}<span class="sidebar-guide-topic">{{ gcluster.short_title }}</span>{% endif %}
-            <a class="sidebar-link" href="{{ gpost.url | relative_url }}" data-track="featured-article" data-placement="home-sidebar-guides">{{ entry.short_title | default: gpost.title | strip_html | escape }}</a>
-          </li>
-        {% endif %}
-      {% endfor %}
-    </ol>
-    <a class="sidebar-more" href="{{ '/guides/' | relative_url }}">All engineering guides <span aria-hidden="true">&rarr;</span></a>
-  </section>
-
-  <section class="sidebar-section" aria-labelledby="sidebar-topics-heading">
-    <h2 class="sidebar-heading" id="sidebar-topics-heading">Topics</h2>
-    <ul class="sidebar-list sidebar-topics" role="list">
+    <ul class="topic-cards-grid list-unstyled" role="list">
       {% for cluster in site.data.topics.clusters %}
         {% assign match_count = 0 %}
         {% for post in site.posts %}
@@ -57,41 +31,80 @@
           {% endunless %}
         {% endfor %}
         {% if match_count > 0 %}
-        <li>
-          <a class="sidebar-link sidebar-count-link" href="{{ '/topics/' | relative_url }}#{{ cluster.id }}" data-track="topic" data-topic-id="{{ cluster.id }}" data-placement="home-sidebar">
-            <span>{{ cluster.short_title }}</span>
-            <span class="sidebar-count">{{ match_count }}<span class="sr-only"> articles</span></span>
-          </a>
+        <li class="topic-card">
+          <div class="topic-card-top">
+            <span class="topic-card-badge" aria-hidden="true">
+              <i class="{{ cluster.icon | default: 'fa-solid fa-layer-group' }}"></i>
+            </span>
+            <span class="topic-card-count">{{ match_count }} articles</span>
+          </div>
+          <h3 class="topic-card-title">
+            <a href="{{ '/topics/' | relative_url }}#{{ cluster.id }}" data-track="topic" data-topic-id="{{ cluster.id }}" data-placement="home-topics">{{ cluster.short_title }}</a>
+          </h3>
+          {% if cluster.description %}
+          <p class="topic-card-desc">{{ cluster.description }}</p>
+          {% endif %}
+          <a class="topic-card-cta" href="{{ '/topics/' | relative_url }}#{{ cluster.id }}" data-track="topic" data-topic-id="{{ cluster.id }}" data-placement="home-topics-cta">Explore topic <span aria-hidden="true">&rarr;</span></a>
         </li>
         {% endif %}
       {% endfor %}
     </ul>
-    <a class="sidebar-more" href="{{ '/topics/' | relative_url }}">All topics <span aria-hidden="true">&rarr;</span></a>
-  </section>
+  </div>
+</section>
 
-  <section class="sidebar-section" aria-labelledby="sidebar-archive-heading">
-    <h2 class="sidebar-heading" id="sidebar-archive-heading">Archive</h2>
-    {% assign archive_posts = "" | split: "," %}
-    {% for post in site.posts %}
-      {% unless excluded_urls contains post.url %}
-        {% assign archive_posts = archive_posts | push: post %}
-      {% endunless %}
-    {% endfor %}
-    {% assign year_groups = archive_posts | group_by_exp: "post", "post.date | date: '%Y'" %}
-    <ul class="sidebar-list sidebar-years" role="list">
-      {% for year in year_groups %}
-      <li>
-        <a class="sidebar-link sidebar-count-link" href="{{ '/guides/' | relative_url }}#archive-{{ year.name }}">
-          <span>{{ year.name }}</span>
-          <span class="sidebar-count">{{ year.items.size }}<span class="sr-only"> articles</span></span>
-        </a>
-      </li>
+<section class="home-essentials-band" aria-labelledby="home-essentials-heading">
+  <div class="container-md">
+    <div class="feed-header">
+      <h2 id="home-essentials-heading">Start here</h2>
+      <a class="feed-all-link" href="{{ '/guides/' | relative_url }}">All engineering guides <span aria-hidden="true">&rarr;</span></a>
+    </div>
+
+    <ol class="essentials-grid list-unstyled" role="list">
+      {% for entry in site.data.featured.essential %}
+        {% assign gpost = site.posts | where: "url", entry.url | first %}
+        {% if gpost %}
+          {% assign gcluster = site.data.topics.clusters | where: "id", entry.cluster | first %}
+          <li class="essential-card">
+            {% if gcluster %}<span class="essential-eyebrow">{{ gcluster.short_title }}</span>{% endif %}
+            <h3 class="essential-title">
+              <a href="{{ gpost.url | relative_url }}" data-track="featured-article" data-placement="home-essentials">{{ entry.short_title | default: gpost.title | strip_html | escape }}</a>
+            </h3>
+            {% if entry.summary %}
+            <p class="essential-desc">{{ entry.summary | escape }}</p>
+            {% endif %}
+          </li>
+        {% endif %}
       {% endfor %}
-    </ul>
-    <p class="sidebar-links">
-      <a class="sidebar-more" href="{{ '/guides/' | relative_url }}">Chronological archive</a>
-      <a class="sidebar-more" href="{{ '/tags/' | relative_url }}">Tag index</a>
-      <a class="sidebar-more" href="{{ '/feed.xml' | relative_url }}" data-track="rss" data-placement="home-sidebar">RSS</a>
-    </p>
-  </section>
-</aside>
+    </ol>
+  </div>
+</section>
+
+<section class="home-about-band" aria-labelledby="home-about-heading">
+  <div class="container-md">
+    <div class="home-about-grid">
+      <div class="home-about-left">
+        <p class="hero-eyebrow"><span class="eyebrow-dash" aria-hidden="true"></span>About {{ site.title }}</p>
+        <h2 id="home-about-heading" class="home-about-title">Practical identity engineering, documented.</h2>
+      </div>
+      <div class="home-about-right">
+        <p class="home-about-desc">Real-world architecture, implementation, and troubleshooting notes for Microsoft Entra ID, Active Directory, Microsoft Identity Manager (MIM), PowerShell automation, and cloud security &mdash; written from production work by {{ site.author }}.</p>
+        <div class="home-about-meta">
+          {% if site.avatar %}
+          <img class="home-intro-avatar" src="{{ site.avatar | relative_url }}" alt="" aria-hidden="true" width="36" height="36" loading="lazy" decoding="async">
+          {% endif %}
+          <a class="home-about-link" href="{{ '/aboutme/' | relative_url }}">More about the author <span aria-hidden="true">&rarr;</span></a>
+          <span class="meta-sep" aria-hidden="true">&middot;</span>
+          {% if site.social-network-links.github %}
+          <a class="home-about-social" href="https://github.com/{{ site.social-network-links.github }}" data-track="github" data-placement="home-about">GitHub</a>
+          <span class="meta-sep" aria-hidden="true">&middot;</span>
+          {% endif %}
+          {% if site.social-network-links.linkedin %}
+          <a class="home-about-social" href="https://www.linkedin.com/in/{{ site.social-network-links.linkedin }}/" data-track="linkedin" data-placement="home-about">LinkedIn</a>
+          <span class="meta-sep" aria-hidden="true">&middot;</span>
+          {% endif %}
+          <a class="home-about-social" href="{{ '/feed.xml' | relative_url }}" data-track="rss" data-placement="home-about">RSS</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

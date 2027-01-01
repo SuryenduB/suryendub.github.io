@@ -1,20 +1,72 @@
-<header class="home-intro">
-  <h1 id="home-title">Microsoft Identity Engineering, Governance &amp; Automation</h1>
-  <p class="home-intro-lead">Practical architecture, implementation, and troubleshooting guides for Microsoft Entra ID, Active Directory, Microsoft Identity Manager (MIM), PowerShell automation, and cloud security.</p>
-  <p class="home-intro-byline">
-    {% if site.avatar %}
-    <img class="home-intro-avatar" src="{{ site.avatar | relative_url }}" alt="" aria-hidden="true" width="36" height="36" loading="lazy" decoding="async">
+{% assign date_format = site.date_format | default: "%B %-d, %Y" %}
+{% assign featured_post = site.posts | where: "url", site.data.featured.primary.url | first %}
+{% assign hero_thumb = "" %}
+{% if featured_post %}
+  {% if featured_post.cover-img %}
+    {% capture hero_thumb %}{% include first-image.html images=featured_post.cover-img %}{% endcapture %}
+  {% elsif featured_post.thumbnail-img %}
+    {% assign hero_thumb = featured_post.thumbnail-img %}
+  {% endif %}
+  {% assign hero_thumb = hero_thumb | strip %}
+  {% capture hero_minutes %}{% include read-time.html post=featured_post %}{% endcapture %}
+  {% assign hero_minutes = hero_minutes | strip %}
+{% endif %}
+
+<header class="home-hero" aria-labelledby="home-title">
+  <div class="container-md">
+    <div class="home-hero-grid">
+      <div class="home-hero-copy">
+        <p class="hero-eyebrow"><span class="eyebrow-dash" aria-hidden="true"></span>Featured guide</p>
+        {% if featured_post %}
+          <h1 id="home-title" class="home-hero-title">{{ featured_post.title | strip_html }}</h1>
+          <p class="home-hero-lead">{{ site.data.featured.primary.summary | default: featured_post.subtitle | strip_html | normalize_whitespace | escape }}</p>
+          <p class="home-hero-meta">
+            <strong>{{ featured_post.author | default: site.author | strip_html }}</strong>
+            <span class="meta-sep" aria-hidden="true">&middot;</span>
+            <time datetime="{{ featured_post.date | date_to_xmlschema }}">{{ featured_post.date | date: date_format }}</time>
+            <span class="meta-sep" aria-hidden="true">&middot;</span>
+            <span>{{ hero_minutes }} min read</span>
+          </p>
+          <div class="home-hero-actions">
+            <a class="btn-hero-primary" href="{{ featured_post.url | relative_url }}" data-track="featured-article" data-placement="home-hero">Read article <span aria-hidden="true">&rarr;</span></a>
+            <a class="btn-hero-secondary" href="{{ '/guides/' | relative_url }}">All guides <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        {% else %}
+          <h1 id="home-title" class="home-hero-title">Microsoft Identity Engineering, Governance &amp; Automation</h1>
+          <p class="home-hero-lead">Practical architecture, implementation, and troubleshooting guides for Microsoft Entra ID, Active Directory, Microsoft Identity Manager (MIM), PowerShell automation, and cloud security.</p>
+          <div class="home-hero-actions">
+            <a class="btn-hero-primary" href="{{ '/guides/' | relative_url }}">Browse guides <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        {% endif %}
+      </div>
+
+      {% if featured_post and hero_thumb != "" %}
+        {% assign hero_meta = site.data.image_metadata[hero_thumb] %}
+        <a class="home-hero-media" href="{{ featured_post.url | relative_url }}" tabindex="-1" aria-hidden="true" data-track="featured-article" data-placement="home-hero-media">
+          <picture>
+            {% if hero_meta.webp %}<source srcset="{{ hero_meta.webp | relative_url }}" type="image/webp">{% endif %}
+            <img src="{{ hero_thumb | relative_url }}" alt="" loading="lazy" decoding="async"{% if hero_meta.width %} width="{{ hero_meta.width }}" height="{{ hero_meta.height }}"{% endif %}>
+          </picture>
+        </a>
+      {% endif %}
+    </div>
+
+    {% if site.data.topics.pillars %}
+    <nav class="hero-pillars-strip" aria-label="Engineering pillars">
+      <div class="hero-pillars-track" aria-hidden="true"></div>
+      <ul class="hero-pillars-list list-unstyled" role="list">
+        {% for pillar in site.data.topics.pillars %}
+          {% assign pillar_cluster = site.data.topics.clusters | where: "pillar", pillar.id | first %}
+          <li class="hero-pillar-item">
+            <a class="hero-pillar-link" href="{{ '/topics/' | relative_url }}#{% if pillar_cluster %}{{ pillar_cluster.id }}{% else %}{{ pillar.id }}{% endif %}" data-track="pillar" data-topic-id="{{ pillar.id }}" data-placement="home-hero-strip">
+              <span class="hero-pillar-dot" aria-hidden="true"></span>
+              <span class="hero-pillar-num">{{ pillar.number }}</span>
+              <span class="hero-pillar-name">{{ pillar.title }}</span>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </nav>
     {% endif %}
-    <span>By <a href="{{ '/aboutme/' | relative_url }}">{{ site.author }}</a>, technical consultant</span>
-    <span class="meta-sep" aria-hidden="true">&middot;</span>
-    {% if site.social-network-links.github %}
-    <a href="https://github.com/{{ site.social-network-links.github }}" data-track="github" data-placement="home-intro">GitHub</a>
-    <span class="meta-sep" aria-hidden="true">&middot;</span>
-    {% endif %}
-    {% if site.social-network-links.linkedin %}
-    <a href="https://www.linkedin.com/in/{{ site.social-network-links.linkedin }}/" data-track="linkedin" data-placement="home-intro">LinkedIn</a>
-    <span class="meta-sep" aria-hidden="true">&middot;</span>
-    {% endif %}
-    <a href="{{ '/feed.xml' | relative_url }}" data-track="rss" data-placement="home-intro">RSS</a>
-  </p>
+  </div>
 </header>
