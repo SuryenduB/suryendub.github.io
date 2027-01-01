@@ -25,46 +25,21 @@ share-description: "About Suryendu Bhattacharyya — Identity & Access Managemen
   <article class="about-role">
     <div class="about-role-header">
       <div>
-        <h3>Swiss Krono Group</h3>
-        <p class="about-role-title">Identity Management System Administrator</p>
+        <h3>Identity &amp; Access Management Engineer</h3>
+        <p class="about-role-title">Enterprise identity, governance &amp; automation · 3 roles, one continuous track</p>
       </div>
-      <p class="about-role-meta">2024 – Present · Berlin, Germany</p>
+      <p class="about-role-meta">2022 – Present · Berlin, Germany &amp; Hyderabad, India</p>
     </div>
     <ul>
       <li>Own Microsoft Entra ID for a 10,000-user tenant: user and group lifecycle, app access and role assignments, Conditional Access policies, passkeys, and passwordless MFA for high-risk roles.</li>
       <li>Architected and automated Entra Privileged Identity Management (PIM) governance: removed 85% of standing privileged access with just-in-time activation, multi-stage approval workflows, and automated PIM lifecycle reporting and audit trails via Microsoft Graph and PowerShell.</li>
       <li>Designed and deployed HR-driven SCIM provisioning for "Day 1" readiness, cutting average onboarding from 3–5 days to 45 minutes, alongside real-time offboarding workflows triggered by HR termination events.</li>
       <li>Built B2B guest lifecycle management with Azure Automation and Logic Apps integrated with Jira, reducing dormant guest accounts by 54% in the initial cleanup and cutting monthly administration from 80 to 5 hours.</li>
+      <li>Kept hybrid identity running through Exchange and directory migrations by reworking Microsoft Identity Manager (MIM) attribute flows, delivering zero critical incidents and minimising user-impact issues.</li>
+      <li>Built real-time identity monitoring and alerting with Azure Monitor and KQL, improving security-audit response speed by 70%, and automated Azure AD Security Benchmark baselines with Terraform to cut setup time by 80%.</li>
       <li>Deployed VM Applications across an Azure Arc-managed server fleet with Terraform, and implemented Windows hardening and endpoint security configurations with Microsoft Intune.</li>
     </ul>
-  </article>
-
-  <article class="about-role">
-    <div class="about-role-header">
-      <div>
-        <h3>HelloFresh</h3>
-        <p class="about-role-title">IT Support Engineer (IAM)</p>
-      </div>
-      <p class="about-role-meta">2023 – 2024 · Berlin, Germany</p>
-    </div>
-    <ul>
-      <li>Managed and reworked Microsoft Identity Manager (MIM) attribute flows to keep identity services running smoothly through migrations and minimize user-impact incidents.</li>
-      <li>Built real-time identity monitoring and alerting with Azure Monitor and KQL, improving security-audit response speed by 70%.</li>
-    </ul>
-  </article>
-
-  <article class="about-role">
-    <div class="about-role-header">
-      <div>
-        <h3>Microsoft</h3>
-        <p class="about-role-title">Cybersecurity Consultant</p>
-      </div>
-      <p class="about-role-meta">2022 – 2023 · Hyderabad, India</p>
-    </div>
-    <ul>
-      <li>Automated Azure AD Security Benchmark deployments with Terraform, reducing setup time by 80% and standardizing secure baselines across tenants.</li>
-      <li>Reworked MIM attribute flows to support an Exchange migration with zero critical incidents.</li>
-    </ul>
+    <p class="about-role-note">Employer names are intentionally omitted from this public page; the full history is on LinkedIn.</p>
   </article>
 </div>
 

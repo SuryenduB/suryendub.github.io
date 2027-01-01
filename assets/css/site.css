@@ -2973,6 +2973,15 @@ a.tag-chip:focus {
   line-height: 1.6;
 }
 
+.page-content .about-role-note {
+  margin: 0.9rem 0 0;
+  color: var(--site-muted);
+  font-family: var(--site-ui-font);
+  font-size: 0.8rem;
+  font-style: italic;
+  line-height: 1.55;
+}
+
 .about-skills-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
