@@ -2917,6 +2917,99 @@ a.tag-chip:focus {
   }
 }
 
+.about-experience {
+  display: grid;
+  gap: 1.15rem;
+  margin: 1rem 0 2rem;
+}
+
+.about-role {
+  padding: 1.25rem 1.35rem;
+  border: 1px solid var(--site-border);
+  border-radius: var(--site-radius);
+  background: var(--site-surface);
+}
+
+.about-role-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.page-content .about-role-header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.page-content .about-role-title {
+  margin: 0.15rem 0 0;
+  color: var(--site-link);
+  font-family: var(--site-ui-font);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.page-content .about-role-meta {
+  margin: 0;
+  color: var(--site-muted);
+  font-family: var(--site-mono-font);
+  font-size: 0.74rem;
+  font-weight: 500;
+}
+
+.page-content .about-role ul {
+  margin: 0;
+  padding-left: 1.15rem;
+}
+
+.page-content .about-role li {
+  margin: 0.38rem 0;
+  color: var(--site-text-soft);
+  font-size: 0.93rem;
+  line-height: 1.6;
+}
+
+.about-skills-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin: 1rem 0 2rem;
+}
+
+@media (min-width: 768px) {
+  .about-skills-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.about-skill-card {
+  padding: 1.15rem 1.25rem;
+  border: 1px solid var(--site-border);
+  border-radius: var(--site-radius);
+  background: var(--site-surface);
+}
+
+.page-content .about-skill-card h3 {
+  margin: 0 0 0.5rem;
+  color: var(--site-link);
+  font-family: var(--site-mono-font);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.page-content .about-skill-card p {
+  margin: 0;
+  color: var(--site-text-soft);
+  font-size: 0.88rem;
+  line-height: 1.58;
+}
+
 /* Reset list styling that prose rules would otherwise apply to component lists */
 .page-content .entry-list,
 .page-content .index-list,
