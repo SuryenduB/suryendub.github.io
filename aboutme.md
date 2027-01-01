@@ -9,8 +9,8 @@ share-description: "About Suryendu Bhattacharyya — Identity & Access Managemen
 <div class="about-intro">
   <img class="about-portrait" src="{{ site.avatar | relative_url }}" alt="Portrait of {{ site.author }}" width="120" height="120">
   <div>
-    <p>I am an Identity &amp; Access Management Engineer based in Berlin with 9+ years of experience in the Microsoft identity stack, currently owning Microsoft Entra ID for a 10,000-user tenant.</p>
-    <p>I design and run identity governance end to end: Conditional Access and passwordless MFA, privileged access through PIM and just-in-time activation, identity lifecycle and HR-driven SCIM provisioning, and the Microsoft Graph and PowerShell automation that keeps it consistent and auditable. Alongside Microsoft 365 and security teams, I work on Microsoft Defender and KQL-based monitoring with an automation-first, documentation-heavy approach.</p>
+    <p>I'm Suryendu Bhattacharyya, an Identity &amp; Access Management Engineer in Berlin. I've spent nine-plus years in the Microsoft identity stack, and these days I own Microsoft Entra ID for a 10,000-user tenant.</p>
+    <p>I got here by way of helpdesk tickets, MIM attribute flows and a lot of PowerShell. I'm a long way from home, I write mostly to think, and I still lose an evening to a Conditional Access policy that should have worked the first time.</p>
     <p class="about-links">
       <a class="btn-site btn-site-outline" href="https://github.com/{{ site.social-network-links.github }}" data-track="github" data-placement="about">GitHub</a>
       <a class="btn-site btn-site-outline" href="https://www.linkedin.com/in/{{ site.social-network-links.linkedin }}/" data-track="linkedin" data-placement="about">LinkedIn</a>
@@ -18,6 +18,14 @@ share-description: "About Suryendu Bhattacharyya — Identity & Access Managemen
     </p>
   </div>
 </div>
+
+## Why MIM And Beyond
+
+Federate a single attribute and a thousand people get the wrong access. Rework one field mapping and payroll stops syncing. Nobody writes a blog post about it, because when it works, it's invisible — and when it doesn't, everyone knows your name.
+
+Microsoft Identity Manager is the least glamorous layer in the stack and, in a lot of enterprises, still the one holding the identity picture together. I named this site after it because that's the work I actually do: the unglamorous middle, where HR data becomes an account, an account becomes access, and access becomes something an auditor will accept six months later.
+
+The fixes that prevent an incident rarely get a thank-you. They're the ones I want to write down while I still remember why the obvious approach didn't work.
 
 ## Experience
 
@@ -68,19 +76,25 @@ share-description: "About Suryendu Bhattacharyya — Identity & Access Managemen
 - **Recognition &amp; Training:** Microsoft Entra Community Champion (2023) · Administer Active Directory Domain Services (2024)
 - **Languages:** English (fluent) · German (B1)
 
-## Areas of focus on this site
+## What I write about
 
-I publish practical notes and reproducible walkthroughs covering the topics I work with:
+I came into identity through the on-premises side of Microsoft: Active Directory, AD Connect, MIM, the mess of a hybrid environment where the cloud and the datacentre both believe they're the source of truth. When I moved into Entra ID, I could follow a guide to create a Conditional Access policy. What I actually wanted to know was how other people had organised things once there were dozens of applications, three HR systems and a change board to get past — and what they'd do differently the second time.
 
-- **Identity Architecture:** Cross-tenant synchronization, hybrid identity, and Microsoft Identity Manager (MIM).
-- **Identity Provisioning:** HR-driven provisioning, SCIM, directory extension attributes, custom claims providers, inbound provisioning API, and PowerShell connectors.
-- **Identity Security:** Conditional Access, Privileged Identity Management (PIM), authentication context, Zero Trust patterns, and cloud IAM.
-- **Identity Automation:** Microsoft Graph, PowerShell, Terraform, Maester/Pester testing, and GitHub Actions.
+Those are the guides I try to write. If I recommend automating something through Microsoft Graph and PowerShell, I'll explain why I wouldn't use the portal, when a Logic App is the better home for it, and who has to maintain the thing in six months when the person who built it has moved on.
+
+The same applies to the things that never make it into a runbook: HR-driven provisioning that has to be right on day one, guest accounts that quietly accumulate until someone asks a hard question about them, and access reviews that are hard to argue with because the evidence was generated rather than gathered.
+
+- **Identity architecture:** cross-tenant synchronization, hybrid identity, and Microsoft Identity Manager.
+- **Provisioning and lifecycle:** HR-driven provisioning, SCIM, directory extensions, custom claims providers, the inbound provisioning API, and PowerShell connectors.
+- **Identity security:** Conditional Access, Privileged Identity Management, authentication context, and Zero Trust patterns.
+- **Automation and testing:** Microsoft Graph, PowerShell, Terraform, Maester and Pester, and GitHub Actions.
 
 ## Selected guides and repositories
 
 - Browse curated walkthroughs in [Engineering Guides]({{ '/guides/' | relative_url }}) or explore by domain in [Topics]({{ '/topics/' | relative_url }}).
 - View selected public GitHub repositories referenced in published guides on the [Projects]({{ '/projects/' | relative_url }}) page.
+
+*MIM And Beyond is my own site. I write here in a personal capacity, the views are mine, and nothing on it is published on behalf of an employer or client.*
 
 ## Technical Certifications
 
