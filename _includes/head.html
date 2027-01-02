@@ -212,7 +212,12 @@
 
   {% assign favicon_exists = site.static_files | where: "path", "/favicon.ico" | size %}
   {% if favicon_exists == 1 %}
-  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" />
+  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="{{ '/assets/img/logo-mark.svg' | relative_url }}" />
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/img/favicon-32.png' | relative_url }}" />
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}" />
+  <link rel="manifest" href="{{ '/assets/site.webmanifest' | relative_url }}" />
+  <meta name="theme-color" content="#0B1220" />
   {% endif %}
 
   {% include structured-data.html description=description image=img %}

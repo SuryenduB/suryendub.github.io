@@ -341,10 +341,10 @@ a.entry-topic:focus {
 
 .navbar-custom .navbar-brand {
   display: inline-flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 0.08rem;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.55rem;
   margin-right: 1.5rem;
   padding: 0.1rem 0;
   color: var(--site-blue-950);
@@ -360,6 +360,21 @@ a.entry-topic:focus {
 .navbar-custom .navbar-brand:focus {
   color: var(--site-blue-800);
   text-decoration: none;
+}
+
+.navbar-custom .navbar-brand-mark {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+}
+
+.navbar-brand-text {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.08rem;
 }
 
 .navbar-brand-name {

@@ -4,10 +4,13 @@
     <a class="navbar-brand navbar-brand-logo" href="{{ '/' | relative_url }}" aria-label="{{ site.title | escape }} home"><img alt="" src="{{ site.title-img | relative_url }}"/></a>
   {%- elsif site.title -%}
     <a class="navbar-brand" href="{{ '/' | relative_url }}">
+      <img class="navbar-brand-mark" src="{{ '/assets/img/logo-mark.svg' | relative_url }}" alt="" width="34" height="34" aria-hidden="true" focusable="false">
+      <span class="navbar-brand-text">
       <span class="navbar-brand-name">{{ site.title }}</span>
       {%- if site.navbar-tagline -%}
       <span class="navbar-brand-tagline">{{ site.navbar-tagline }}</span>
       {%- endif -%}
+      </span>
     </a>
   {%- endif -%}
 
