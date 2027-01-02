@@ -1,4 +1,4 @@
-# Handover — MIM And Beyond Redesign
+# Handover — IAM And Beyond Redesign
 
 **Classification: DEPLOYED + POST-REVIEW EDITORIAL ITERATION**
 (The original redesign was merged and pushed to `master` at `2481f45`;
@@ -16,7 +16,7 @@ the editorial fixes below are applied in the working tree on `master`.)
 ## 1. What changed
 
 ### Positioning and structure
-- Site subtitle/description now positions MIM And Beyond as **Microsoft Identity
+- Site subtitle/description now positions IAM And Beyond as **Microsoft Identity
   Engineering, Governance & Automation** while retaining the name, domain,
   theme pin, and all historical content.
 - Navbar is now **Guides · Topics · Projects · About · Search**; Octocat logo

@@ -305,7 +305,7 @@ class Validator:
         if "__yaml_error__" in self.config:
             self.error(f"_config.yml: invalid YAML: {self.config['__yaml_error__']}")
             self.config = {}
-        self.site_title = str(self.config.get("title") or "MIM And Beyond")
+        self.site_title = str(self.config.get("title") or "IAM And Beyond")
         self.site_url = str(self.config.get("url") or DEFAULT_SITE_URL).rstrip("/")
         self.site_netloc = urllib.parse.urlsplit(self.site_url).netloc.lower()
         self.site_description = str(self.config.get("description") or "")

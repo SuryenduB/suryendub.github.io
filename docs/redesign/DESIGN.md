@@ -56,7 +56,7 @@ Typography:
 ## Header and navigation (`_includes/nav.html`, `_includes/header.html`)
 
 - Fixed 4rem bar on `rgba(255,255,255,.97)` with a hairline bottom border.
-- Brand: **MIM And Beyond** plus tagline `Identity Engineering · Governance ·
+- Brand: **IAM And Beyond** plus tagline `Identity Engineering · Governance ·
   Automation` from `navbar-tagline` in `_config.yml`.
 - Links: Guides · Topics · Projects · About · Search (the existing accessible
   dialog trigger). The current page gets a 2px underline and `aria-current="page"`;
@@ -72,7 +72,7 @@ Typography:
 
 ```text
 +----------------------------------------------------------------------------+
-| MIM And Beyond (tagline)                    Guides Topics Projects About Q |
+| IAM And Beyond (tagline)                    Guides Topics Projects About Q |
 +----------------------------------------------------------------------------+
 | Microsoft Identity Engineering, Governance & Automation      (H1)         |
 | Practical architecture ... cloud security.                                 |

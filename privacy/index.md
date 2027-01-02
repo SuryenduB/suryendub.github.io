@@ -2,16 +2,16 @@
 layout: page
 title: Privacy & Analytics Notice
 eyebrow: Transparency
-subtitle: Summary of hosting, analytics, advertising, and third-party services configured on MIM And Beyond.
+subtitle: Summary of hosting, analytics, advertising, and third-party services configured on IAM And Beyond.
 permalink: /privacy/
-share-description: "Privacy and analytics notice describing GitHub Pages hosting, Google Analytics 4, AdSense, optional CommentBox comments, and CDN assets used on MIM And Beyond."
+share-description: "Privacy and analytics notice describing GitHub Pages hosting, Google Analytics 4, AdSense, optional CommentBox comments, and CDN assets used on IAM And Beyond."
 ---
 
 This page describes the services configured in this site's source repository. It is provided for transparency and does not constitute legal advice.
 
 ## Hosting
 
-MIM And Beyond is a static site hosted on **GitHub Pages** (`suryendub.github.io`). Standard HTTP request logging and delivery are handled by GitHub according to the [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+IAM And Beyond is a static site hosted on **GitHub Pages** (`suryendub.github.io`). Standard HTTP request logging and delivery are handled by GitHub according to the [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
 ## Analytics (Google Analytics 4)
 

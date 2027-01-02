@@ -2,7 +2,7 @@
 layout: page
 title: Topics
 eyebrow: Content clusters
-subtitle: Explore MIM And Beyond across four identity engineering pillars and six content clusters.
+subtitle: Explore IAM And Beyond across four identity engineering pillars and six content clusters.
 permalink: /topics/
 share-description: "Browse Microsoft Entra ID, identity provisioning, governance, Privileged Identity Management, Identity as Code, hybrid MIM, and cloud IAM articles by topic."
 ---

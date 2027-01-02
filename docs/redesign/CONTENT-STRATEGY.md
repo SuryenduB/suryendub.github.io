@@ -2,7 +2,7 @@
 
 ## Positioning
 
-- **Publication name (preserved):** MIM And Beyond
+- **Publication name (preserved):** IAM And Beyond
 - **Descriptive subtitle:** Microsoft Identity Engineering, Governance & Automation
 - **Core promise:** Practical architecture, implementation, and troubleshooting guides for enterprise identity engineers.
 

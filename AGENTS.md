@@ -1,4 +1,4 @@
-# AGENTS.md — MIM And Beyond (suryendub.github.io)
+# AGENTS.md — IAM And Beyond (suryendub.github.io)
 
 This file is the quick operating guide for contributors and coding agents working in this repository. The full reference remains [docs/AUTHORING.md](docs/AUTHORING.md).
 

@@ -19,7 +19,7 @@ share-description: "About Suryendu Bhattacharyya — Identity & Access Managemen
   </div>
 </div>
 
-## Why MIM And Beyond
+## Why IAM And Beyond
 
 Federate a single attribute and a thousand people get the wrong access. Rework one field mapping and payroll stops syncing. Nobody writes a blog post about it, because when it works, it's invisible — and when it doesn't, everyone knows your name.
 
@@ -94,7 +94,7 @@ The same applies to the things that never make it into a runbook: HR-driven prov
 - Browse curated walkthroughs in [Engineering Guides]({{ '/guides/' | relative_url }}) or explore by domain in [Topics]({{ '/topics/' | relative_url }}).
 - View selected public GitHub repositories referenced in published guides on the [Projects]({{ '/projects/' | relative_url }}) page.
 
-*MIM And Beyond is my own site. I write here in a personal capacity, the views are mine, and nothing on it is published on behalf of an employer or client.*
+*IAM And Beyond is my own site. I write here in a personal capacity, the views are mine, and nothing on it is published on behalf of an employer or client.*
 
 ## Technical Certifications
 

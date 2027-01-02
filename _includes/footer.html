@@ -2,7 +2,9 @@
   <div class="container-md beautiful-jekyll-footer">
     <div class="footer-top">
       <div class="footer-brand">
-        <a class="footer-brand-name" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+        <a class="footer-brand-name" href="{{ '/' | relative_url }}">
+          <img class="footer-brand-mark" src="{{ '/assets/img/logo-wordmark.svg' | relative_url }}" alt="{{ site.title | escape }}" width="214" height="78" loading="lazy" decoding="async">
+        </a>
         {% if site.navbar-tagline %}<p class="footer-tagline">{{ site.navbar-tagline }}</p>{% endif %}
       </div>
       <div class="footer-social">

@@ -10,7 +10,7 @@
 ############################
 
 # Name of website
-title: MIM And Beyond
+title: IAM And Beyond
 
 # Short descriptor shown under the wordmark in the site header (desktop).
 navbar-tagline: "Identity Engineering · Governance · Automation"
@@ -20,7 +20,7 @@ navbar-tagline: "Identity Engineering · Governance · Automation"
 author: Suryendu Bhattacharyya
 
 # Site-level description. Used as the default meta description and RSS description.
-description: "MIM And Beyond — Microsoft Identity Engineering, Governance & Automation guides covering Microsoft Entra ID, MIM, Active Directory, PowerShell, and cloud security."
+description: "IAM And Beyond — Microsoft Identity Engineering, Governance & Automation guides covering Microsoft Entra ID, MIM, Active Directory, PowerShell, and cloud security."
 
 # Default sharing image for pages that do not set share-img, cover-img, or thumbnail-img.
 default_share_image: "/assets/img/share-default.png"
@@ -112,7 +112,7 @@ url: "https://suryendub.github.io"
 baseurl: ""
 # Repository identity used by jekyll-github-metadata in production builds and CI.
 repository: "SuryenduB/suryendub.github.io"
-url-pretty: "MIMAndBeyond"
+url-pretty: "IAMAndBeyond"
 
 
 # Add the website title to the title of every page

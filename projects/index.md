@@ -2,7 +2,7 @@
 layout: page
 title: Projects & Repositories
 eyebrow: Open engineering artifacts
-subtitle: Public GitHub repositories referenced directly in published engineering guides on MIM And Beyond, with architecture and contribution notes.
+subtitle: Public GitHub repositories referenced directly in published engineering guides on IAM And Beyond, with architecture and contribution notes.
 permalink: /projects/
 share-description: "Open GitHub repositories by Suryendu Bhattacharyya covering Conditional Access Terraform, PowerShell connectors, inbound provisioning API automation, and custom claims providers."
 ---

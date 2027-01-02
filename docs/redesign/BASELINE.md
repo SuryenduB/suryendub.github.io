@@ -114,7 +114,7 @@ rendered accurately).
 
 1. **Brand logo mismatch:** `title-img: "/assets/img/avatar-icon.png"` rendered
    the GitHub Octocat icon as the top-left site logo instead of the
-   `MIM And Beyond` wordmark.
+   `IAM And Beyond` wordmark.
 2. **Homepage buries core identity expertise:** Because page 1 is purely
    chronological, 8 of the 10 visible homepage cards were AWS Cookbook posts.
    Cross-Tenant Synchronization, Directory Extension Attributes, Custom Claims

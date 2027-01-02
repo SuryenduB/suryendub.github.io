@@ -1,4 +1,4 @@
-# Authoring guide for MIM And Beyond
+# Authoring guide for IAM And Beyond
 
 This guide explains how to add posts and media to this repository. The site is
 a static Jekyll site. GitHub Pages builds the `master` branch from the

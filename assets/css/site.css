@@ -1,5 +1,5 @@
 /* ==========================================================================
-   MIM And Beyond — Editorial design layer
+   IAM And Beyond — Editorial design layer
    Loaded after beautifuljekyll.css. Uses the theme's existing Lora (reading)
    and Open Sans (interface) fonts. Design tokens live in :root below.
    Breakpoints used: 576px, 640px, 768px, 992px, 1200px.
@@ -3362,6 +3362,12 @@ footer.site-footer {
   font-size: 1.1rem;
   font-weight: 700;
   text-decoration: none;
+}
+
+.footer-brand-mark {
+  display: block;
+  width: 214px;
+  height: auto;
 }
 
 .footer-brand-name:hover,

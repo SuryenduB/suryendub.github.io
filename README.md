@@ -8,9 +8,9 @@
 
 **If you enjoy Beautiful Jekyll, please consider [supporting me](https://github.com/sponsors/daattali). You'll also gain access to office hours and more features! ❤**
 
-## MIM And Beyond site notes
+## IAM And Beyond site notes
 
-This repository is the source of [MIM And Beyond](https://suryendub.github.io), a static Jekyll blog. It uses a pinned commit of Beautiful Jekyll as a remote theme, a local design layer under `assets/css` and `assets/js`, and GitHub Pages branch publishing from `master` (`/`).
+This repository is the source of [IAM And Beyond](https://suryendub.github.io), a static Jekyll blog. It uses a pinned commit of Beautiful Jekyll as a remote theme, a local design layer under `assets/css` and `assets/js`, and GitHub Pages branch publishing from `master` (`/`).
 
 - Start with [docs/AUTHORING.md](docs/AUTHORING.md) for publishing, front matter, media, ads, and validation rules.
 - Copy [docs/POST_TEMPLATE.md](docs/POST_TEMPLATE.md) to create a new post.

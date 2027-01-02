@@ -3,7 +3,7 @@
 Date: 2026-12-28
 Branch: `redesign/editorial-publication` (created from `master` at `dcb46b7`)
 Status: implemented and verified locally; **not committed, pushed, merged or deployed**.
-Scope: make MIM And Beyond look like an established independent technical
+Scope: make IAM And Beyond look like an established independent technical
 publication, inspired by the information hierarchy of <https://hartiga.de/>,
 using the existing Jekyll + pinned Beautiful Jekyll remote theme stack only.
 
@@ -80,7 +80,7 @@ search dialog.
 
 ### 3.2 Header and navigation (`_includes/nav.html`, `_includes/header.html`)
 
-- Fixed 4rem white bar, bottom hairline. Brand lockup: **MIM And Beyond**
+- Fixed 4rem white bar, bottom hairline. Brand lockup: **IAM And Beyond**
   (Lora) with `navbar-tagline` ("Identity Engineering · Governance · Automation")
   from `_config.yml`.
 - Links: Guides, Topics, Projects, About + Search button. The current page gets
@@ -99,7 +99,7 @@ search dialog.
 
 ```text
 +----------------------------------------------------------------------------+
-| MIM And Beyond (tagline)                    Guides Topics Projects About Q |
+| IAM And Beyond (tagline)                    Guides Topics Projects About Q |
 +----------------------------------------------------------------------------+
 | Microsoft Identity Engineering, Governance & Automation      (H1)         |
 | Practical architecture ... cloud security.                                 |
@@ -341,7 +341,7 @@ were preserved untouched and excluded from the Jekyll build.
      suppressed when equal to the title or under four words.
   3. **Broken-looking metadata on narrow screens** (dangling "·") and a
      **serious axe violation** (`link-in-text-block`) on the footer
-     "MIMAndBeyond" link. Separators are hidden below 576px in favour of gap
+     "IAMAndBeyond" link. Separators are hidden below 576px in favour of gap
      spacing; the footer link is underlined in all states.
 - Tests: production build; validator; 6 unit tests; `node scripts/screenshots.cjs`
   (10 routes, desktop + mobile, 26 PNGs); deep browser audit (below); axe-core
