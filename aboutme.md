@@ -1,15 +1,15 @@
 ---
 layout: page
 title: About me
-eyebrow: "Berlin, Germany · Author profile"
+eyebrow: "Author profile · IAM And Beyond"
 subtitle: "Identity & Access Management Engineer | Microsoft Entra ID | 9+ years in Microsoft identity, governance & automation"
-share-description: "About Suryendu Bhattacharyya — Identity & Access Management Engineer in Berlin with 9+ years in Microsoft Entra ID, PIM, SCIM, MIM, and identity automation."
+share-description: "About Suryendu Bhattacharyya — Identity & Access Management Engineer with 9+ years in Microsoft Entra ID, PIM, SCIM, MIM, and identity automation."
 ---
 
 <div class="about-intro">
   <img class="about-portrait" src="{{ site.avatar | relative_url }}" alt="Portrait of {{ site.author }}" width="120" height="120">
   <div>
-    <p>I'm Suryendu Bhattacharyya, an Identity &amp; Access Management Engineer in Berlin. I've spent nine-plus years in the Microsoft identity stack, and these days I own Microsoft Entra ID for a 10,000-user tenant.</p>
+    <p>I'm Suryendu Bhattacharyya, an Identity &amp; Access Management Engineer. I've spent nine-plus years in the Microsoft identity stack, and these days I own Microsoft Entra ID for a 10,000-user tenant.</p>
     <p>I got here by way of helpdesk tickets, MIM attribute flows and a lot of PowerShell. I'm a long way from home, I write mostly to think, and I still lose an evening to a Conditional Access policy that should have worked the first time.</p>
     <p class="about-links">
       <a class="btn-site btn-site-outline" href="https://github.com/{{ site.social-network-links.github }}" data-track="github" data-placement="about">GitHub</a>
@@ -36,7 +36,7 @@ The fixes that prevent an incident rarely get a thank-you. They're the ones I wa
         <h3>Identity &amp; Access Management Engineer</h3>
         <p class="about-role-title">Enterprise identity, governance &amp; automation · 3 roles, one continuous track</p>
       </div>
-      <p class="about-role-meta">2022 – Present · Berlin, Germany &amp; Hyderabad, India</p>
+      <p class="about-role-meta">2022 – Present · Enterprise identity engineering</p>
     </div>
     <ul>
       <li>Own Microsoft Entra ID for a 10,000-user tenant: user and group lifecycle, app access and role assignments, Conditional Access policies, passkeys, and passwordless MFA for high-risk roles.</li>
